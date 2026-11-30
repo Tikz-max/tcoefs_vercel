@@ -61,7 +61,9 @@ export function SiteSearch({ light = false }: { light?: boolean }) {
       .map((r) => r!.e);
   }, [q, entries]);
 
-  useEffect(() => setActive(0), [q]);
+  useEffect(() => {
+    setActive(0);
+  }, [q]);
 
   const go = (e: Entry) => {
     setOpen(false);

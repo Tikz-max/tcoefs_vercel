@@ -39,7 +39,9 @@ function DesktopNav({ pathname, light = false }: { pathname: string; light?: boo
   const [open, setOpen] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => setOpen(null), [pathname]);
+  useEffect(() => {
+    setOpen(null);
+  }, [pathname]);
 
   const show = (label: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -167,7 +169,9 @@ function MobileMenu({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
