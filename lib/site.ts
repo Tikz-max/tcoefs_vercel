@@ -24,72 +24,79 @@ export type NavChild = {
 export type NavItem = {
   label: string;
   href?: string;
+  /** One sentence shown in the mega menu beside the links. */
+  intro?: string;
+  /** Photograph and link featured in the mega menu. */
+  feature?: { title: string; href: string; image: string; alt: string };
   children?: NavChild[];
 };
 
+// Sitemap. Every page on the site is reachable from here and from the footer.
 export const navItems: NavItem[] = [
   {
     label: "About",
+    href: "/about",
+    intro:
+      "A TETFund Centre of Excellence at the University of Jos, working on food security through research, training and enterprise.",
+    feature: {
+      title: "Meet the people behind the Centre",
+      href: "/about/leadership",
+      image: "/field/tetfund-evaluation.webp",
+      alt: "Centre staff and TETFund evaluators outside the Centre building",
+    },
     children: [
-      {
-        label: "Overview",
-        href: "/about",
-        description: "Mandate, vision and strategic focus areas",
-      },
-      {
-        label: "Leadership",
-        href: "/about/leadership",
-        description: "The Director, deputies and scientific team",
-      },
-      {
-        label: "Facilities",
-        href: "/about/facilities",
-        description: "Greenhouse, laboratory and research farmland",
-      },
+      { label: "The Centre", href: "/about", description: "Mandate, vision, mission and how we work" },
+      { label: "Our people", href: "/about/leadership", description: "Leadership, scientific team and staff" },
+      { label: "Facilities", href: "/about/facilities", description: "Greenhouse, laboratories and research farm" },
+      { label: "Enterprise and demonstration", href: "/enterprise-demonstration", description: "Poultry, crops and income that sustains the Centre" },
     ],
   },
   {
-    label: "Programmes",
-    href: "/programmes",
+    label: "Research",
+    href: "/programmes/research-innovation",
+    intro:
+      "Applied research on climate-smart farming, livestock, seed systems, food economics and post-harvest losses.",
+    feature: {
+      title: "Better sheep and goats for Plateau's farmers",
+      href: "/programmes/research-innovation",
+      image: "/field/sheep-weighing.webp",
+      alt: "A ewe being weighed during selection for the breed improvement programme",
+    },
     children: [
-      {
-        label: "All Programmes",
-        href: "/programmes",
-        description: "Three pathways, one mission",
-      },
-      {
-        label: "Postgraduate Programmes",
-        href: "/programmes/postgraduate",
-        description: "PGD, MSc, PhD and MBA across four clusters",
-      },
-      {
-        label: "Research & Innovation",
-        href: "/programmes/research-innovation",
-        description: "Applied, interdisciplinary research areas",
-      },
-      {
-        label: "Training & Extension",
-        href: "/programmes/training-extension",
-        description: "Short courses and farmer-focused clinics",
-      },
+      { label: "Research areas", href: "/programmes/research-innovation", description: "Six themes and the projects under them" },
+      { label: "How we do research", href: "/research-innovation", description: "From evidence to adoption on the farm" },
+      { label: "Publications", href: "/publications", description: "Our scientists' work, with DOIs and citations" },
     ],
   },
-  { label: "Enterprise", href: "/enterprise-demonstration" },
+  {
+    label: "Study and training",
+    href: "/programmes",
+    intro:
+      "Postgraduate degrees across four clusters, and short practical courses for farmers, professionals and students.",
+    feature: {
+      title: "Post-harvest short course, February 2026",
+      href: "/programmes/training-extension",
+      image: "/field/postharvest-sorting.webp",
+      alt: "Participants sorting tomatoes and peppers on the post-harvest course",
+    },
+    children: [
+      { label: "All programmes", href: "/programmes", description: "Degrees, research and training at a glance" },
+      { label: "Postgraduate study", href: "/programmes/postgraduate", description: "MSc programmes running; PhD awaiting accreditation" },
+      { label: "Short courses and extension", href: "/programmes/training-extension", description: "Hands-on courses and farmer clinics" },
+      { label: "Capacity building", href: "/training-capacity-building", description: "Training for institutions and staff" },
+    ],
+  },
   { label: "Partnerships", href: "/partnerships" },
   {
-    label: "News",
+    label: "News and events",
+    href: "/news/newsletters-events",
+    intro: "Stories from the field, quarterly newsletters and upcoming events.",
     children: [
-      {
-        label: "News",
-        href: "https://blog.tcoefs-unijos.org",
-        description: "Stories and announcements on the Centre blog",
-        external: true,
-      },
-      {
-        label: "Newsletters & Events",
-        href: "/news/newsletters-events",
-        description: "Quarterly issues and upcoming events",
-      },
+      { label: "Newsletters and upcoming events", href: "/news/newsletters-events", description: "Every quarterly issue and what is coming up" },
+      { label: "Events", href: "/events", description: "Past workshops, training, webinars and visits" },
+      { label: "Photo gallery", href: "/gallery", description: "Our work in photographs, 2025 to 2026" },
+      { label: "Videos", href: "/videos", description: "Films from our YouTube channel" },
+      { label: "News", href: "https://blog.tcoefs-unijos.org", description: "Stories and announcements on the Centre blog", external: true },
     ],
   },
   { label: "Resources", href: "/resources" },

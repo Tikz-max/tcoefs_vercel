@@ -18,6 +18,7 @@ import {
 } from "@/components/site/ui";
 import { IndexRows, P, SplitFeature, StatRow } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/motion";
+import Faq from "@/components/home/faq";
 
 export const metadata: Metadata = {
   title: "About the Centre",
@@ -76,8 +77,8 @@ const focusAreas = [
 const metrics = [
   { value: 20, suffix: "+", label: "Scientific team members" },
   { value: 4, label: "Hectares of research farmland" },
-  { value: 1550, label: "Broilers successfully produced" },
-  { display: "Multiple", label: "Postgraduate programmes developed" },
+  { display: "MSc", label: "Programmes running; PhD awaiting accreditation" },
+  { value: 10, suffix: "+", label: "Partners in research and training" },
 ];
 
 export default function AboutPage() {
@@ -89,8 +90,9 @@ export default function AboutPage() {
           crumbs={[{ label: "About" }]}
           title="About the TETFund Centre of Excellence in *Food Security.*"
           lede="Advancing sustainable food systems through research, postgraduate education, and enterprise-driven innovation."
-          image="/hero/compressed/4.jpg"
-          imageAlt="TCoEFS team and visitors at the Centre's facilities"
+          image="/field/planting-2026-team.webp"
+          imageAlt="The planting team at work on the research farm"
+          imagePosition="center 45%"
         />
 
         {/* Who we are */}
@@ -128,12 +130,12 @@ export default function AboutPage() {
 
           <div className="mt-20 grid gap-6 lg:grid-cols-2">
             <Reveal>
-              <article className="grain relative flex h-full flex-col overflow-hidden rounded-lg bg-pine p-9 text-white sm:p-12">
+              <article className="grain relative flex h-full flex-col overflow-hidden rounded-[24px] bg-forest p-9 text-white sm:p-12">
                 <Contours
                   seed={3}
                   className="absolute -right-1/3 -top-1/3 h-[170%] w-[90%] text-white/[0.07]"
                 />
-                <p className="eyebrow relative text-wheat">Our vision</p>
+                <p className="eyebrow relative text-lime">Our vision</p>
                 <p className="display display-md relative mt-20 sm:mt-28">
                   To be a Centre of Excellence for training and applied
                   research that enhances household food security and improves
@@ -142,8 +144,8 @@ export default function AboutPage() {
               </article>
             </Reveal>
             <Reveal delay={0.1}>
-              <article className="flex h-full flex-col rounded-lg bg-mist p-9 sm:p-12">
-                <p className="eyebrow text-wheat-deep">Our mission</p>
+              <article className="flex h-full flex-col rounded-[24px] bg-mist p-9 sm:p-12">
+                <p className="eyebrow text-pine">Our mission</p>
                 <p className="display display-md mt-20 text-ink sm:mt-28">
                   To enhance access by all people to safe and nutritious food
                   needed to maintain a healthy and active life, ensuring they
@@ -223,6 +225,8 @@ export default function AboutPage() {
           />
           <StatRow stats={metrics} className="mt-12" />
         </Section>
+
+        <Faq />
       </main>
       <Footer />
     </>

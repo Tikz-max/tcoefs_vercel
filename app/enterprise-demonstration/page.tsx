@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Building2, FlaskConical, Layers, TrendingUp, Users } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import { CheckList, Section, SectionHeader } from "@/components/site/ui";
 import { FeatureGrid, P, SplitFeature, StatRow } from "@/components/site/blocks";
@@ -84,8 +85,9 @@ export default function EnterpriseDemonstrationPage() {
           crumbs={[{ label: "Enterprise & Demonstration" }]}
           title="Enterprise and *Demonstration.*"
           lede="Integrating research, production, and sustainability through practical enterprise models."
-          image="/ENTERPRISE_and_DEMONSTRATION/poultry-1-opt.webp"
-          imageAlt="Broiler production at the TCoEFS poultry enterprise"
+          image="/field/broilers-house.webp"
+          imageAlt="Broiler chickens in the Centre's poultry house"
+          imagePosition="center 50%"
         />
 
         <Section>
@@ -220,6 +222,7 @@ export default function EnterpriseDemonstrationPage() {
           />
           <FeatureGrid items={sustainabilityCards} className="mt-12" />
         </Section>
+        <Gallery themes={["Farm", "Livestock"]} title="Enterprise in photographs" page={8} tone="paper" id="page-gallery" />
       </main>
       <Footer />
     </>

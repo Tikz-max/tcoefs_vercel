@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/auth/admin";
 export const runtime = "nodejs";
 
 // Pages whose content comes from the admin dashboard.
-const ALLOWED = new Set(["/", "/resources", "/news/newsletters-events"]);
+const ALLOWED = new Set(["/", "/resources", "/news/newsletters-events", "/publications"]);
 
 /** Admin-only: refresh cached public pages right after content is saved. */
 export async function POST(request: Request) {
@@ -21,5 +21,14 @@ export async function POST(request: Request) {
   }
   const refreshed = paths.filter((p) => ALLOWED.has(p));
   refreshed.forEach((p) => revalidatePath(p));
+  // Team changes: the leadership page, every profile page, the homepage
+  // leadership block and the sitemap.
+  if (paths.includes("/about/leadership")) {
+    revalidatePath("/about/leadership");
+    revalidatePath("/about/leadership/[slug]", "page");
+    revalidatePath("/");
+    revalidatePath("/sitemap.xml");
+    refreshed.push("/about/leadership");
+  }
   return NextResponse.json({ success: true, refreshed });
 }

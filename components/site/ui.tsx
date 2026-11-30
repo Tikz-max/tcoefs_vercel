@@ -42,13 +42,13 @@ function SmartLink({
 }
 
 const buttonVariants = {
-  wheat: "bg-wheat text-ink hover:bg-[#f2c84b]",
-  ink: "bg-pine text-white hover:bg-leaf",
-  pine: "bg-pine text-white hover:bg-leaf",
+  wheat: "bg-lime text-ink hover:-translate-y-0.5",
+  ink: "bg-forest text-white hover:bg-leaf",
+  pine: "bg-forest text-white hover:bg-leaf",
   "outline-light":
-    "border border-white/50 text-white hover:bg-white hover:text-ink",
+    "border border-white/40 text-white hover:bg-white/10",
   "outline-dark":
-    "border border-[#cbd5e1] bg-white text-ink hover:border-ink",
+    "border border-ink/15 bg-white text-ink hover:border-ink",
 } as const;
 
 export type ButtonVariant = keyof typeof buttonVariants;
@@ -74,7 +74,7 @@ function ButtonInner({
 }
 
 export const buttonClass = (variant: ButtonVariant, className = "") =>
-  `group/btn inline-flex h-12 items-center justify-center gap-2.5 rounded-md px-6 text-[0.9375rem] font-semibold leading-none transition-colors duration-200 disabled:opacity-60 ${buttonVariants[variant]} ${className}`;
+  `group/btn inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-[0.9375rem] font-semibold leading-none transition-[color,background-color,transform] duration-200 disabled:opacity-60 ${buttonVariants[variant]} ${className}`;
 
 /** Primary call-to-action button. */
 export function ButtonLink({
@@ -166,7 +166,7 @@ export function Eyebrow({
 }) {
   return (
     <p
-      className={`eyebrow ${tone === "dark" ? "text-wheat" : "text-pine"} ${className}`}
+      className={`eyebrow ${tone === "dark" ? "text-lime" : "text-pine"} ${className}`}
     >
       {children}
     </p>
@@ -252,7 +252,7 @@ export function CheckList({
             className={`flex items-start gap-4 border-t py-4 ${dark ? "border-line-inverse" : "border-line"}`}
           >
             <span
-              className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${dark ? "bg-wheat text-ink" : "bg-pine text-paper"}`}
+              className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${dark ? "bg-lime text-ink" : "bg-forest text-lime"}`}
             >
               <Check className="size-3" strokeWidth={3} />
             </span>
@@ -287,7 +287,7 @@ export function NumberedList({
             className={`flex items-baseline gap-6 border-t py-5 ${dark ? "border-line-inverse" : "border-line"}`}
           >
             <span
-              className={`eyebrow w-6 shrink-0 ${dark ? "text-wheat" : "text-wheat-deep"}`}
+              className={`w-8 shrink-0 font-display text-[1rem] font-bold ${dark ? "text-lime" : "text-pine"}`}
             >
               {String(i + 1).padStart(2, "0")}
             </span>
@@ -321,12 +321,12 @@ export function Section({
     white: "bg-white text-ink",
     ink: "bg-ink text-white",
     forest: "bg-forest text-white",
-    pine: "bg-pine text-white",
+    pine: "bg-forest text-white",
   }[tone];
   return (
     <section
       id={id}
-      className={`relative py-16 sm:py-20 lg:py-24 ${surface} ${className}`}
+      className={`relative py-20 sm:py-24 lg:py-32 ${surface} ${className}`}
     >
       <div className="shell relative">{children}</div>
     </section>

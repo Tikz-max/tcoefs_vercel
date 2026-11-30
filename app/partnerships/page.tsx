@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { needsDarkTile } from "@/lib/partner-logos";
 import {
   Building2,
   CalendarCheck,
@@ -15,6 +16,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import {
   ButtonLink,
@@ -216,8 +218,9 @@ export default function PartnershipsPage() {
           crumbs={[{ label: "Partnerships" }]}
           title="Partnerships and *Strategic Engagement.*"
           lede="Collaborating to advance sustainable food systems, innovation, and measurable impact."
-          image="/hero/compressed/6.jpg"
-          imageAlt="TCoEFS strategic partnerships and high-level engagement"
+          image="/field/gallery/2025-10-14_uslge-rsg-vet-hospital_01.webp"
+          imageAlt="The U.S. delegation and Centre staff with sheep and goats at the Veterinary Teaching Hospital"
+          imagePosition="center 45%"
         >
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="#partnership-form" variant="ink">
@@ -301,16 +304,16 @@ export default function PartnershipsPage() {
             {partners.map((partner) => (
               <article
                 key={partner.name}
-                className="group flex h-full flex-col rounded-lg bg-white p-7 ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgb(8_23_15_/_0.35)]"
+                className="group flex h-full flex-col rounded-[24px] bg-white p-7 ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgb(8_23_15_/_0.35)]"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <div className="relative h-14 w-40">
+                  <div className={`relative h-14 w-40 ${needsDarkTile(partner.src) ? "rounded-xl bg-forest" : ""}`}>
                     <Image
                       src={partner.src}
                       alt={`${partner.name} logo`}
                       fill
                       sizes="160px"
-                      className="object-contain object-left"
+                      className={needsDarkTile(partner.src) ? "object-contain p-2" : "object-contain object-left"}
                     />
                   </div>
                   <span className="eyebrow shrink-0 rounded-full bg-mist px-3 py-1.5 text-pine">
@@ -438,7 +441,7 @@ export default function PartnershipsPage() {
           </div>
 
           <Reveal className="mt-20">
-            <figure className="rounded-lg bg-mist p-9 sm:p-14">
+            <figure className="rounded-[24px] bg-mist p-9 sm:p-14">
               <blockquote className="display display-md max-w-4xl text-ink">
                 &ldquo;Every contribution, whether in equipment, expertise, or
                 funding, directly strengthens a Centre that serves farmers,
@@ -466,7 +469,7 @@ export default function PartnershipsPage() {
             <Reveal>
               <div
                 id="partnership-form"
-                className="h-full scroll-mt-28 rounded-lg bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
+                className="h-full scroll-mt-28 rounded-[24px] bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
               >
                 <Eyebrow className="mb-5">Form A</Eyebrow>
                 <h3 className="display display-md text-ink">
@@ -547,7 +550,7 @@ export default function PartnershipsPage() {
             <Reveal delay={0.1}>
               <div
                 id="funding-form"
-                className="h-full scroll-mt-28 rounded-lg bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
+                className="h-full scroll-mt-28 rounded-[24px] bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
               >
                 <Eyebrow className="mb-5">Form B</Eyebrow>
                 <h3 className="display display-md text-ink">
@@ -687,6 +690,7 @@ export default function PartnershipsPage() {
             </Reveal>
           </div>
         </Section>
+        <Gallery themes={["Partners"]} title="Partners in the field" page={8} tone="paper" id="page-gallery" />
       </main>
       <Footer />
     </>

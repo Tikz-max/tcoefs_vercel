@@ -1,0 +1,55 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
+import { Rail } from "@/components/site/fx";
+import { fieldNotes } from "@/lib/content/field";
+
+/**
+ * "Latest from the Centre": recent activity as photo cards, shown above the
+ * footer on every inner page (the homepage has its own news section).
+ */
+export function SpotlightRail() {
+  const pathname = usePathname();
+  if (pathname === "/" || pathname.startsWith("/admin") || pathname.startsWith("/demo") || pathname === "/login") return null;
+
+  return (
+    <section aria-labelledby="spotlight-rail" className="border-t border-line bg-mist py-20 sm:py-24">
+      <div className="shell">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[0.95rem] font-medium text-pine">Spotlight</p>
+            <h2 id="spotlight-rail" className="display mt-2 text-[clamp(2rem,3.8vw,3.25rem)] text-ink">
+              Latest from the Centre
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.975rem] font-semibold">
+            <Link href="/gallery" className="text-pine underline-offset-4 hover:underline">
+              Photo gallery
+            </Link>
+            <a href="https://blog.tcoefs-unijos.org" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-pine underline-offset-4 hover:underline">
+              All stories <ArrowUpRight className="size-4" />
+            </a>
+          </div>
+        </div>
+        <div className="mt-2">
+          <Rail label="stories">
+            {fieldNotes.map((n) => (
+              <article key={n.title} className="group relative h-[24rem] w-[18.5rem] shrink-0 snap-start overflow-hidden rounded-[24px] text-white sm:w-[21rem]">
+                <Image src={n.image} alt={n.alt} fill sizes="336px" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                <div className="absolute inset-x-5 bottom-5">
+                  <span className="rounded-full bg-lime px-2.5 py-1 text-[0.75rem] font-semibold text-ink">{n.date}</span>
+                  <h3 className="mt-3 font-display text-[1.25rem] font-bold leading-snug tracking-[-0.02em]">{n.title}</h3>
+                  <p className="mt-1.5 line-clamp-3 text-[0.875rem] leading-relaxed text-white/80">{n.body}</p>
+                </div>
+              </article>
+            ))}
+          </Rail>
+        </div>
+      </div>
+    </section>
+  );
+}

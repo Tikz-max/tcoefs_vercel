@@ -1,10 +1,10 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource-variable/space-grotesk/wght.css";
+import "@fontsource-variable/dm-sans/wght.css";
 import "./globals.css";
 import { MotionProvider } from "@/components/site/motion";
+import { AskWidget } from "@/components/site/ask-widget";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.tcoefs-unijos.org"),
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#12294a",
+  themeColor: "#0b2a1c",
 };
 
 // Structured data so search engines can identify the Centre
@@ -78,7 +78,10 @@ export default function RootLayout({
             __html: JSON.stringify(organisationJsonLd),
           }}
         />
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {children}
+          <AskWidget />
+        </MotionProvider>
       </body>
     </html>
   );

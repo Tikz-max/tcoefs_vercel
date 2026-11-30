@@ -13,7 +13,7 @@ export default function NotFound() {
         />
         <div className="shell relative flex min-h-[60svh] flex-col justify-center py-20">
           <p className="eyebrow flex items-center gap-3 text-sage">
-            <span aria-hidden="true" className="h-px w-8 bg-wheat" />
+            <span aria-hidden="true" className="h-px w-8 bg-lime" />
             Error 404
           </p>
           <h1 className="display display-hero mt-8 max-w-[12ch]">

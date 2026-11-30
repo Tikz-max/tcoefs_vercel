@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import {
   ButtonLink,
@@ -55,8 +56,9 @@ export default function TrainingExtensionPage() {
           ]}
           title="Training & *Extension.*"
           lede="Translating research into practical skills, enterprise development, and community impact."
-          image="/agricultural-training-workshop.jpg"
-          imageAlt="Training workshop at TCoEFS"
+          image="/field/postharvest-sorting.webp"
+          imageAlt="Participants sorting tomatoes and peppers on the post-harvest course"
+          imagePosition="center 50%"
         />
 
         <Section>
@@ -87,8 +89,8 @@ export default function TrainingExtensionPage() {
             title="Training *initiatives.*"
           />
           <Reveal className="mt-12">
-            <article className="grid overflow-hidden rounded-lg bg-paper ring-1 ring-ink/10 lg:grid-cols-12">
-              <div className="flex flex-col justify-between gap-12 bg-wheat p-9 text-ink sm:p-12 lg:col-span-4">
+            <article className="grid overflow-hidden rounded-[24px] bg-paper ring-1 ring-ink/10 lg:grid-cols-12">
+              <div className="flex flex-col justify-between gap-12 bg-lime p-9 text-ink sm:p-12 lg:col-span-4">
                 <p className="eyebrow">Short course</p>
                 <p className="display text-[clamp(2.5rem,4.4vw,3.75rem)] leading-[0.98]">
                   16 Feb
@@ -214,6 +216,7 @@ export default function TrainingExtensionPage() {
             </p>
           </CtaPanel>
         </Section>
+        <Gallery themes={["Training"]} title="Courses in photographs" page={8} tone="paper" id="page-gallery" />
       </main>
       <Footer />
     </>

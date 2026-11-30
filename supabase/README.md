@@ -24,6 +24,32 @@ insert into public.admin_github_users (username) values ('their-github-username'
 Also add the same name to the `NEXT_PUBLIC_AUTHORIZED_ADMINS` environment
 variable in Vercel (comma separated), then redeploy.
 
+## Team and leadership profiles (run `team.sql`)
+
+`team.sql` is the third setup step (run `cms.sql` first). It creates the
+`team_members` table used by **Admin > Team**. After running it:
+
+1. Open `/admin`, go to the **Team** tab and click **Import current team**. This
+   copies the people the site shows today into the database. From then on the
+   Leadership page, the profile pages, the homepage leadership block and the
+   sitemap all read from this table.
+2. Add, edit, hide (keeps the profile as a draft) or delete people there.
+3. To bring in new Google Form submissions, download the responses as CSV and
+   use **Import from Google Form**. Responses are matched to existing people by
+   email (then by name); you choose which fields to take. New people are added
+   as hidden drafts so you can add their photo before publishing.
+
+Until the table exists and has at least one published profile, the site keeps
+showing the built-in list in `lib/data/leadership.ts`.
+
+## Publications repository (run `publications.sql`)
+
+`publications.sql` creates the `publications` table used by **Admin >
+Publications** and the public `/publications` page. In the admin, paste a DOI
+and click **Fill in from DOI** to fetch the title, authors, journal and year
+from Crossref. Until the table exists, `/publications` lists the publication
+links on researchers' profiles.
+
 ### Environment variables used by the admin
 
 | Variable | Purpose |

@@ -10,24 +10,24 @@ export type StatView = {
 
 export const defaultHeroSlides: HeroSlideView[] = [
   {
-    src: "/ENTERPRISE_and_DEMONSTRATION/farm-land-opt.webp",
-    alt: "Research and demonstration farmland at the University of Jos",
-    caption: "Research farmland",
+    src: "/field/planting-2026-team.webp",
+    alt: "The planting team at work across ridged fields on the Centre's research farm",
+    caption: "Planting the 2026 season on the research and demonstration farm, 26 May 2026.",
   },
   {
-    src: "/hero/compressed/4.jpg",
-    alt: "The TCoEFS team and visitors at the Centre's facilities",
-    caption: "The TCoEFS team",
+    src: "/field/pen-goats.webp",
+    alt: "Goats and sheep in the animal pen at the Veterinary Teaching Hospital",
+    caption: "Animals for the small ruminant breed improvement programme, November 2026.",
   },
   {
-    src: "/ENTERPRISE_and_DEMONSTRATION/greenhouse-1-opt.webp",
-    alt: "Visitors at the Centre's greenhouse complex",
-    caption: "Greenhouse complex",
+    src: "/field/postharvest-sorting.webp",
+    alt: "Course participants sorting tomatoes and peppers on a training table",
+    caption: "Sorting and grading fresh produce on the post-harvest short course, February 2026.",
   },
   {
-    src: "/hero/compressed/2.jpg",
-    alt: "Partners and University of Jos leadership at an institutional engagement",
-    caption: "Institutional engagement",
+    src: "/field/broilers-house.webp",
+    alt: "White broiler chickens filling the Centre's poultry house",
+    caption: "The Centre's poultry unit, December 2025.",
   },
 ];
 

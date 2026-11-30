@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { leadershipProfiles } from "@/lib/data/leadership";
+import { getTeamProfiles } from "@/lib/content/team";
 
 const BASE = "https://www.tcoefs-unijos.org";
 
@@ -16,10 +16,17 @@ const routes = [
   "/partnerships",
   "/news/newsletters-events",
   "/resources",
+  "/gallery",
+  "/events",
+  "/videos",
+  "/publications",
   "/contact",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const leadershipProfiles = await getTeamProfiles();
   return [
     ...routes.map((route) => ({
       url: `${BASE}${route}`,

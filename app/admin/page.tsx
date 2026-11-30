@@ -20,9 +20,13 @@ import {
   BookOpen,
   Images,
   Gauge,
+  Users,
+  Library,
 } from "lucide-react";
 import { HeroSlidesPanel } from "@/components/admin/hero-slides-panel";
 import { SiteStatsPanel } from "@/components/admin/site-stats-panel";
+import { TeamPanel } from "@/components/admin/team-panel";
+import { PublicationsPanel } from "@/components/admin/publications-panel";
 import {
   GalleryUploadButton,
   ImageUploadField,
@@ -59,7 +63,7 @@ export default function AdminDashboard() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<
-    "hero" | "figures" | "video" | "spotlight" | "event" | "newsletters" | "resources"
+    "hero" | "figures" | "team" | "publications" | "video" | "spotlight" | "event" | "newsletters" | "resources"
   >("hero");
   const router = useRouter();
   const supabase = createClient();
@@ -658,6 +662,32 @@ export default function AdminDashboard() {
               </div>
             </button>
             <button
+              onClick={() => setActiveTab("team")}
+              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
+                activeTab === "team"
+                  ? "border-[#316840] text-[#316840]"
+                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Users className="w-5 h-5" />
+                Team
+              </div>
+            </button>
+            <button
+              onClick={() => setActiveTab("publications")}
+              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
+                activeTab === "publications"
+                  ? "border-[#316840] text-[#316840]"
+                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Library className="w-5 h-5" />
+                Publications
+              </div>
+            </button>
+            <button
               onClick={() => setActiveTab("video")}
               className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
                 activeTab === "video"
@@ -737,6 +767,18 @@ export default function AdminDashboard() {
 
         {activeTab === "figures" && (
           <SiteStatsPanel
+            updatedBy={user?.user_metadata?.user_name || user?.email}
+          />
+        )}
+
+        {activeTab === "team" && (
+          <TeamPanel
+            updatedBy={user?.user_metadata?.user_name || user?.email}
+          />
+        )}
+
+        {activeTab === "publications" && (
+          <PublicationsPanel
             updatedBy={user?.user_metadata?.user_name || user?.email}
           />
         )}

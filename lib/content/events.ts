@@ -1,0 +1,332 @@
+// Archive of the Centre's events, newest first, drawn from its own posts.
+// Add new events at the top. Photos live in public/field/gallery.
+
+export type CentreEvent = {
+  slug: string;
+  /** ISO date (YYYY-MM-DD) or month (YYYY-MM) */
+  start: string;
+  end: string | null;
+  kind: string;
+  title: string;
+  place: string;
+  summary: string;
+  partners: string[];
+  photos: string[];
+  /** YouTube video id, when there is a film of the event */
+  video: string | null;
+};
+
+export const events: CentreEvent[] = [
+  {
+    "slug": "lai-et-readiness-training",
+    "start": "2026-11-04",
+    "end": "2026-11-06",
+    "kind": "Training",
+    "title": "Reproductive biotechnology training and readiness evaluation",
+    "place": "Veterinary Teaching Hospital, University of Jos",
+    "summary": "Classroom sessions, an animal pen inspection, farm visits and a demonstration of semen collection and evaluation, led by Dr. Hendrik Du Toit of USLGE/RSG to assess readiness for laparoscopic insemination and embryo transfer in sheep and goats. Veterinarians, technicians, livestock officers and final-year veterinary students took part.",
+    "partners": [
+      "U.S. Livestock Genetics Export",
+      "Reproduction Specialty Group",
+      "Plateau State Government",
+      "Cochran Fellows (Nigeria Chapter)"
+    ],
+    "photos": [
+      "/field/gallery/2026-11-06_lai-et-training-practical_01.webp",
+      "/field/gallery/2026-11-06_lai-et-training-practical_02.webp",
+      "/field/gallery/2026-11-06_lai-et-training-practical_03.webp",
+      "/field/gallery/2026-11-06_lai-et-training-practical_04.webp",
+      "/field/gallery/2026-11-06_lai-et-training-practical_05.webp",
+      "/field/gallery/2026-11-04_lai-et-farm-visits_01.webp",
+      "/field/gallery/2026-11-04_lai-et-pen-inspection_01.webp",
+      "/field/gallery/2026-11-04_lai-et-pen-inspection_02.webp",
+      "/field/gallery/2026-11-04_lai-et-training-day1_01.webp"
+    ],
+    "video": "wKborHRNadY"
+  },
+  {
+    "slug": "rsg-webinar",
+    "start": "2026-11-02",
+    "kind": "Webinar",
+    "title": "Webinar: sheep and goat breeding and genetics improvement",
+    "place": "Online (Zoom)",
+    "summary": "An online training organised by U.S. Livestock Genetics Export and presented by Reproduction Specialty Group: reproductive physiology, artificial insemination, laparoscopic insemination and breed selection.",
+    "partners": [
+      "U.S. Livestock Genetics Export",
+      "Reproduction Specialty Group"
+    ],
+    "photos": [],
+    "end": null,
+    "video": null
+  },
+  {
+    "slug": "arla-dano-study-visit",
+    "start": "2026-10",
+    "kind": "Study visit",
+    "title": "Students' study visit to Arla Dano Dairy Village",
+    "place": "Damau, Kaduna State",
+    "summary": "Two staff and six students from Agriculture and Veterinary Medicine spent three days following a commercial dairy value chain: herd management and breeding, feed production, mechanised milking, cold chain and yoghurt processing.",
+    "partners": [
+      "Arla Dano Dairy Farm"
+    ],
+    "photos": [
+      "/field/gallery/2026-11-11_arla-dano-study-visit_01.webp",
+      "/field/gallery/2026-11-11_arla-dano-study-visit_02.webp",
+      "/field/gallery/2026-11-11_arla-dano-study-visit_04.webp",
+      "/field/gallery/2026-11-11_arla-dano-study-visit_08.webp"
+    ],
+    "end": null,
+    "video": null
+  },
+  {
+    "slug": "small-ruminant-stakeholders",
+    "start": "2026-10-22",
+    "kind": "Meeting",
+    "title": "Small ruminant programme stakeholder meeting",
+    "place": "Veterinary Teaching Hospital, University of Jos",
+    "summary": "Ministry and veterinary hospital representatives reviewed progress on the Small Ruminant Development Enhancement Programme and inspected the new animal housing ahead of an evaluation visit.",
+    "partners": [
+      "Plateau State Government"
+    ],
+    "photos": [
+      "/field/gallery/2026-10-22_small-ruminant-stakeholders_01.webp"
+    ],
+    "end": null,
+    "video": null
+  },
+  {
+    "slug": "sheep-goat-selection",
+    "start": "2026-10-08",
+    "kind": "Field work",
+    "title": "Selection of ewes for breed improvement, and the Commissioner's visit",
+    "place": "University of Jos",
+    "summary": "Ouda, Balami, Red Sokoto and Sahel ewes were weighed, blood-sampled and health-checked before quarantine. The Commissioner for Livestock Development, Veterinary Services and Fisheries, Hon. Samson Ishaku Bugama, visited the facilities.",
+    "partners": [
+      "Plateau State Government",
+      "Reproduction Specialty Group",
+      "U.S. Livestock Genetics Export"
+    ],
+    "photos": [
+      "/field/gallery/2026-10-08_commissioner-visit_01.webp",
+      "/field/gallery/2026-10-08_sheep-goat-selection_01.webp",
+      "/field/gallery/2026-10-08_sheep-goat-selection_03.webp",
+      "/field/gallery/2026-10-08_sheep-goat-selection_05.webp",
+      "/field/gallery/2026-10-08_sheep-goat-selection_06.webp",
+      "/field/gallery/2026-10-08_sheep-goat-selection_08.webp"
+    ],
+    "end": null,
+    "video": null
+  },
+  {
+    "slug": "tetfund-me-visit-2026",
+    "start": "2026-09-18",
+    "kind": "Evaluation",
+    "title": "TETFund Monitoring and Evaluation visit",
+    "place": "TCoEFS and University of Jos",
+    "summary": "A team from TETFund headquarters led by Dr. Comfort Ochepo met the scientific team and postgraduate students, inspected the research farm and met the Vice-Chancellor and University Management.",
+    "partners": [
+      "TETFund"
+    ],
+    "photos": [
+      "/field/gallery/2026-09-18_tetfund-me-visit-farm_02.webp",
+      "/field/gallery/2026-09-18_tetfund-me-visit-farm_03.webp"
+    ],
+    "end": null,
+    "video": null
+  },
+  {
+    "slug": "planting-2026",
+    "start": "2026-05-02",
+    "end": "2026-05-27",
+    "kind": "Field work",
+    "title": "Land preparation and planting for the 2026 season",
+    "place": "Teaching, Research and Demonstration Farm",
+    "summary": "Land was prepared and soybean, sorghum (Short Kaura) and groundnut planted from certified improved seed on the Centre's farm.",
+    "partners": [],
+    "photos": [
+      "/field/gallery/2026-05-02_farm-preparation_03.webp",
+      "/field/gallery/2026-05-27_planting-season_01.webp",
+      "/field/gallery/2026-05-27_planting-season_05.webp"
+    ],
+    "video": null
+  },
+  {
+    "slug": "okpanachi-inaugural-lecture",
+    "start": "2026-04-28",
+    "kind": "Lecture",
+    "title": "123rd University of Jos inaugural lecture by Prof. Uchele Okpanachi",
+    "place": "University of Jos",
+    "summary": "The Deputy Director (Training and Research) argued for turning waste into animal feed as part of a circular economy, reporting waste-based feeds with up to 16% more protein than conventional grains.",
+    "partners": [],
+    "photos": [
+      "/field/gallery/2026-04-28_inaugural-lecture_02.webp",
+      "/field/gallery/2026-04-28_inaugural-lecture_03.webp",
+      "/field/gallery/2026-04-28_inaugural-lecture_05.webp"
+    ],
+    "end": null,
+    "video": null
+  },
+  {
+    "slug": "tetfund-es-visit",
+    "start": "2026-03-29",
+    "kind": "Visit",
+    "title": "Visit of the TETFund Executive Secretary, Arc. Sonny Echono",
+    "place": "University of Jos",
+    "summary": "The Centre acknowledged the visit of TETFund's Executive Secretary to the University.",
+    "partners": [
+      "TETFund"
+    ],
+    "photos": [
+      "/field/gallery/2026-03-29_tetfund-es-visit_01.webp"
+    ],
+    "end": null,
+    "video": null
+  },
+  {
+    "slug": "postharvest-short-course",
+    "start": "2026-02-16",
+    "end": "2026-03-07",
+    "kind": "Short course",
+    "title": "Short course in post-harvest management of fresh produce",
+    "place": "TCoEFS, University of Jos",
+    "summary": "Two weeks of practical sessions on reducing losses after harvest, a field trip to EcoFarms and Agro Services, group business plans and certificates for every participant.",
+    "partners": [
+      "EcoFarms and Agro Services"
+    ],
+    "photos": [
+      "/field/gallery/2026-02-16_postharvest-course-launch_01.webp",
+      "/field/gallery/2026-02-16_postharvest-course-launch_02.webp",
+      "/field/gallery/2026-02-22_postharvest-course-day4_01.webp",
+      "/field/gallery/2026-02-22_postharvest-course-day4_02.webp",
+      "/field/gallery/2026-02-22_postharvest-ecofarms-trip_01.webp",
+      "/field/gallery/2026-03-07_postharvest-certificates_01.webp"
+    ],
+    "video": null
+  },
+  {
+    "slug": "tetfund-evaluation-feb-2026",
+    "start": "2026-02-17",
+    "kind": "Evaluation",
+    "title": "TETFund evaluation visit",
+    "place": "TCoEFS and University of Jos",
+    "summary": "A five-member delegation of TETFund evaluators visited the Centre and paid a courtesy call on the University.",
+    "partners": [
+      "TETFund"
+    ],
+    "photos": [
+      "/field/gallery/2026-02-17_tetfund-evaluation-centre_01.webp"
+    ],
+    "end": null,
+    "video": null
+  },
+  {
+    "slug": "broiler-cycle",
+    "start": "2025-12",
+    "kind": "Enterprise",
+    "title": "First broiler production cycle",
+    "place": "TCoEFS poultry unit",
+    "summary": "The Centre's first enterprise cycle raised broilers under research-led feeding and hygiene standards for the festive season.",
+    "partners": [],
+    "photos": [
+      "/field/gallery/2025-12-16_broiler-production_01.webp",
+      "/field/gallery/2025-12-16_broiler-production_02.webp"
+    ],
+    "end": null,
+    "video": null
+  },
+  {
+    "slug": "world-food-day-2025",
+    "start": "2025-10-16",
+    "end": "2025-10-19",
+    "kind": "Event",
+    "title": "World Food Day 2025, Plateau State celebration",
+    "place": "Jos, Plateau State",
+    "summary": "The Director delivered the keynote at the State's celebration under the theme “Hand in Hand for Better Foods and a Better Future”, covered by Channels Television.",
+    "partners": [
+      "Plateau State Government"
+    ],
+    "photos": [
+      "/field/gallery/2025-10-19_world-food-day_03.webp",
+      "/field/gallery/2025-10-19_world-food-day_04.webp",
+      "/field/gallery/2025-10-19_world-food-day_05.webp"
+    ],
+    "video": null
+  },
+  {
+    "slug": "uslge-rsg-mission-2025",
+    "start": "2025-10-14",
+    "end": "2025-10-19",
+    "kind": "Visit",
+    "title": "U.S. delegation's evaluation mission for small ruminant development",
+    "place": "Jos and Vom, Plateau State",
+    "summary": "A week-long mission by USLGE and RSG: the Veterinary Teaching Hospital, Plateau L-PRES, local sheep and goat farmers and the National Veterinary Research Institute, Vom.",
+    "partners": [
+      "U.S. Livestock Genetics Export",
+      "Reproduction Specialty Group",
+      "Plateau L-PRES",
+      "NVRI Vom"
+    ],
+    "photos": [
+      "/field/gallery/2025-10-14_uslge-rsg-arrival_01.webp",
+      "/field/gallery/2025-10-14_uslge-rsg-vet-hospital_01.webp",
+      "/field/gallery/2025-10-14_uslge-rsg-vet-hospital_02.webp",
+      "/field/gallery/2025-10-18_uslge-rsg-farmer-visit_01.webp",
+      "/field/gallery/2025-10-18_uslge-rsg-farmer-visit_02.webp",
+      "/field/gallery/2025-10-18_uslge-rsg-farmer-visit_03.webp",
+      "/field/gallery/2025-10-18_uslge-rsg-lpres-office_01.webp",
+      "/field/gallery/2025-10-19_uslge-rsg-nvri-vom_01.webp",
+      "/field/gallery/2025-10-19_uslge-rsg-nvri-vom_02.webp"
+    ],
+    "video": null
+  },
+  {
+    "slug": "capacity-workshop-2025",
+    "start": "2025-09-28",
+    "end": "2025-10-06",
+    "kind": "Workshop",
+    "title": "Four-day capacity-building workshop",
+    "place": "Miango Rest Home, Jos",
+    "summary": "“Repositioning TCoEFS for teaching, research, innovation excellence and institutional sustainability”: industry partnerships, strategic planning, TETFund's Disbursement-Linked Indicators and tours of the farm, laboratories and Veterinary Teaching Hospital.",
+    "partners": [],
+    "photos": [
+      "/field/gallery/2025-09-28_capacity-workshop-opening_01.webp",
+      "/field/gallery/2025-10-01_vet-teaching-hospital_03.webp",
+      "/field/gallery/2025-10-01_vet-teaching-hospital_05.webp",
+      "/field/gallery/2025-10-01_workshop-farm-tour_02.webp",
+      "/field/gallery/2025-10-06_capacity-workshop-closing_01.webp"
+    ],
+    "video": null
+  },
+  {
+    "slug": "saa-giz-visit",
+    "start": "2025-08-15",
+    "kind": "Visit",
+    "title": "Sasakawa Africa Association and GIZ engagement visit",
+    "place": "University of Jos",
+    "summary": "Talks on bringing climate-smart and regenerative agriculture, including potato agroforestry, into curricula, and on Farmer Field Business Schools and evidence-based policy, under the SIFTAS project.",
+    "partners": [
+      "Sasakawa Africa Association",
+      "GIZ"
+    ],
+    "photos": [],
+    "end": null,
+    "video": null
+  }
+];
+
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function part(d: string) {
+  const [y, m, day] = d.split("-").map(Number);
+  return { y, m, day };
+}
+
+/** "4 to 6 November 2026", "October 2026", "16 February to 7 March 2026" */
+export function eventDate(e: Pick<CentreEvent, "start" | "end">) {
+  const a = part(e.start);
+  if (!a.day) return `${MONTHS[a.m - 1]} ${a.y}`;
+  if (!e.end) return `${a.day} ${MONTHS[a.m - 1]} ${a.y}`;
+  const b = part(e.end);
+  if (a.m === b.m && a.y === b.y) return `${a.day} to ${b.day} ${MONTHS[a.m - 1]} ${a.y}`;
+  return `${a.day} ${MONTHS[a.m - 1]} to ${b.day} ${MONTHS[b.m - 1]} ${b.y}`;
+}
