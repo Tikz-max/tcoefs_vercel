@@ -1,10 +1,12 @@
 import { Portrait } from "@/components/site/profile";
 import { ButtonLink, Eyebrow, TextLink } from "@/components/site/ui";
 import { Reveal } from "@/components/site/motion";
-import { deputies, director } from "@/lib/data/leadership";
+import { getTeam } from "@/lib/content/team";
 
 /** Introduces the Director and deputies, drawn from the leadership data. */
-export default function Director() {
+export default async function Director() {
+  const { director, deputies } = await getTeam();
+  if (!director) return null;
   // First two sentences of the published executive profile. Sentence ends
   // must follow a full word so "Prof." and initials do not split the text.
   const profile = director.featuredSummary ?? "";

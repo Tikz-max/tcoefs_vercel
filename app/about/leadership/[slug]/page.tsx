@@ -2,34 +2,47 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, FileText, Mail, Phone } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Portrait } from "@/components/site/profile";
 import { Contours } from "@/components/site/ui";
 import { Reveal } from "@/components/site/motion";
-import {
-  getLeadershipProfile,
-  leadershipProfiles,
-} from "@/lib/data/leadership";
+import { getTeamProfile, getTeamProfiles } from "@/lib/content/team";
+import { leadershipProfiles } from "@/lib/data/leadership";
+
+export const revalidate = 300;
+// Profiles added from the admin after the last build are rendered on demand.
+export const dynamicParams = true;
+
+const SITE = "https://www.tcoefs-unijos.org";
 
 type ProfilePageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return leadershipProfiles.map((profile) => ({ slug: profile.slug }));
+export async function generateStaticParams() {
+  const profiles = await getTeamProfiles().catch(() => leadershipProfiles);
+  return profiles.map((profile) => ({ slug: profile.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ProfilePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const profile = getLeadershipProfile(slug);
+  const profile = await getTeamProfile(slug);
   if (!profile) return { title: "Leadership Profile" };
+  const description = `${profile.name} - ${profile.roleAtCentre ?? profile.role}, ${profile.specialization}.`;
   return {
     title: `${profile.name} | Leadership and Scientific Team`,
-    description: `${profile.name} - ${profile.role}, ${profile.specialization}.`,
+    description,
+    alternates: { canonical: `/about/leadership/${profile.slug}` },
+    openGraph: {
+      title: profile.name,
+      description,
+      type: "profile",
+      ...(profile.image ? { images: [{ url: profile.image }] } : {}),
+    },
   };
 }
 
@@ -59,8 +72,11 @@ function ContentSection({
 
 export default async function ProfilePage({ params }: ProfilePageProps) {
   const { slug } = await params;
-  const profile = getLeadershipProfile(slug);
+  const profile = await getTeamProfile(slug);
   if (!profile) notFound();
+
+  const publications = profile.publications ?? [];
+  const links = profile.links ?? [];
 
   const sections = [
     profile.profileSummary?.length
@@ -72,14 +88,46 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
     profile.researchInterests?.length
       ? { id: "interests", title: "Research interests" }
       : null,
+    publications.length
+      ? { id: "publications", title: "Publications" }
+      : null,
   ].filter(Boolean) as { id: string; title: string }[];
+  const indexOf = (id: string) =>
+    String(sections.findIndex((s) => s.id === id) + 1).padStart(2, "0");
 
-  const hasContact = profile.email || profile.phone || profile.googleScholar;
+  const hasContact =
+    profile.email || profile.phone || profile.googleScholar || links.length > 0;
+
+  // Structured data so search engines understand the profile.
+  const personLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    jobTitle: profile.roleAtCentre ?? profile.role,
+    url: `${SITE}/about/leadership/${profile.slug}`,
+    ...(profile.image
+      ? { image: profile.image.startsWith("http") ? profile.image : `${SITE}${profile.image}` }
+      : {}),
+    ...(profile.email ? { email: `mailto:${profile.email}` } : {}),
+    knowsAbout: profile.researchInterests ?? [],
+    worksFor: {
+      "@type": "Organization",
+      name: "TETFund Centre of Excellence in Food Security, University of Jos",
+      url: SITE,
+    },
+    sameAs: [profile.googleScholar, ...links.map((l) => l.url)].filter(Boolean),
+  };
 
   return (
     <>
       <Navbar />
       <main id="main">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <section className="grain relative overflow-hidden bg-forest text-white">
           <Contours
             seed={profile.name.length}
@@ -205,6 +253,19 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
                           </a>
                         </li>
                       )}
+                      {links.map((link) => (
+                        <li key={link.url}>
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex items-center gap-3 text-ink"
+                          >
+                            <ArrowUpRight className="size-4 shrink-0 text-pine" />
+                            <span className="link-draw pb-0.5">{link.label}</span>
+                          </a>
+                        </li>
+                      ))}
                     </ul>
                   ) : (
                     <p className="text-[0.9375rem] leading-relaxed text-stone">
@@ -235,7 +296,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               {profile.profileSummary?.length ? (
                 <ContentSection
                   id="summary"
-                  index="01"
+                  index={indexOf("summary")}
                   title="Professional summary"
                 >
                   <div className="space-y-5">
@@ -258,7 +319,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               {profile.qualifications?.length ? (
                 <ContentSection
                   id="qualifications"
-                  index="02"
+                  index={indexOf("qualifications")}
                   title="Qualifications"
                 >
                   <ul>
@@ -277,7 +338,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               {profile.researchInterests?.length ? (
                 <ContentSection
                   id="interests"
-                  index="03"
+                  index={indexOf("interests")}
                   title="Research interests"
                 >
                   <ul className="flex flex-wrap gap-2">
@@ -287,6 +348,46 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
                         className="rounded-full border border-ink/20 px-4 py-2 text-[0.9rem] text-ink"
                       >
                         {interest}
+                      </li>
+                    ))}
+                  </ul>
+                </ContentSection>
+              ) : null}
+
+              {publications.length ? (
+                <ContentSection
+                  id="publications"
+                  index={indexOf("publications")}
+                  title="Publications"
+                >
+                  <p className="mb-5 text-[0.9375rem] text-stone">
+                    Selected work associated with TCoEFS.
+                  </p>
+                  <ul>
+                    {publications.map((pub, i) => (
+                      <li
+                        key={`${pub.url ?? ""}-${i}`}
+                        className="border-b border-line py-4 first:pt-0 last:border-b-0"
+                      >
+                        {pub.url ? (
+                          <a
+                            href={pub.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex items-start gap-3 text-ink"
+                          >
+                            <FileText className="mt-1 size-4 shrink-0 text-pine" />
+                            <span className="link-draw pb-0.5 text-[1rem] leading-relaxed">
+                              {pub.title || pub.url}
+                            </span>
+                            <ArrowUpRight className="mt-1 size-4 shrink-0 text-stone transition-colors group-hover:text-pine" />
+                          </a>
+                        ) : (
+                          <p className="flex items-start gap-3 text-[1rem] leading-relaxed text-ink">
+                            <FileText className="mt-1 size-4 shrink-0 text-pine" />
+                            {pub.title}
+                          </p>
+                        )}
                       </li>
                     ))}
                   </ul>

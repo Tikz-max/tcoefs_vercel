@@ -21,5 +21,14 @@ export async function POST(request: Request) {
   }
   const refreshed = paths.filter((p) => ALLOWED.has(p));
   refreshed.forEach((p) => revalidatePath(p));
+  // Team changes: the leadership page, every profile page, the homepage
+  // leadership block and the sitemap.
+  if (paths.includes("/about/leadership")) {
+    revalidatePath("/about/leadership");
+    revalidatePath("/about/leadership/[slug]", "page");
+    revalidatePath("/");
+    revalidatePath("/sitemap.xml");
+    refreshed.push("/about/leadership");
+  }
   return NextResponse.json({ success: true, refreshed });
 }

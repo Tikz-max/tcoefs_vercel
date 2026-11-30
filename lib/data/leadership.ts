@@ -17,7 +17,22 @@ export type TeamProfile = {
   email?: string;
   phone?: string;
   googleScholar?: string;
+  /** Other public profiles (ORCID, ResearchGate, LinkedIn, Academia...). */
+  links?: ProfileLink[];
+  /** Publications associated with TCoEFS: a title, a link, or both. */
+  publications?: Publication[];
 };
+
+export type ProfileLink = { label: string; url: string };
+export type Publication = { title: string; url?: string };
+
+export const TEAM_GROUPS: TeamGroup[] = [
+  "Director",
+  "Deputy",
+  "Scientific Team",
+  "Administrative & Support",
+  "Developer",
+];
 
 export const director: TeamProfile = {
   slug: "dauda-bawa",
@@ -43,6 +58,11 @@ export const deputies: TeamProfile[] = [
     roleAtCentre: "Deputy Director (Innovation and Entrepreneurship)",
     email: "deshik@unijos.edu.ng",
     googleScholar: "https://scholar.google.com/citations?user=z5ObiLQAAAAJ&hl=en",
+    links: [
+      { label: "ORCID", url: "https://orcid.org/0000-0001-8786-0553" },
+      { label: "ResearchGate", url: "https://www.researchgate.net/profile/Kyenpiya-Deshi" },
+      { label: "LinkedIn", url: "https://ng.linkedin.com/in/kyenpiya-deshi-8a1b932a9" },
+    ],
     phone: "+2348060997792",
     qualifications: ["PhD Plant Physiology", "M.Sc. Cytogenetics and Plant Breeding"],
     researchInterests: [
@@ -75,6 +95,10 @@ export const deputies: TeamProfile[] = [
     email: "Okpanachiu@unijos.edu.ng",
     googleScholar: "https://scholar.google.com/citations?hl=en&user=16hLHPcAAAAJ",
     phone: "+2348034377953",
+    publications: [
+      { title: "Journal article (njast.com.ng)", url: "http://njast.com.ng/index.php/home/article/view/320" },
+      { title: "Journal article, DOI 10.19080/NFSIJ.2024.13.555855", url: "https://doi.org/10.19080/NFSIJ.2024.13.555855" },
+    ],
     qualifications: [
       "B.Agric. Animal Production",
       "M.Sc. Animal Nutrition & Biochemistry",
@@ -145,6 +169,19 @@ export const scientificTeam: TeamProfile[] = [
     phone: "+2348039665035",
     qualifications: ["M.Sc. Agricultural Economics"],
     researchInterests: ["Agricultural Economics", "Agribusiness", "Development Economics", "Production Economics"],
+    publications: [
+      { title: "Journal article (jaat.fudutsinma.edu.ng)", url: "https://jaat.fudutsinma.edu.ng/index.php/jaat/article/view/49" },
+      { title: "Journal article (dergipark.org.tr)", url: "https://dergipark.org.tr/en/pub/alanyaakademik/article/1099349" },
+      { title: "FAO AGRIS record", url: "https://agris.fao.org/search/en/providers/125659/records/6970ba3ebd789e57df2cf779" },
+      {
+        title: "Determinants of climate-resilient agricultural practices and food security outcomes among smallholder maize farmers in Plateau State, Nigeria",
+        url: "https://www.researchgate.net/publication/400222627",
+      },
+      {
+        title: "Socioeconomic determinants of rice consumption and price sensitivity among University of Jos staff, Plateau State, Nigeria",
+        url: "https://www.researchgate.net/publication/400221882",
+      },
+    ],
     profileSummary: [
       "Daniel A. Idakwo is a lecturer and doctoral researcher in Agricultural Economics at the University of Jos, Nigeria, with a strong commitment to advancing empirical research and policy-relevant analysis in the field of development economics.",
       "His academic work is situated at the intersection of food security, rural livelihoods, and applied econometrics, with particular emphasis on smallholder agriculture and household welfare dynamics in Nigeria.",
@@ -161,6 +198,7 @@ export const scientificTeam: TeamProfile[] = [
     image: "/people/solomon-folorunso.jpg",
     roleAtCentre: "Researcher / Ag. Thematic Head",
     email: "folorunsos@unijos.edu.ng",
+    googleScholar: "https://scholar.google.com/citations?user=4lK2vvoAAAAJ&hl=en",
     phone: "+2348037018157",
     qualifications: ["B. Agriculture", "M.Sc.", "PhD"],
     researchInterests: ["Agricultural Development Economics", "Agricultural Production Economics"],
@@ -192,7 +230,8 @@ export const scientificTeam: TeamProfile[] = [
       "His academic specialization lies in Animal Products and Processing Nutrition, with research interests focused on animal products processing, functional foods, meat science, phytomedicine, molecular docking, and nanotechnology applications in food and animal production systems.",
       "His research integrates animal science with emerging interdisciplinary approaches aimed at improving food quality, nutritional value, and sustainable livestock production systems. His work explores how bioactive compounds, advanced food processing technologies, and nutritional innovations can enhance animal-derived foods and contribute to disease prevention through functional food development.",
       "He has authored and co-authored several peer-reviewed publications in reputable journals, contributing to studies on animal nutrition, livestock performance, meat quality, and sustainable animal production practices.",
-      "In addition to his teaching and research responsibilities, Dr. Oshibanjo contributes to interdisciplinary agricultural research initiatives and serves as a researcher and scientific team member at the TETFund Centre of Excellence in Food Security (TCoEFS) at the University of Jos, where he collaborates with experts across agriculture, veterinary science, and public health to address food security and One Health challenges in Nigeria and Africa."
+      "In addition to his teaching and research responsibilities, Dr. Oshibanjo contributes to interdisciplinary agricultural research initiatives and serves as a researcher and scientific team member at the TETFund Centre of Excellence in Food Security (TCoEFS) at the University of Jos, where he collaborates with experts across agriculture, veterinary science, and public health to address food security and One Health challenges in Nigeria and Africa.",
+      "Through teaching, mentorship, and research leadership, Dr. Oshibanjo continues to advance innovation in animal production and products, functional food development, and sustainable agricultural systems, contributing to improved nutrition, livestock productivity, and food security."
     ],
   },
   {
@@ -273,8 +312,12 @@ export const scientificTeam: TeamProfile[] = [
     name: "Assoc. Prof. Asinamai Athliamai Bitrus",
     role: "Scientific Team Member",
     group: "Scientific Team",
-    specialization: "Animal Production",
+    specialization: "Veterinary Microbiology / Antimicrobial Resistance",
     image: "/people/asinamai-bitrus.jpeg",
+    roleAtCentre: "Researcher / Scientific Team Member",
+    publications: [
+      { title: "Nigerian Veterinary Journal article, DOI 10.4314/nvj.v46i4.7", url: "https://dx.doi.org/10.4314/nvj.v46i4.7" },
+    ],
     email: "bitrusaa@unijos.edu.ng",
     googleScholar: "https://scholar.google.com/citations?user=e4AwF9IAAAAJ&hl=en",
     phone: "+2348065680664",
@@ -294,18 +337,40 @@ export const scientificTeam: TeamProfile[] = [
   },
   {
     slug: "daniel-bwala",
-    name: "Daniel Bwala",
+    name: "Mr. Daniel Thlama Mshelbwala",
     role: "Scientific Team Member",
     group: "Scientific Team",
-    specialization: "Crop Production",
+    specialization: "Agroforestry and Ecosystem Management",
+    image: "/people/daniel-mshelbwala.jpg",
+    imagePosition: "center 20%",
+    roleAtCentre: "Scientific Team Member",
+    email: "mshelbwalat@unijos.edu.ng",
+    phone: "+2348065520658",
+    qualifications: ["B.Tech. Forestry and Wildlife Management", "M.Tech. Forest Biology and Ecology"],
+    researchInterests: [
+      "Forest Ecosystem Management",
+      "Agroforestry",
+      "Biodiversity Conservation",
+      "Climate Change Mitigation",
+      "Ethnoforestry",
+    ],
+    profileSummary: [
+      "Daniel Thlama Mshelbwala is a forestry and environmental management professional with extensive experience in forestry, biodiversity conservation, environmental management, climate change, community livelihood development, ecosystem management, research, consultancy, and teaching.",
+      "He holds a B.Tech. in Forestry and Wildlife Management and an M.Tech. in Forest Biology and Ecology, with a PhD in Environmental Management in view. He has served as a lecturer at the University of Jos and Federal University Wukari, combining teaching, research, student supervision, departmental administration, and community-oriented environmental activities.",
+      "His professional experience includes consultancy and training in community-based forestry, biodiversity conservation, catchment management, forest ecology, and climate change. He has worked with initiatives involving Community-Based Forestry, ACReSAL teams, and the Nigeria Erosion and Watershed Management Project (NEWMAP), and has trained farmers and herders on climate change, its causes and impacts, and mitigation approaches.",
+      "He has contributed to research through publications and conference presentations covering agroforestry, biodiversity conservation, climate change mitigation, forest products, ecosystem management, and sustainable natural-resource use."
+    ],
   },
   {
     slug: "adebayo-adeniyi",
     name: "Mr. Adebayo Kunle Adeniyi",
     role: "Scientific Team Member",
     group: "Scientific Team",
-    specialization: "Animal Production",
+    specialization: "Food Science",
     image: "/people/adebayo-adeniyi.jpg",
+    publications: [
+      { title: "Journal article, DOI 10.19080/NFSIJ.2024.13.555855", url: "https://doi.org/10.19080/NFSIJ.2024.13.555855" },
+    ],
     imagePosition: "center 34%",
     roleAtCentre: "Researcher / Scientific Team Member",
     email: "kunlea@unijos.edu.ng",
@@ -325,8 +390,13 @@ export const scientificTeam: TeamProfile[] = [
     name: "Dr. Simi Sekyen Goyol",
     role: "Scientific Team Member",
     group: "Scientific Team",
-    specialization: "Geography",
+    specialization: "Climate Change, Disaster and Gender",
     image: "/people/simi-chuktu.jpg",
+    links: [
+      { label: "ORCID", url: "https://orcid.org/0000-0002-1151-722X" },
+      { label: "ResearchGate", url: "https://www.researchgate.net/profile/Simi-Goyol" },
+      { label: "Academia", url: "https://independent.academia.edu/GoyolSimi" },
+    ],
     imagePosition: "center 33%",
     roleAtCentre: "Safeguard Officer / Scientific Team Member",
     googleScholar: "https://scholar.google.com/citations?user=ZgBdShIAAAAJ&hl=en",
@@ -349,11 +419,12 @@ export const scientificTeam: TeamProfile[] = [
   },
   {
     slug: "mohammed-yahaya",
-    name: "Mr. Mohammed Musa Yahaya",
+    name: "Mr. Musa Yahaya Mohammed",
     role: "Scientific Team Member",
     group: "Scientific Team",
-    specialization: "Animal Production",
+    specialization: "Animal Production (Fisheries and Aquaculture)",
     image: "/people/mohammed-yahaya.jpg",
+    roleAtCentre: "Scientific Team Member",
     imagePosition: "center 35%",
     email: "yahayam@unijos.edu.ng",
     googleScholar: "https://scholar.google.com/citations?user=IOhf3psAAAAJ&hl=en",
@@ -371,7 +442,7 @@ export const scientificTeam: TeamProfile[] = [
     name: "Dr. Elijah Akintunde",
     role: "Scientific Team Member",
     group: "Scientific Team",
-    specialization: "Geography",
+    specialization: "Disaster Risk Management and Gender",
     image: "/people/elijah-akintunde.jpeg",
     roleAtCentre: "Scientific Team Member",
     googleScholar: "https://scholar.google.com/citations?hl=en&user=gW6u-5QAAAAJ",
@@ -408,6 +479,12 @@ export const scientificTeam: TeamProfile[] = [
     roleAtCentre: "Researcher / Visiting Lecturer",
     email: "kumswas@unijos.edu.ng",
     googleScholar: "https://scholar.google.com/citations?user=Crm1FmQAAAAJ&hl=en",
+    publications: [
+      {
+        title: "Publication listed on Google Scholar",
+        url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Crm1FmQAAAAJ&citation_for_view=Crm1FmQAAAAJ:IT1MJ6E3JesC",
+      },
+    ],
     qualifications: ["PhD Sociology"],
     researchInterests: ["Sociology", "Demography", "Gender", "Qualitative Research Methodology"],
     profileSummary: [
@@ -425,7 +502,13 @@ export const supportTeam: TeamProfile[] = [
     name: "Jimme Garba Matyek",
     role: "Communication & Documentation Officer",
     group: "Administrative & Support",
-    specialization: "Mass Communication",
+    specialization: "Science Communication",
+    publications: [
+      {
+        title: "Public communication of science, technology and innovation by African media research journals: insights from Egypt, Nigeria and South Africa (2016–2023)",
+        url: "https://www.researchgate.net/publication/400814224",
+      },
+    ],
     image: "/people/jimme-matyek.png",
     roleAtCentre: "Communication and Documentation Officer",
     email: "matyekj@unijos.edu.ng",
@@ -446,6 +529,85 @@ export const supportTeam: TeamProfile[] = [
     ],
   },
   {
+    slug: "james-jimwan",
+    name: "Mr. James Retpan Jimwan",
+    role: "Adjunct Administrative Supervisor",
+    group: "Administrative & Support",
+    specialization: "Administration, Human Resources and Public Policy",
+    image: "/people/james-jimwan.jpg",
+    imagePosition: "center 25%",
+    roleAtCentre: "Adjunct Administrative Supervisor",
+    email: "jimwanr@unijos.edu.ng",
+    phone: "+2348036166721",
+    qualifications: [
+      "Master of Research and Public Policy (MRPP)",
+      "M.A. Law and Diplomacy (MALD)",
+      "B.A. Linguistics",
+    ],
+    researchInterests: [
+      "Administration & Human Resources",
+      "Public Policy",
+      "Research Administration",
+    ],
+    profileSummary: [
+      "James Retpan Jimwan is a senior university administrator at the University of Jos with over 15 years of progressive experience in university administration, governance and institutional development. He serves as Deputy Registrar in the Registry and as Adjunct Administrative Supervisor at the TETFund Centre of Excellence in Food Security (TCoEFS).",
+      "At TCoEFS he supports the Centre's administrative coordination, programme implementation and institutional development, with responsibilities spanning research and general administration, project and grant coordination, capacity-building programmes, institutional partnerships, and stakeholder engagement with researchers, government institutions and development partners.",
+      "His professional connection with agriculture dates back to his service as the pioneer Faculty Officer of the Faculty of Agriculture, University of Jos, where he played a foundational role in establishing the Faculty's administrative operations and served as Secretary to the Faculty Board and key committees, including Management, Admissions, Examinations and Staff Appraisal.",
+      "Across the University he has served on and supported committees dealing with appointments and promotions, staff appraisal, disciplinary matters, scheme-of-service development, Registry digitisation and institutional reporting.",
+      "He holds a Master's degree in Research and Public Policy (MRPP), a Master of Arts in Law and Diplomacy (MALD), and a B.A. in Linguistics, complemented by professional training in management and digital competency, including ICDL Africa certification. He is a member of the Nigerian Institute of Management (Chartered) and the Association of Nigerian University Professional Administrators (ANUPA)."
+    ],
+  },
+  {
+    slug: "miapkum-longbaam",
+    name: "Mr. Miapkum Peter Longbaam",
+    role: "Assistant Registrar / Secretary",
+    group: "Administrative & Support",
+    specialization: "Administration (Registry)",
+    image: "/people/miapkum-longbaam.jpg",
+    imagePosition: "center 25%",
+    roleAtCentre: "Assistant Registrar / Secretary of the Centre",
+    email: "longbaamm@unijos.edu.ng",
+    phone: "+2347031162368",
+    qualifications: ["B.Sc. Political Science", "M.Sc. International Relations and Strategic Studies"],
+    researchInterests: ["Governance", "Institutional Administration", "Coordination"],
+    profileSummary: [
+      "Miapkum Peter Longbaam is a university administrator and Assistant Registrar at the University of Jos, with progressive experience spanning university governance, institutional administration, strategic coordination, staff management, committee leadership, and organisational development. He holds a B.Sc. in Political Science and an M.Sc. in International Relations and Strategic Studies from the University of Jos.",
+      "Since joining the University of Jos in 2016, he has served across key administrative units, including the Centre for Continuing Education, University Health Services, Directorate of Physical Facilities, Faculty of Environmental Sciences, and the TETFund Centre of Excellence in Food Security. He currently serves as Secretary of the Centre, where he coordinates day-to-day administration, supports strategic implementation, supervises staff, manages institutional communication, and facilitates meetings, committees, programmes, and operational processes.",
+      "He has served as Secretary, Chairman, and member of numerous statutory, standing, accreditation, disciplinary, appraisal, examination, curriculum, and development committees. He is a member of the Association of Nigerian Universities Professional Administrators (ANUPA) and has facilitated capacity-building sessions on effective communication and emotional intelligence."
+    ],
+  },
+  {
+    slug: "anna-lawal",
+    name: "Mrs. Anna Lawal",
+    role: "Finance Officer",
+    group: "Administrative & Support",
+    specialization: "Accounting",
+    image: "/people/anna-lawal.jpg",
+    imagePosition: "center 30%",
+    roleAtCentre: "Finance Officer",
+    email: "lawalan@unijos.edu.ng",
+    phone: "+2348039795287",
+    qualifications: ["HND Accounting", "Certified National Accountant (CNA)"],
+    researchInterests: ["Financial Management", "Accounting and Auditing", "Team Management"],
+    profileSummary: [
+      "Mrs. Anna Lawal is the Finance Officer of the TETFund Centre of Excellence in Food Security. She holds an HND in Accounting and is a Certified National Accountant (CNA). She is a member of the Chartered Institute of Forensic and Certified Fraud Examiners of Nigeria and the Nigerian Institute of Management."
+    ],
+  },
+  {
+    slug: "tangsan-moses",
+    name: "Mr. Tangsan Nanpan Moses",
+    role: "Auditor",
+    group: "Administrative & Support",
+    specialization: "Accounting",
+    image: "/people/tangsan-moses.jpg",
+    imagePosition: "center 30%",
+    roleAtCentre: "Auditor",
+    email: "mosest@unijos.edu.ng",
+    phone: "+2347038242874",
+    qualifications: ["Master's in Public Sector Accounting"],
+    researchInterests: ["Auditing"],
+  },
+  {
     slug: "john-bawa",
     name: "John Bawa",
     role: "Data Analyst, IT Systems Specialist",
@@ -454,6 +616,9 @@ export const supportTeam: TeamProfile[] = [
     image: "/people/john-bawa.jpg",
     roleAtCentre: "Data Analyst, IT Systems Specialist",
     email: "dauda.bawa@binghamuni.edu.ng",
+    links: [
+      { label: "ResearchGate", url: "https://www.researchgate.net/profile/John-Dauda-Bawa/research" },
+    ],
     phone: "+2348138046523",
     qualifications: ["B.Sc. Economics", "Agricultural Economics"],
     researchInterests: [
