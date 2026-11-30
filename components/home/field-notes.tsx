@@ -15,9 +15,14 @@ export default function FieldNotes() {
             <p className="text-[0.95rem] font-medium text-pine">News</p>
             <h2 id="field-notes" className="display mt-3 text-[clamp(2.25rem,4.8vw,4.25rem)] text-ink">Latest from the Centre</h2>
           </div>
-          <a href="https://blog.tcoefs-unijos.org" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[0.975rem] font-semibold text-pine">
-            All stories on the blog <ArrowUpRight className="size-4" />
-          </a>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/social" className="inline-flex items-center gap-1.5 text-[0.975rem] font-semibold text-pine">
+              Follow us on social media
+            </Link>
+            <a href="https://blog.tcoefs-unijos.org" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[0.975rem] font-semibold text-pine">
+              All stories on the blog <ArrowUpRight className="size-4" />
+            </a>
+          </div>
         </div>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
