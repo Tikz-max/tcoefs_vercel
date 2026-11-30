@@ -1,9 +1,7 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
-import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/red-hat-display/wght.css";
+import "@fontsource-variable/red-hat-text/wght.css";
 import "./globals.css";
 import { MotionProvider } from "@/components/site/motion";
 

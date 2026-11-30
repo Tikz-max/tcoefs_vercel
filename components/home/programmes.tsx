@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Stagger } from "@/components/site/motion";
 import { SectionHeader } from "@/components/site/ui";
 
@@ -52,7 +51,7 @@ export default function Programmes() {
               href={p.href}
               className="group flex h-full flex-col"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-forest">
+              <div className="relative aspect-[4/3] overflow-hidden rounded bg-mist">
                 <Image
                   src={p.image}
                   alt={p.alt}
@@ -60,15 +59,11 @@ export default function Programmes() {
                   sizes="(min-width: 768px) 30vw, 100vw"
                   className="object-cover transition-transform duration-500 ease-expo group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/5 to-ink/35 transition-opacity duration-300 group-hover:opacity-80" />
-                <span className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all duration-500 ease-expo group-hover:bg-wheat group-hover:text-ink">
-                  <ArrowUpRight className="size-[1.125rem] transition-transform duration-500 ease-expo group-hover:rotate-45" />
-                </span>
-                <h3 className="display display-md absolute inset-x-5 bottom-5 text-white">
-                  {p.title}
-                </h3>
               </div>
-              <p className="mt-5 max-w-sm text-[0.9875rem] leading-relaxed text-stone">
+              <h3 className="display display-md mt-5 text-ink group-hover:text-pine">
+                {p.title}
+              </h3>
+              <p className="mt-2 max-w-sm text-[0.9875rem] leading-relaxed text-stone">
                 {p.description}
               </p>
               <span className="mt-4 inline-flex text-[0.9375rem] font-medium text-pine">

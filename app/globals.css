@@ -28,7 +28,7 @@
     --chart-3: oklch(0.398 0.07 227.392);
     --chart-4: oklch(0.828 0.189 84.429);
     --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
+    --radius: 0.375rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
@@ -75,17 +75,17 @@
 }
 
 @theme inline {
-    --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Newsreader Variable", "Newsreader", Georgia, serif;
+    --font-sans: "Red Hat Text Variable", "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Red Hat Text Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Red Hat Display Variable", "Red Hat Display", ui-sans-serif, system-ui, sans-serif;
 
     /* Palette drawn from the Jos Plateau: highland green, granite, sorghum gold */
-    --color-ink: #17221c;
-    --color-forest: #173a2b;
-    --color-pine: #1d6a3e;
-    --color-leaf: #14512f;
-    --color-sage: #c4d4c8;
-    --color-mist: #eef0eb;
+    --color-ink: #141a16;
+    --color-forest: #0f3d27;
+    --color-pine: #136338;
+    --color-leaf: #0b4f2c;
+    --color-sage: #bfd3c4;
+    --color-mist: #f0f1ed;
     --color-paper: #ffffff;
     --color-wheat: #d9a52b;
     --color-wheat-deep: #865a05;
@@ -240,10 +240,9 @@
     /* Heading scale: Newsreader, optical size follows the font size */
     .display {
         font-family: var(--font-display);
-        font-weight: 500;
-        font-optical-sizing: auto;
-        letter-spacing: -0.012em;
-        line-height: 1.1;
+        font-weight: 560;
+        letter-spacing: -0.025em;
+        line-height: 1.08;
         text-wrap: balance;
     }
     .display em {

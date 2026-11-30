@@ -18,6 +18,7 @@ import {
 } from "@/components/site/ui";
 import { IndexRows, P, SplitFeature, StatRow } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/motion";
+import Faq from "@/components/home/faq";
 
 export const metadata: Metadata = {
   title: "About the Centre",
@@ -223,6 +224,8 @@ export default function AboutPage() {
           />
           <StatRow stats={metrics} className="mt-12" />
         </Section>
+
+        <Faq />
       </main>
       <Footer />
     </>

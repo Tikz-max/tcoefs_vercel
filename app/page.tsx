@@ -3,14 +3,13 @@ import { Footer } from "@/components/footer";
 import Hero from "@/components/home/hero";
 import PartnersStrip from "@/components/home/partners-strip";
 import Director from "@/components/home/director";
-import About from "@/components/home/about";
+import Mandate from "@/components/home/mandate";
 import Programmes from "@/components/home/programmes";
 import Film from "@/components/home/film";
 import Research from "@/components/home/research";
 import Spotlights from "@/components/home/spotlights";
 import News, { type NewsItem } from "@/components/home/news";
 import Bulletin from "@/components/home/bulletin";
-import Faq from "@/components/home/faq";
 import FarmStory from "@/components/home/farm-story";
 import Livestock from "@/components/home/livestock";
 import Training from "@/components/home/training";
@@ -61,7 +60,7 @@ export default async function Home() {
         <Livestock />
         <Training />
         <FieldNotes />
-        <About stats={stats} />
+        <Mandate stats={stats} />
         <Director />
         <Programmes />
         <Research />
@@ -70,7 +69,6 @@ export default async function Home() {
         <News items={news} />
         <Bulletin />
         <PartnersStrip />
-        <Faq />
       </main>
       <Footer />
     </>
