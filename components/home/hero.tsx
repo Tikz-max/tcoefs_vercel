@@ -76,7 +76,7 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
         </div>
       ))}
       <style>{`@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-black/25" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[62%] bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-black/45 to-transparent" />
 
       {/* Previous / next (large screens: at the sides; phones: swipe or the controls below) */}
@@ -102,37 +102,36 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
       )}
 
       <div
-        className="shell flex h-full flex-col justify-end pb-24 sm:pb-24"
+        className="shell flex h-full flex-col justify-end pb-24"
         onMouseEnter={() => setHolding(true)}
         onMouseLeave={() => setHolding(false)}
         onFocusCapture={() => setHolding(true)}
         onBlurCapture={() => setHolding(false)}
       >
-        <p className="text-[0.95rem] font-medium text-lime">
-          TETFund Centre of Excellence in Food Security, University of Jos
-        </p>
-        <Kinetic
-          text="Where Nigeria's next harvest is researched"
-          className="mt-4 max-w-5xl text-[clamp(2.75rem,7.2vw,7rem)] font-bold leading-[0.95] tracking-[-0.045em]"
-        />
-        <div className="mt-10 grid gap-8 border-t border-white/25 pt-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6">
-            <p className="max-w-xl text-[1.0625rem] leading-relaxed text-white/80">
-              Research, training and enterprise on the Jos Plateau, from seed and soil to sheep,
-              goats and the market.
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-[0.875rem] font-medium text-lime">
+              TETFund Centre of Excellence in Food Security, University of Jos
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="#our-work" className="inline-flex h-12 items-center rounded-full bg-lime px-7 text-[0.975rem] font-semibold text-ink transition-transform hover:-translate-y-0.5">
+            <Kinetic
+              text="Where Nigeria's next harvest is researched"
+              className="mt-3 max-w-2xl text-[clamp(2.1rem,4.4vw,4.1rem)] font-bold leading-[1] tracking-[-0.04em] [text-shadow:0_2px_24px_rgb(0_0_0_/_0.35)]"
+            />
+            <p className="mt-4 max-w-lg text-[1rem] leading-relaxed text-white/85">
+              Research, training and enterprise on the Jos Plateau.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="#our-work" className="inline-flex h-11 items-center rounded-full bg-lime px-6 text-[0.95rem] font-semibold text-ink transition-transform hover:-translate-y-0.5">
                 See our work
               </Link>
-              <Link href="/programmes/postgraduate" className="inline-flex h-12 items-center rounded-full border border-white/35 px-7 text-[0.975rem] font-semibold text-white transition-colors hover:bg-white/10">
+              <Link href="/programmes/postgraduate" className="inline-flex h-11 items-center rounded-full border border-white/40 bg-black/10 px-6 text-[0.95rem] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10">
                 Study with us
               </Link>
             </div>
           </div>
 
           {/* Caption and slide controls */}
-          <div className="lg:col-span-6 lg:pl-8">
+          <div className="lg:col-span-5 lg:pl-8">
             <p aria-live="polite" className="min-h-[2.6em] text-[0.875rem] leading-snug text-white/80 lg:text-right">
               {slide?.caption || slide?.alt}
             </p>

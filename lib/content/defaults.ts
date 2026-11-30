@@ -35,6 +35,16 @@ export const defaultHeroSlides: HeroSlideView[] = [
     caption: "Students affiliated with the Centre on a study visit to Arla Dano Dairy Village, October 2026.",
   },
   {
+    src: "/hero/slides/inaugural-lecture.webp",
+    alt: "Academics in red and blue gowns standing on stage",
+    caption: "The 123rd University of Jos inaugural lecture, delivered by Deputy Director Prof. Uchele Okpanachi, April 2026.",
+  },
+  {
+    src: "/hero/slides/programme-pen.webp",
+    alt: "Goats and sheep in the animal pen for the small ruminant programme",
+    caption: "Animals in the pen for the small ruminant breed improvement programme, Veterinary Teaching Hospital, November 2026.",
+  },
+  {
     src: "/hero/slides/world-food-day-hall.webp",
     alt: "A packed hall facing a decorated stage at the World Food Day celebration",
     caption: "Plateau State's World Food Day 2025 celebration, where the Centre's Director gave the keynote.",
