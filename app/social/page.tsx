@@ -72,7 +72,7 @@ export default async function SocialPage() {
               {/* Facebook timeline */}
               <div className="lg:col-span-5">
                 <h2 className="display text-[clamp(1.75rem,3vw,2.5rem)] text-ink">On Facebook</h2>
-                <p className="mt-2 text-[0.975rem] text-stone">Our latest posts, updated automatically.</p>
+                <p className="mt-2 text-[0.975rem] text-stone">Our latest posts, updated automatically. Scroll inside the box to see more.</p>
                 <div className="mt-6">
                   <FacebookFeed />
                 </div>

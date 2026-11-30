@@ -10,7 +10,7 @@ import { FACEBOOK_PAGE_URL } from "@/lib/site";
  * 180 to 500px wide), and always offers a direct link in case Facebook is
  * blocked by the visitor's browser or network.
  */
-export function FacebookFeed({ height = 720 }: { height?: number }) {
+export function FacebookFeed({ height = 900 }: { height?: number }) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [near, setNear] = useState(false);

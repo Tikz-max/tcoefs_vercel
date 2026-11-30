@@ -119,7 +119,7 @@ export const socials = [
   {
     label: "Facebook",
     handle: "TCoEFS (Official)",
-    href: "https://www.facebook.com/share/19vqPg5CmF/",
+    href: "https://www.facebook.com/share/1NEhKDcopL/",
   },
   {
     label: "Instagram",
