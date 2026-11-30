@@ -21,7 +21,7 @@ export default function GalleryPage() {
           title="Our work in photographs"
           lede="The farm, the herds, the laboratories, the classrooms and the people we work with, from August 2025 to November 2026."
           image="/field/dairy-visit.webp"
-          imageAlt="TCoEFS students beside the cows in a milking parlour during their dairy study visit"
+          imageAlt="Students from the Faculties of Agriculture and Veterinary Medicine, affiliated with the Centre, in the Arla Dano milking parlour"
           imagePosition="center 35%"
           meta={[`${photos.length} photographs`, "Filter by theme", "Tap to view full screen"]}
         />

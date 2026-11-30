@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer";
 import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import { CheckList, Section, SectionHeader } from "@/components/site/ui";
-import { P } from "@/components/site/blocks";
+import { P, SplitFeature } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/motion";
 
 export const metadata: Metadata = {
@@ -172,6 +172,29 @@ export default function ProgrammesPage() {
             />
           </div>
         </Section>
+        <Section tone="mist">
+          <SplitFeature
+            image="/field/dairy-visit.webp"
+            imageAlt="Students from the Faculties of Agriculture and Veterinary Medicine, affiliated with the Centre, in the Arla Dano milking parlour"
+            secondaryImage="/field/gallery/2026-11-11_arla-dano-study-visit_04.webp"
+            secondaryAlt="Students in front of a farm tractor at the Dairy Village"
+            eyebrow="Learning beyond the classroom"
+            title="Three days inside a working dairy"
+            badge={{ value: "3 days", label: "Arla Dano Dairy Village, Kaduna" }}
+          >
+            <P>
+              In October 2026 two staff and six students from the University of Jos Faculties of
+              Agriculture and Veterinary Medicine, affiliated with the Centre, spent three days at Arla Dano&apos;s Dairy Village in Damau,
+              Kaduna State, following a commercial dairy value chain end to end.
+            </P>
+            <P delay={0.05}>
+              They saw herd management and controlled breeding, feed production and ration
+              formulation, mechanised milking, cold-chain management and on-site yoghurt
+              processing, and brought back lessons for teaching and research.
+            </P>
+          </SplitFeature>
+        </Section>
+
         <Gallery themes={["Training", "Students", "Laboratory"]} title="Learning in practice" page={8} tone="paper" id="page-gallery" />
       </main>
       <Footer />
