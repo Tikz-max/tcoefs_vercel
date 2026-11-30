@@ -90,7 +90,6 @@ export const deputies: TeamProfile[] = [
     group: "Deputy",
     specialization: "Animal Science, ruminant nutrition, and sustainable livestock production",
     image: "/people/uchele-okpanachi.jpg",
-    imagePosition: "center 15%",
     roleAtCentre: "Researcher and Deputy Director Training & Research",
     email: "Okpanachiu@unijos.edu.ng",
     googleScholar: "https://scholar.google.com/citations?hl=en&user=16hLHPcAAAAJ",
@@ -160,7 +159,7 @@ export const scientificTeam: TeamProfile[] = [
   },
   {
     slug: "daniel-idakwo",
-    name: "Daniel A. Idakwo",
+    name: "Mr. Daniel A. Idakwo",
     role: "Scientific Team Member",
     group: "Scientific Team",
     specialization: "Agricultural Economics",
@@ -499,7 +498,7 @@ export const scientificTeam: TeamProfile[] = [
 export const supportTeam: TeamProfile[] = [
   {
     slug: "jimme-matyek",
-    name: "Jimme Garba Matyek",
+    name: "Mr. Jimme Garba Matyek",
     role: "Communication & Documentation Officer",
     group: "Administrative & Support",
     specialization: "Science Communication",
@@ -609,7 +608,7 @@ export const supportTeam: TeamProfile[] = [
   },
   {
     slug: "john-bawa",
-    name: "John Bawa",
+    name: "Mr. John Bawa",
     role: "Data Analyst, IT Systems Specialist",
     group: "Administrative & Support",
     specialization: "Economics",

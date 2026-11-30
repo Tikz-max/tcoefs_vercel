@@ -234,7 +234,7 @@ export default function ResourcesPage() {
           lede="Access publications, reports, training materials, and knowledge products of the TETFund Centre of Excellence in Food Security."
         >
           {!loading && (
-            <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6 border-t border-[#cbd5e1] pt-6">
+            <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6 border-t border-[#c6cdc4] pt-6">
               {[
                 { label: "Total resources", value: resources.length },
                 { label: "Categories", value: CATEGORIES.length },

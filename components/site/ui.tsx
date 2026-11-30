@@ -48,7 +48,7 @@ const buttonVariants = {
   "outline-light":
     "border border-white/50 text-white hover:bg-white hover:text-ink",
   "outline-dark":
-    "border border-[#cbd5e1] bg-white text-ink hover:border-ink",
+    "border border-[#c6cdc4] bg-white text-ink hover:border-ink",
 } as const;
 
 export type ButtonVariant = keyof typeof buttonVariants;

@@ -67,7 +67,7 @@ export function PageHero({
               {meta.map((m) => (
                 <li
                   key={m}
-                  className="rounded-md border border-[#cbd5e1] bg-white px-3 py-1.5 text-[0.8125rem] font-medium text-ink"
+                  className="rounded-md border border-[#c6cdc4] bg-white px-3 py-1.5 text-[0.8125rem] font-medium text-ink"
                 >
                   {m}
                 </li>

@@ -48,22 +48,18 @@ export async function generateMetadata({
 
 function ContentSection({
   id,
-  index,
   title,
   children,
 }: {
   id: string;
-  index: string;
+  index?: string;
   title: string;
   children: ReactNode;
 }) {
   return (
     <Reveal as="section">
       <div id={id} className="scroll-mt-28 border-t border-line py-10">
-        <h2 className="eyebrow flex items-center gap-4 text-wheat-deep">
-          <span>{index}</span>
-          <span className="text-pine">{title}</span>
-        </h2>
+        <h2 className="display display-sm text-ink">{title}</h2>
         <div className="mt-7">{children}</div>
       </div>
     </Reveal>
@@ -92,8 +88,13 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
       ? { id: "publications", title: "Publications" }
       : null,
   ].filter(Boolean) as { id: string; title: string }[];
-  const indexOf = (id: string) =>
-    String(sections.findIndex((s) => s.id === id) + 1).padStart(2, "0");
+  const groupLabel: Record<string, string> = {
+    Director: "Director",
+    Deputy: "Deputy Director",
+    "Scientific Team": "Scientific team",
+    "Administrative & Support": "Administration and support",
+    Developer: "Administration and support",
+  };
 
   const hasContact =
     profile.email || profile.phone || profile.googleScholar || links.length > 0;
@@ -142,7 +143,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
                 <ArrowLeft className="size-4 transition-transform duration-500 ease-expo group-hover:-translate-x-1" />
                 Back to leadership
               </Link>
-              <p className="eyebrow mt-8 text-wheat">{profile.group}</p>
+              <p className="eyebrow mt-8 text-wheat">{groupLabel[profile.group] ?? profile.group}</p>
               <h1 className="display display-xl mt-5">{profile.name}</h1>
               <p className="mt-6 text-[1.125rem] font-medium text-white">
                 {profile.roleAtCentre ?? profile.role}
@@ -296,7 +297,6 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               {profile.profileSummary?.length ? (
                 <ContentSection
                   id="summary"
-                  index={indexOf("summary")}
                   title="Professional summary"
                 >
                   <div className="space-y-5">
@@ -319,7 +319,6 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               {profile.qualifications?.length ? (
                 <ContentSection
                   id="qualifications"
-                  index={indexOf("qualifications")}
                   title="Qualifications"
                 >
                   <ul>
@@ -338,7 +337,6 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               {profile.researchInterests?.length ? (
                 <ContentSection
                   id="interests"
-                  index={indexOf("interests")}
                   title="Research interests"
                 >
                   <ul className="flex flex-wrap gap-2">
@@ -357,7 +355,6 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               {publications.length ? (
                 <ContentSection
                   id="publications"
-                  index={indexOf("publications")}
                   title="Publications"
                 >
                   <p className="mb-5 text-[0.9375rem] text-stone">

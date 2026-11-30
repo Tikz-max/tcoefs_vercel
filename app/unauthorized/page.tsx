@@ -36,7 +36,7 @@ export default function UnauthorizedPage() {
           </Link>
           <Link
             href="/"
-            className="inline-flex h-12 items-center justify-center rounded-md border border-[#cbd5e1] text-[0.9375rem] font-semibold text-ink hover:border-ink"
+            className="inline-flex h-12 items-center justify-center rounded-md border border-[#c6cdc4] text-[0.9375rem] font-semibold text-ink hover:border-ink"
           >
             Back to the website
           </Link>

@@ -32,7 +32,7 @@ export default async function Director() {
           </p>
           <p className="prose-body mt-6 max-w-2xl text-stone">{summary}</p>
 
-          <ul className="mt-8 grid gap-4 border-t border-[#cbd5e1] pt-6 sm:grid-cols-2">
+          <ul className="mt-8 grid gap-4 border-t border-[#c6cdc4] pt-6 sm:grid-cols-2">
             {deputies.map((d) => (
               <li key={d.slug}>
                 <p className="text-[1rem] font-semibold text-ink">{d.name}</p>

@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
 import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource-variable/newsreader/opsz.css";
 import "./globals.css";
 import { MotionProvider } from "@/components/site/motion";
 
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#12294a",
+  themeColor: "#173a2b",
 };
 
 // Structured data so search engines can identify the Centre
