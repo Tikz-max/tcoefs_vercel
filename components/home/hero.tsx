@@ -1,50 +1,113 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowDown } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { SafeImage } from "@/components/site/safe-image";
 import { Kinetic } from "@/components/site/fx";
 import type { HeroSlideView } from "@/lib/content/defaults";
 
+const INTERVAL = 7000;
+
 /**
- * Full-screen opening. The photographs are managed in Admin > Homepage
- * Pictures; each slowly settles while it is shown.
+ * Full-screen opening slideshow. The photographs are managed in
+ * Admin > Homepage Pictures. Slides advance on their own, with arrows,
+ * swipe, keyboard and a pause button; motion stops while the visitor
+ * hovers, focuses inside, or prefers reduced motion.
  */
 export default function Hero({ slides }: { slides: HeroSlideView[] }) {
+  const n = slides.length;
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(false); // pause button
+  const [holding, setHolding] = useState(false); // hover or focus
+  const [reduced, setReduced] = useState(false);
+  const touchX = useRef<number | null>(null);
 
   useEffect(() => {
-    if (paused || slides.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setTimeout(() => setCurrent((p) => (p + 1) % slides.length), 7500);
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  const go = useCallback((d: number) => setCurrent((p) => (p + d + n) % n), [n]);
+
+  const running = n > 1 && !stopped && !holding && !reduced;
+  useEffect(() => {
+    if (!running) return;
+    const id = setTimeout(() => go(1), INTERVAL);
     return () => clearTimeout(id);
-  }, [current, paused, slides.length]);
+  }, [current, running, go]);
 
   const slide = slides[current];
+  const pad = (v: number) => String(v).padStart(2, "0");
 
   return (
-    <section className="relative isolate h-[100svh] min-h-[38rem] overflow-hidden bg-forest text-white">
+    <section
+      aria-roledescription="carousel"
+      aria-label="The Centre at work"
+      className="relative isolate h-[100svh] min-h-[38rem] overflow-hidden bg-forest text-white"
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") go(1);
+        if (e.key === "ArrowLeft") go(-1);
+      }}
+      onTouchStart={(e) => {
+        touchX.current = e.touches[0].clientX;
+      }}
+      onTouchEnd={(e) => {
+        if (touchX.current === null) return;
+        const dx = e.changedTouches[0].clientX - touchX.current;
+        if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+        touchX.current = null;
+      }}
+    >
       {slides.map((s, i) => (
         <div
           key={`${s.src}-${i}`}
-          className={`absolute inset-0 -z-10 transition-opacity duration-[1400ms] motion-reduce:transition-none ${i === current ? "opacity-100" : "opacity-0"}`}
+          aria-hidden={i !== current}
+          className={`absolute inset-0 -z-10 transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none ${i === current ? "opacity-100" : "opacity-0"}`}
         >
           <SafeImage
             src={s.src}
             alt={i === current ? s.alt : ""}
             fill
             priority={i === 0}
+            quality={90}
             sizes="100vw"
-            className={`object-cover ${i === current ? "animate-[settle_9s_ease-out_forwards]" : ""} motion-reduce:animate-none`}
+            className={`object-cover ${i === current ? "animate-[settle_8s_ease-out_forwards]" : ""} motion-reduce:animate-none`}
           />
         </div>
       ))}
-      <style>{`@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}`}</style>
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/25 to-black/20" />
+      <style>{`@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-black/25" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-black/45 to-transparent" />
 
-      <div className="shell flex h-full flex-col justify-end pb-14 sm:pb-20">
+      {/* Previous / next (large screens: at the sides; phones: swipe or the controls below) */}
+      {n > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="Previous photograph"
+            className="absolute left-4 top-1/2 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/20 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-ink lg:grid xl:left-8"
+          >
+            <ChevronLeft className="size-6" />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Next photograph"
+            className="absolute right-4 top-1/2 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/20 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-ink lg:grid xl:right-8"
+          >
+            <ChevronRight className="size-6" />
+          </button>
+        </>
+      )}
+
+      <div
+        className="shell flex h-full flex-col justify-end pb-24 sm:pb-24"
+        onMouseEnter={() => setHolding(true)}
+        onMouseLeave={() => setHolding(false)}
+        onFocusCapture={() => setHolding(true)}
+        onBlurCapture={() => setHolding(false)}
+      >
         <p className="text-[0.95rem] font-medium text-lime">
           TETFund Centre of Excellence in Food Security, University of Jos
         </p>
@@ -67,28 +130,58 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
               </Link>
             </div>
           </div>
-          <div className="flex items-center justify-between gap-6 text-[0.875rem] text-white/75 lg:col-span-6 lg:justify-end">
-            <span aria-live="polite" className="max-w-xs">{slide?.caption || slide?.alt}</span>
-            {slides.length > 1 && (
-              <span className="flex gap-1" role="group" aria-label="Photographs">
-                {slides.map((s, i) => (
-                  <button
-                    key={`${s.src}-dot-${i}`}
-                    type="button"
-                    aria-label={`Show photograph ${i + 1} of ${slides.length}`}
-                    aria-current={i === current}
-                    onClick={() => {
-                      setCurrent(i);
-                      setPaused(true);
-                    }}
-                    className="grid h-8 w-8 place-items-center"
-                  >
-                    <span className={`h-[3px] w-full rounded-full transition-colors ${i === current ? "bg-white" : "bg-white/35 hover:bg-white/60"}`} />
+
+          {/* Caption and slide controls */}
+          <div className="lg:col-span-6 lg:pl-8">
+            <p aria-live="polite" className="min-h-[2.6em] text-[0.875rem] leading-snug text-white/80 lg:text-right">
+              {slide?.caption || slide?.alt}
+            </p>
+            {n > 1 && (
+              <div className="mt-3 flex items-center gap-3 lg:justify-end">
+                <span className="font-display text-[0.95rem] font-bold tabular-nums text-white">
+                  {pad(current + 1)} <span className="text-white/45">/ {pad(n)}</span>
+                </span>
+                <span className="flex flex-1 gap-1.5 lg:max-w-[16rem]" role="group" aria-label="Choose a photograph">
+                  {slides.map((s, i) => (
+                    <button
+                      key={`${s.src}-bar-${i}`}
+                      type="button"
+                      aria-label={`Show photograph ${i + 1} of ${n}`}
+                      aria-current={i === current}
+                      onClick={() => setCurrent(i)}
+                      className="group grid h-8 flex-1 place-items-center"
+                    >
+                      <span className="relative h-[3px] w-full overflow-hidden rounded-full bg-white/30 group-hover:bg-white/50">
+                        {i < current && <span className="absolute inset-0 bg-white/80" />}
+                        {i === current && (
+                          <span
+                            key={`${current}-${running}`}
+                            className="absolute inset-0 origin-left bg-lime"
+                            style={running ? { animation: `fill ${INTERVAL}ms linear forwards` } : undefined}
+                          />
+                        )}
+                      </span>
+                    </button>
+                  ))}
+                </span>
+                <span className="flex gap-1.5">
+                  <button type="button" onClick={() => go(-1)} aria-label="Previous photograph" className="grid size-10 place-items-center rounded-full border border-white/25 hover:bg-white/10 lg:hidden">
+                    <ChevronLeft className="size-5" />
                   </button>
-                ))}
-              </span>
+                  <button type="button" onClick={() => go(1)} aria-label="Next photograph" className="grid size-10 place-items-center rounded-full border border-white/25 hover:bg-white/10 lg:hidden">
+                    <ChevronRight className="size-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStopped((v) => !v)}
+                    aria-label={stopped ? "Play slideshow" : "Pause slideshow"}
+                    className="grid size-10 place-items-center rounded-full border border-white/25 hover:bg-white/10"
+                  >
+                    {stopped ? <Play className="ml-0.5 size-4" /> : <Pause className="size-4" />}
+                  </button>
+                </span>
+              </div>
             )}
-            <ArrowDown aria-hidden="true" className="hidden size-5 animate-bounce motion-reduce:animate-none sm:block" />
           </div>
         </div>
       </div>
