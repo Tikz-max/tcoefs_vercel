@@ -96,11 +96,19 @@ export const navItems: NavItem[] = [
       { label: "Events", href: "/events", description: "Past workshops, training, webinars and visits" },
       { label: "Photo gallery", href: "/gallery", description: "Our work in photographs, 2025 to 2026" },
       { label: "Videos", href: "/videos", description: "Films from our YouTube channel" },
+      { label: "Social media", href: "/social", description: "Our Facebook posts and YouTube films, live" },
       { label: "News", href: "https://blog.tcoefs-unijos.org", description: "Stories and announcements on the Centre blog", external: true },
     ],
   },
   { label: "Resources", href: "/resources" },
 ];
+
+/**
+ * Permanent address of the Centre's Facebook page, used by the embedded
+ * timeline on /social (share links such as facebook.com/share/... do not
+ * work there). If the page gets a username, use https://www.facebook.com/<username>.
+ */
+export const FACEBOOK_PAGE_URL = "https://www.facebook.com/profile.php?id=61579525078540";
 
 export const socials = [
   {
