@@ -1,110 +1,77 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { farmStory } from "@/lib/content/field";
 
 /**
- * The Centre's turnaround, told in order. On large screens the photograph
- * stays in view and changes as each step scrolls past; on phones every step
- * carries its own photograph.
+ * "From idle land to a working farm". On large screens the chapters move
+ * sideways while the page scrolls down; on phones and tablets they stack.
  */
 export default function FarmStory() {
-  const [active, setActive] = useState(0);
-  const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const i = Number((entry.target as HTMLElement).dataset.index);
-            setActive(i);
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    stepRefs.current.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const n = farmStory.length;
+  const x = useTransform(scrollYProgress, [0.08, 0.92], ["0%", `-${((n - 1) * 100) / n}%`]);
+  const bar = useTransform(scrollYProgress, [0.08, 0.92], ["0%", "100%"]);
 
   return (
-    <section aria-labelledby="farm-story" className="border-t border-line bg-mist py-16 sm:py-24">
-      <div className="shell">
-        <div className="max-w-3xl">
-          <h2 id="farm-story" className="display display-xl text-ink">
-            From idle land to a working farm
-          </h2>
-          <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-stone">
-            In a little over a year the Centre put its land and greenhouse to
-            work, and paid for each step with what the last one earned.
-          </p>
-        </div>
+    <section aria-labelledby="farm-story" className="bg-forest text-white">
+      <div className="shell pb-10 pt-24 sm:pt-28">
+        <p className="text-[0.95rem] font-medium text-lime">2025 to 2026</p>
+        <h2 id="farm-story" className="display mt-3 max-w-4xl text-[clamp(2.25rem,4.8vw,4.25rem)]">
+          From idle land to a working farm
+        </h2>
+        <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-white/70">
+          Each step was paid for by the one before it. Scroll to follow the story.
+        </p>
+      </div>
 
-        <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-14">
-          {/* Photograph that follows the story (large screens) */}
-          <div className="hidden lg:col-span-7 lg:block">
-            <div className="sticky top-28">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-[#dfe3dc]">
-                {farmStory.map((step, i) => (
-                  <Image
-                    key={step.image}
-                    src={step.image}
-                    alt={i === active ? step.alt : ""}
-                    aria-hidden={i !== active}
-                    fill
-                    sizes="(min-width: 1024px) 55vw, 0px"
-                    className={`object-cover transition-opacity duration-700 motion-reduce:transition-none ${
-                      i === active ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-                ))}
+      {/* Large screens: sideways chapters */}
+      <div ref={ref} className="relative hidden lg:block" style={{ height: `${n * 85}vh` }}>
+        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+          <motion.div style={{ x, width: `${n * 100}vw` }} className="flex h-[78vh]">
+            {farmStory.map((s, i) => (
+              <div key={s.when} className="relative h-full w-screen px-[var(--gutter)]">
+                <div className="relative mx-auto h-full max-w-[84rem] overflow-hidden rounded-[28px]">
+                  <Image src={s.image} alt={s.alt} fill sizes="90vw" className="object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent" />
+                  <div className="absolute bottom-14 left-12 max-w-xl">
+                    <p className="text-[0.95rem] font-medium text-lime">
+                      Chapter {i + 1} of {n}: {s.when}
+                    </p>
+                    <h3 className="display mt-3 text-[clamp(2rem,3.4vw,3.25rem)]">{s.title}</h3>
+                    <p className="mt-4 text-[1.0625rem] leading-relaxed text-white/80">{s.body}</p>
+                  </div>
+                </div>
               </div>
-              <ol className="mt-4 flex gap-1.5" aria-hidden="true">
-                {farmStory.map((step, i) => (
-                  <li
-                    key={step.when}
-                    className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${
-                      i <= active ? "bg-forest" : "bg-ink/15"
-                    }`}
-                  />
-                ))}
-              </ol>
+            ))}
+          </motion.div>
+          <div className="shell mt-6">
+            <div className="h-[3px] overflow-hidden rounded-full bg-white/15">
+              <motion.div style={{ width: bar }} className="h-full bg-lime" />
             </div>
           </div>
-
-          <ol className="lg:col-span-5">
-            {farmStory.map((step, i) => (
-              <li
-                key={step.when}
-                ref={(el) => {
-                  stepRefs.current[i] = el;
-                }}
-                data-index={i}
-                className={`border-t border-ink/15 py-8 first:border-t-0 first:pt-0 lg:flex lg:min-h-[62vh] lg:flex-col lg:justify-center lg:border-t-0 lg:py-0 ${
-                  i === active ? "" : "lg:opacity-45"
-                } transition-opacity duration-500`}
-              >
-                <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-md bg-[#dfe3dc] lg:hidden">
-                  <Image
-                    src={step.image}
-                    alt={step.alt}
-                    fill
-                    sizes="(min-width: 1024px) 0px, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="text-[0.875rem] font-semibold text-pine">{step.when}</p>
-                <h3 className="display display-md mt-2 text-ink">{step.title}</h3>
-                <p className="mt-3 max-w-[38ch] text-[1rem] leading-relaxed text-stone">
-                  {step.body}
-                </p>
-              </li>
-            ))}
-          </ol>
         </div>
       </div>
+
+      {/* Phones and tablets */}
+      <ol className="shell space-y-4 pb-24 lg:hidden">
+        {farmStory.map((s, i) => (
+          <li key={s.when} className="relative aspect-[4/5] overflow-hidden rounded-[24px] sm:aspect-[16/10]">
+            <Image src={s.image} alt={s.alt} fill sizes="100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+            <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8">
+              <p className="text-[0.875rem] font-medium text-lime">
+                {i + 1}. {s.when}
+              </p>
+              <h3 className="display mt-1 text-[1.6rem]">{s.title}</h3>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-white/80">{s.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

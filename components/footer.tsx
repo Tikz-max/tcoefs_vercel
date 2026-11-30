@@ -13,19 +13,19 @@ export function Footer() {
       {/* Work with us */}
       <div className="border-b border-white/12">
         <div className="shell grid gap-8 py-14 sm:py-16 lg:grid-cols-12 lg:items-end">
-          <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-medium leading-[1.08] tracking-[-0.025em] lg:col-span-7">
+          <h2 className="display text-[clamp(2rem,4vw,3.5rem)] lg:col-span-7">
             Fund research, host a student, or build a programme with us.
           </h2>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             <Link
               href="/partnerships"
-              className="inline-flex h-12 items-center rounded bg-wheat px-6 text-[0.9375rem] font-semibold text-ink transition-colors hover:bg-[#e8b53c]"
+              className="inline-flex h-12 items-center rounded-full bg-lime px-7 text-[0.9375rem] font-semibold text-ink transition-transform hover:-translate-y-0.5"
             >
               Partner with the Centre
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-12 items-center rounded border border-white/40 px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white"
+              className="inline-flex h-12 items-center rounded-full border border-white/40 px-7 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-white/10"
             >
               Contact us
             </Link>

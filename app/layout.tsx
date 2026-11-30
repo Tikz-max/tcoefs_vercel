@@ -1,7 +1,7 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/red-hat-display/wght.css";
-import "@fontsource-variable/red-hat-text/wght.css";
+import "@fontsource-variable/space-grotesk/wght.css";
+import "@fontsource-variable/dm-sans/wght.css";
 import "./globals.css";
 import { MotionProvider } from "@/components/site/motion";
 
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#173a2b",
+  themeColor: "#0b2a1c",
 };
 
 // Structured data so search engines can identify the Centre

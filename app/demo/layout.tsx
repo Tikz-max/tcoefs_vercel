@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "@fontsource-variable/space-grotesk/wght.css";
-import "@fontsource-variable/dm-sans/wght.css";
 import { DemoSwitcher } from "./kit";
 
 export const metadata: Metadata = {

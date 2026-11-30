@@ -10,22 +10,17 @@ import { navItems, site, socials, type NavItem } from "@/lib/site";
 
 export { Navbar };
 
-function Brand() {
+function Brand({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" aria-label="TCoEFS, University of Jos: home" className="flex shrink-0 items-center gap-3">
-      <Image
-        src="/brand/tcoefs-logo.png"
-        alt=""
-        width={104}
-        height={90}
-        priority
-        className="h-11 w-auto"
-      />
+      <span className="grid size-12 place-items-center rounded-full bg-white p-1 shadow-[0_0_0_1px_rgb(12_31_22_/_0.08)]">
+        <Image src="/brand/tcoefs-logo.png" alt="" width={104} height={90} priority className="h-auto w-full" />
+      </span>
       <span className="flex flex-col leading-[1.15]">
-        <span className="font-display text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink">
+        <span className={`font-display text-[1.125rem] font-bold tracking-[-0.02em] ${light ? "text-white" : "text-ink"}`}>
           TCoEFS
         </span>
-        <span className="hidden max-w-[13.5rem] text-[0.75rem] leading-tight text-stone sm:block">
+        <span className={`hidden max-w-[13.5rem] text-[0.75rem] leading-tight sm:block ${light ? "text-white/75" : "text-stone"}`}>
           TETFund Centre of Excellence in Food Security, University of Jos
         </span>
       </span>
@@ -39,7 +34,7 @@ const isActive = (item: NavItem, pathname: string) =>
     : item.href === pathname;
 
 /** Desktop: top-level items; a full-width panel opens under the bar. */
-function DesktopNav({ pathname }: { pathname: string }) {
+function DesktopNav({ pathname, light = false }: { pathname: string; light?: boolean }) {
   const [open, setOpen] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -65,10 +60,10 @@ function DesktopNav({ pathname }: { pathname: string }) {
         {navItems.map((item) => {
           const active = isActive(item, pathname);
           const cls = `relative flex h-full items-center gap-1 px-3.5 text-[0.9375rem] font-medium transition-colors ${
-            active || open === item.label ? "text-pine" : "text-ink hover:text-pine"
+            open === item.label ? "text-pine" : light ? (active ? "text-lime" : "text-white/90 hover:text-white") : active ? "text-pine" : "text-ink hover:text-pine"
           }`;
           const marker = (active || open === item.label) && (
-            <span aria-hidden="true" className="absolute inset-x-3.5 bottom-0 h-[3px] bg-pine" />
+            <span aria-hidden="true" className={`absolute inset-x-3.5 bottom-0 h-[3px] ${light && open !== item.label ? "bg-lime" : "bg-pine"}`} />
           );
           if (!item.children) {
             return (
@@ -179,7 +174,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
         <button
           type="button"
           aria-label="Open menu"
-          className="grid size-11 place-items-center rounded border border-line text-ink"
+          className="grid size-11 place-items-center rounded-full border border-current/25"
         >
           <Menu className="size-5" />
         </button>
@@ -276,17 +271,32 @@ function MobileMenu({ pathname }: { pathname: string }) {
 
 export default function Navbar() {
   const pathname = usePathname();
+  const overlay = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      setPastHero(window.scrollY > window.innerHeight * 0.75);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // On the homepage the bar sits transparent over the photograph until the
+  // visitor scrolls past it.
+  const light = overlay && !pastHero;
+
   return (
-    <header className={`sticky top-0 z-50 bg-white transition-shadow ${scrolled ? "shadow-[0_1px_0_0_var(--color-line),0_8px_24px_-16px_rgb(20_26_22_/_0.2)]" : "shadow-[0_1px_0_0_var(--color-line)]"}`}>
+    <header
+      className={`${overlay ? "fixed inset-x-0" : "sticky"} top-0 z-50 transition-[background-color,box-shadow,color] duration-300 ${
+        light
+          ? "bg-gradient-to-b from-black/45 to-transparent text-white"
+          : `bg-white text-ink ${scrolled ? "shadow-[0_1px_0_0_var(--color-line),0_10px_30px_-18px_rgb(12_31_22_/_0.25)]" : "shadow-[0_1px_0_0_var(--color-line)]"}`
+      }`}
+    >
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[60] focus:rounded focus:bg-pine focus:px-4 focus:py-2 focus:text-white"
@@ -295,14 +305,16 @@ export default function Navbar() {
       </a>
       <div className="relative">
         <div className="shell flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
-          <Brand />
-          <DesktopNav pathname={pathname} />
+          <Brand light={light} />
+          <DesktopNav pathname={pathname} light={light} />
           <div className="flex items-center gap-3">
             <Link
-              href="/contact"
-              className="hidden h-11 items-center rounded bg-forest px-5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-leaf sm:inline-flex"
+              href="/partnerships"
+              className={`hidden h-11 items-center rounded-full px-5 text-[0.9375rem] font-semibold transition-colors sm:inline-flex ${
+                light ? "bg-white text-ink hover:bg-lime" : "bg-forest text-white hover:bg-leaf"
+              }`}
             >
-              Contact
+              Partner with us
             </Link>
             <div className="xl:hidden">
               <MobileMenu pathname={pathname} />

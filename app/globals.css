@@ -75,17 +75,18 @@
 }
 
 @theme inline {
-    --font-sans: "Red Hat Text Variable", "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "Red Hat Text Variable", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Red Hat Display Variable", "Red Hat Display", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 
     /* Palette drawn from the Jos Plateau: highland green, granite, sorghum gold */
-    --color-ink: #141a16;
-    --color-forest: #0f3d27;
-    --color-pine: #136338;
-    --color-leaf: #0b4f2c;
-    --color-sage: #bfd3c4;
-    --color-mist: #f0f1ed;
+    --color-ink: #0c1f16;
+    --color-forest: #0b2a1c;
+    --color-pine: #0a7a46;
+    --color-leaf: #075c34;
+    --color-sage: #c3d6c9;
+    --color-mist: #f3f5f1;
+    --color-lime: #c8f56a;
     --color-paper: #ffffff;
     --color-wheat: #d9a52b;
     --color-wheat-deep: #865a05;
@@ -240,9 +241,9 @@
     /* Heading scale: Newsreader, optical size follows the font size */
     .display {
         font-family: var(--font-display);
-        font-weight: 560;
-        letter-spacing: -0.025em;
-        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.02;
         text-wrap: balance;
     }
     .display em {
