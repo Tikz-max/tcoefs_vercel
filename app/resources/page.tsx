@@ -99,7 +99,7 @@ function DownloadLink({ resource }: { resource: Resource }) {
 function LibraryRow({ resource, index }: { resource: Resource; index: number }) {
   return (
     <li className="group grid gap-x-8 gap-y-3 border-t border-line py-7 transition-colors duration-500 lg:grid-cols-12 lg:items-center">
-      <span className="eyebrow hidden text-wheat-deep lg:col-span-1 lg:block">
+      <span className="eyebrow hidden text-pine lg:col-span-1 lg:block">
         {String(index + 1).padStart(2, "0")}
       </span>
       <div className="lg:col-span-5">
@@ -110,7 +110,7 @@ function LibraryRow({ resource, index }: { resource: Resource; index: number }) 
           <span className="text-pine">{resource.category}</span>
           <span>{resource.year}</span>
           {resource.is_featured && (
-            <span className="inline-flex items-center gap-1 text-wheat-deep">
+            <span className="inline-flex items-center gap-1 text-pine">
               <Star className="size-3 fill-current" />
               Featured
             </span>
@@ -222,7 +222,7 @@ export default function ResourcesPage() {
   }
 
   const chipClass =
-    "inline-flex h-9 items-center gap-2 rounded-full bg-pine pl-4 pr-3 text-[0.8125rem] text-paper transition-colors hover:bg-ink";
+    "inline-flex h-9 items-center gap-2 rounded-full bg-forest pl-4 pr-3 text-[0.8125rem] text-paper transition-colors hover:bg-ink";
 
   return (
     <>
@@ -232,6 +232,9 @@ export default function ResourcesPage() {
           crumbs={[{ label: "Resources" }]}
           title="Knowledge *repository.*"
           lede="Access publications, reports, training materials, and knowledge products of the TETFund Centre of Excellence in Food Security."
+          image="/field/inaugural-lecture.webp"
+          imageAlt="Academics on stage at the 123rd University of Jos inaugural lecture"
+          imagePosition="center 40%"
         >
           {!loading && (
             <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6 border-t border-[#c6cdc4] pt-6">
@@ -260,7 +263,7 @@ export default function ResourcesPage() {
             lede="Select a category to filter the resource library below."
           />
           <ul
-            className="mt-12 grid gap-px overflow-hidden rounded-lg bg-ink/15 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-12 grid gap-px overflow-hidden rounded-[24px] bg-ink/15 sm:grid-cols-2 lg:grid-cols-3"
             style={{ boxShadow: "0 0 0 1px rgb(8 23 15 / 0.15)" }}
           >
             {CATEGORIES.map((cat) => {
@@ -275,13 +278,13 @@ export default function ResourcesPage() {
                     aria-pressed={active}
                     className={`group flex h-full w-full flex-col p-7 text-left transition-colors duration-500 sm:p-9 ${
                       active
-                        ? "bg-pine text-white"
+                        ? "bg-forest text-white"
                         : "bg-paper text-ink hover:bg-white"
                     }`}
                   >
                     <span className="flex w-full items-start justify-between">
                       <span
-                        className={`eyebrow tabular-nums ${active ? "text-wheat" : "text-wheat-deep"}`}
+                        className={`eyebrow tabular-nums ${active ? "text-lime" : "text-pine"}`}
                       >
                         {String(count).padStart(2, "0")}{" "}
                         {count === 1 ? "item" : "items"}
@@ -335,7 +338,7 @@ export default function ResourcesPage() {
                       rel="noopener noreferrer"
                       className="group grid gap-x-8 gap-y-3 border-t border-line-inverse py-8 lg:grid-cols-12 lg:items-center"
                     >
-                      <span className="eyebrow text-wheat lg:col-span-2">
+                      <span className="eyebrow text-lime lg:col-span-2">
                         {r.category}
                         <span className="ml-3 text-white/50">{r.year}</span>
                       </span>
@@ -345,7 +348,7 @@ export default function ResourcesPage() {
                       <span className="line-clamp-2 text-[0.9375rem] leading-relaxed text-white/60 lg:col-span-4">
                         {r.description}
                       </span>
-                      <span className="grid size-12 place-items-center rounded-full border border-white/25 text-white transition-colors duration-500 group-hover:border-wheat group-hover:bg-wheat group-hover:text-ink lg:col-span-1 lg:justify-self-end">
+                      <span className="grid size-12 place-items-center rounded-full border border-white/25 text-white transition-colors duration-500 group-hover:border-wheat group-hover:bg-lime group-hover:text-ink lg:col-span-1 lg:justify-self-end">
                         <ArrowDownToLine className="size-[1.125rem]" />
                       </span>
                     </a>

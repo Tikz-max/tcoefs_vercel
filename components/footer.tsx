@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { navItems, site, socials } from "@/lib/site";
+import { SpotlightRail } from "@/components/site/spotlight-rail";
 
 /** Footer: a call to work together, then the full sitemap, built from the navigation. */
 export function Footer() {
@@ -9,6 +10,8 @@ export function Footer() {
   const singles = navItems.filter((i) => !i.children);
 
   return (
+    <>
+    <SpotlightRail />
     <footer className="bg-forest text-white">
       {/* Work with us */}
       <div className="border-b border-white/12">
@@ -112,6 +115,7 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }
 

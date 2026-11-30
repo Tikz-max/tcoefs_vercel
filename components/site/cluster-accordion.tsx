@@ -14,9 +14,9 @@ export type Cluster = {
 
 const degreeTone: Record<string, string> = {
   PGD: "border-ink/25 text-ink",
-  MSc: "border-pine bg-pine text-paper",
+  MSc: "border-pine bg-forest text-paper",
   PhD: "border-ink bg-ink text-paper",
-  MBA: "border-wheat bg-wheat text-ink",
+  MBA: "border-wheat bg-lime text-ink",
 };
 
 /** Expandable list of postgraduate programme clusters. */
@@ -38,7 +38,7 @@ export function ClusterAccordion({ clusters }: { clusters: Cluster[] }) {
                   aria-controls={`${cluster.id}-panel`}
                   className="group grid w-full grid-cols-[auto_1fr_auto] items-start gap-x-6 py-8 text-left lg:grid-cols-12 lg:gap-x-10 lg:py-10"
                 >
-                  <span className="eyebrow pt-2 text-wheat-deep lg:col-span-1">
+                  <span className="eyebrow pt-2 text-pine lg:col-span-1">
                     {cluster.number}
                   </span>
                   <span className="lg:col-span-10">
@@ -57,7 +57,7 @@ export function ClusterAccordion({ clusters }: { clusters: Cluster[] }) {
                     aria-hidden="true"
                     className={`relative mt-1 grid size-10 shrink-0 place-items-center justify-self-end rounded-full border transition-colors duration-500 lg:col-span-1 ${
                       isOpen
-                        ? "border-pine bg-pine text-paper"
+                        ? "border-pine bg-forest text-paper"
                         : "border-ink/25 group-hover:border-pine"
                     }`}
                   >
@@ -83,7 +83,7 @@ export function ClusterAccordion({ clusters }: { clusters: Cluster[] }) {
                     <ul className="grid gap-px pb-10 lg:grid-cols-12 lg:gap-x-10">
                       <li className="hidden lg:col-span-1 lg:block" />
                       <li className="lg:col-span-10">
-                        <ul className="overflow-hidden rounded-lg bg-white ring-1 ring-ink/10">
+                        <ul className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/10">
                           {cluster.programmes.map((programme) => (
                             <li
                               key={programme.title}

@@ -12,13 +12,34 @@ type Photo = (typeof photos)[number];
 const THEMES = ["All", "Farm", "Livestock", "Laboratory", "Training", "Students", "Partners", "Events"];
 const PAGE = 12;
 
-/** "In the field": photographs of the Centre's work, filterable, opening full screen. */
-export default function Gallery() {
+/**
+ * Photographs of the Centre's work, filterable, opening full screen.
+ * `themes` limits the set (e.g. ["Training", "Students"]) for use on inner pages.
+ */
+export default function Gallery({
+  themes,
+  title = "In the field",
+  kicker,
+  page = PAGE,
+  filters = true,
+  tone = "mist",
+  id = "gallery-title",
+}: {
+  themes?: string[];
+  title?: string;
+  kicker?: string;
+  page?: number;
+  filters?: boolean;
+  tone?: "mist" | "paper";
+  id?: string;
+} = {}) {
   const [theme, setTheme] = useState("All");
-  const [shown, setShown] = useState(PAGE);
+  const [shown, setShown] = useState(page);
   const [open, setOpen] = useState<number | null>(null);
 
-  const list = useMemo<Photo[]>(() => (theme === "All" ? photos : photos.filter((p) => p.theme === theme)), [theme]);
+  const pool = useMemo<Photo[]>(() => (themes ? photos.filter((p) => themes.includes(p.theme)) : photos), [themes]);
+  const options = useMemo(() => ["All", ...THEMES.slice(1).filter((t) => pool.some((p) => p.theme === t))], [pool]);
+  const list = useMemo<Photo[]>(() => (theme === "All" ? pool : pool.filter((p) => p.theme === theme)), [theme, pool]);
   const visible = list.slice(0, shown);
 
   const step = useCallback(
@@ -39,29 +60,31 @@ export default function Gallery() {
   const current = open !== null ? list[open] : null;
 
   return (
-    <section aria-labelledby="gallery-title" className="bg-mist py-24 sm:py-32">
+    <section aria-labelledby={id} className={`${tone === "mist" ? "bg-mist" : "bg-paper"} py-24 sm:py-32`}>
       <div className="shell">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[0.95rem] font-medium text-pine">{photos.length} photographs, 2025 to 2026</p>
-            <h2 id="gallery-title" className="display mt-3 text-[clamp(2.25rem,4.8vw,4.25rem)] text-ink">In the field</h2>
+            <p className="text-[0.95rem] font-medium text-pine">{kicker ?? `${pool.length} photographs, 2025 to 2026`}</p>
+            <h2 id={id} className="display mt-3 text-[clamp(2.25rem,4.8vw,4.25rem)] text-ink">{title}</h2>
           </div>
+          {filters && options.length > 2 && (
           <div role="tablist" aria-label="Filter photographs" className="flex flex-wrap gap-2">
-            {THEMES.map((t) => (
+            {options.map((t) => (
               <button
                 key={t}
                 role="tab"
                 aria-selected={theme === t}
                 onClick={() => {
                   setTheme(t);
-                  setShown(PAGE);
+                  setShown(page);
                 }}
-                className={`h-10 rounded-full px-4 text-[0.9rem] font-medium transition-colors ${theme === t ? "bg-forest text-white" : "bg-white text-ink hover:bg-[#e7ebe4]"}`}
+                className={`h-10 rounded-full px-4 text-[0.9rem] font-medium transition-colors ${theme === t ? "bg-forest text-white" : tone === "mist" ? "bg-white text-ink hover:bg-[#e7ebe4]" : "bg-mist text-ink hover:bg-[#e7ebe4]"}`}
               >
                 {t}
               </button>
             ))}
           </div>
+          )}
         </div>
 
         <motion.ul layout className="mt-10 columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
@@ -106,7 +129,7 @@ export default function Gallery() {
           <div className="mt-8 text-center">
             <button
               type="button"
-              onClick={() => setShown((s) => s + PAGE)}
+              onClick={() => setShown((s) => s + page)}
               className="inline-flex h-12 items-center rounded-full border border-ink/20 bg-white px-7 text-[0.975rem] font-semibold text-ink hover:border-ink"
             >
               Show more photographs ({list.length - shown} more)

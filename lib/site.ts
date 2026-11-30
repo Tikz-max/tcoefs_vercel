@@ -92,6 +92,7 @@ export const navItems: NavItem[] = [
     intro: "Stories from the field, quarterly newsletters and upcoming events.",
     children: [
       { label: "Newsletters and events", href: "/news/newsletters-events", description: "Every quarterly issue and what is coming up" },
+      { label: "Photo gallery", href: "/gallery", description: "Our work in photographs, 2025 to 2026" },
       { label: "News", href: "https://blog.tcoefs-unijos.org", description: "Stories and announcements on the Centre blog", external: true },
     ],
   },

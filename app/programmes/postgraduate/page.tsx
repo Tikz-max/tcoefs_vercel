@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import { ButtonLink, Section, SectionHeader } from "@/components/site/ui";
-import { CtaPanel, P, Statement } from "@/components/site/blocks";
+import { CtaPanel, P, SplitFeature, Statement } from "@/components/site/blocks";
 import {
   ClusterAccordion,
   type Cluster,
@@ -97,9 +98,10 @@ export default function PostgraduateProgrammesPage() {
           ]}
           title="Postgraduate Programmes in Food Security and *Sustainable Agriculture.*"
           lede="Advanced academic pathways aligned with climate resilience, agricultural innovation, and food systems transformation."
-          image="/ENTERPRISE_and_DEMONSTRATION/tissue-lab-opt.webp"
-          imageAlt="Laboratory facility at TCoEFS"
           meta={["PGD", "MSc", "PhD", "MBA"]}
+          image="/field/dairy-visit.webp"
+          imageAlt="TCoEFS students in the milking parlour during the dairy study visit"
+          imagePosition="center 35%"
         />
 
         <Section>
@@ -164,6 +166,30 @@ export default function PostgraduateProgrammesPage() {
             </p>
           </CtaPanel>
         </Section>
+        <Section tone="mist">
+          <SplitFeature
+            image="/field/dairy-visit.webp"
+            imageAlt="TCoEFS students beside the cows in the Arla Dano milking parlour"
+            secondaryImage="/field/gallery/2026-11-11_arla-dano-study-visit_04.webp"
+            secondaryAlt="Students in front of a farm tractor at the Dairy Village"
+            eyebrow="Learning beyond the classroom"
+            title="Three days inside a working dairy"
+            badge={{ value: "3 days", label: "Arla Dano Dairy Village, Kaduna" }}
+          >
+            <P>
+              In October 2026 two staff and six students from the Faculties of Agriculture and
+              Veterinary Medicine spent three days at Arla Dano&apos;s Dairy Village in Damau,
+              Kaduna State, following a commercial dairy value chain end to end.
+            </P>
+            <P delay={0.05}>
+              They saw herd management and controlled breeding, feed production and ration
+              formulation, mechanised milking, cold-chain management and on-site yoghurt
+              processing, and came back with lessons for teaching and research at the Centre.
+            </P>
+          </SplitFeature>
+        </Section>
+
+        <Gallery themes={["Students", "Laboratory"]} title="Student life" page={8} tone="paper" id="page-gallery" />
       </main>
       <Footer />
     </>

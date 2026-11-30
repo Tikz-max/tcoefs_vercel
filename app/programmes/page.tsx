@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import { CheckList, Section, SectionHeader } from "@/components/site/ui";
 import { P } from "@/components/site/blocks";
@@ -64,8 +65,9 @@ export default function ProgrammesPage() {
           crumbs={[{ label: "Programmes" }]}
           title="Programmes."
           lede="Academic excellence, applied research, and capacity development for sustainable food systems transformation."
-          image="/news/news3_images_optimized/img13.webp"
-          imageAlt="A TCoEFS field visit to farmland on the Jos Plateau"
+          image="/field/lab-microscope.webp"
+          imageAlt="A trainee looking into a microscope"
+          imagePosition="center 40%"
         />
 
         <Section>
@@ -104,7 +106,7 @@ export default function ProgrammesPage() {
                   href={pathway.href}
                   className="group grid gap-x-10 gap-y-6 border-t border-ink/20 py-10 lg:grid-cols-12 lg:items-center lg:py-12"
                 >
-                  <span className="eyebrow text-wheat-deep lg:col-span-1">
+                  <span className="eyebrow text-pine lg:col-span-1">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="lg:col-span-4">
@@ -122,7 +124,7 @@ export default function ProgrammesPage() {
                       <ArrowUpRight className="size-4 transition-transform duration-500 ease-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
                   </div>
-                  <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-forest lg:col-span-3">
+                  <div className="relative aspect-[3/2] overflow-hidden rounded-[24px] bg-forest lg:col-span-3">
                     <Image
                       src={pathway.image}
                       alt={pathway.alt}
@@ -170,6 +172,7 @@ export default function ProgrammesPage() {
             />
           </div>
         </Section>
+        <Gallery themes={["Training", "Students", "Laboratory"]} title="Learning in practice" page={8} tone="paper" id="page-gallery" />
       </main>
       <Footer />
     </>

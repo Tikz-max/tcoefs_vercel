@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import { ButtonLink, Section, SectionHeader } from "@/components/site/ui";
 import { CtaPanel, FeatureGrid, P } from "@/components/site/blocks";
@@ -129,8 +130,9 @@ export default function TrainingCapacityBuildingPage() {
           crumbs={[{ label: "Training" }]}
           title="Training & *Capacity Building.*"
           lede="Empowering people, transforming food systems."
-          image="/news/news1_images_optimized/img5.webp"
-          imageAlt="Participants during a TCoEFS capacity-building session"
+          image="/field/workshop-certificate.webp"
+          imageAlt="A participant receives a certificate at the capacity-building workshop"
+          imagePosition="center 40%"
         />
 
         <Section>
@@ -163,18 +165,18 @@ export default function TrainingCapacityBuildingPage() {
               const Icon = area.icon;
               return (
                 <Reveal as="li" key={area.title} delay={(i % 3) * 0.07}>
-                  <article className="flex h-full flex-col rounded-lg bg-paper p-8 ring-1 ring-ink/10">
+                  <article className="flex h-full flex-col rounded-[24px] bg-paper p-8 ring-1 ring-ink/10">
                     <Icon strokeWidth={1.2} className="size-7 text-pine" />
                     <h3 className="display display-sm mt-10 text-ink">
                       {area.title}
                     </h3>
                     <dl className="mt-6 space-y-4 border-t border-line pt-6 text-[0.9375rem] leading-relaxed">
                       <div>
-                        <dt className="eyebrow mb-1.5 text-wheat-deep">For</dt>
+                        <dt className="eyebrow mb-1.5 text-pine">For</dt>
                         <dd className="text-ink">{area.target}</dd>
                       </div>
                       <div>
-                        <dt className="eyebrow mb-1.5 text-wheat-deep">Focus</dt>
+                        <dt className="eyebrow mb-1.5 text-pine">Focus</dt>
                         <dd className="text-stone">{area.focus}</dd>
                       </div>
                     </dl>
@@ -197,7 +199,7 @@ export default function TrainingCapacityBuildingPage() {
             {models.map((model, i) => (
               <Reveal as="li" key={model.title} delay={i * 0.05} y={16}>
                 <div className="group grid gap-x-10 gap-y-2 border-t border-line-inverse py-8 lg:grid-cols-12 lg:items-center">
-                  <span className="eyebrow text-wheat lg:col-span-1">
+                  <span className="eyebrow text-lime lg:col-span-1">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="display display-md text-white transition-transform duration-300 ease-expo lg:col-span-5">
@@ -231,6 +233,7 @@ export default function TrainingCapacityBuildingPage() {
             </p>
           </CtaPanel>
         </Section>
+        <Gallery themes={["Training"]} title="Training in photographs" page={8} tone="paper" id="page-gallery" />
       </main>
       <Footer />
     </>

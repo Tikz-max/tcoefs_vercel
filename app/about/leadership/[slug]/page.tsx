@@ -143,7 +143,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
                 <ArrowLeft className="size-4 transition-transform duration-500 ease-expo group-hover:-translate-x-1" />
                 Back to leadership
               </Link>
-              <p className="eyebrow mt-8 text-wheat">{groupLabel[profile.group] ?? profile.group}</p>
+              <p className="eyebrow mt-8 text-lime">{groupLabel[profile.group] ?? profile.group}</p>
               <h1 className="display display-xl mt-5">{profile.name}</h1>
               <p className="mt-6 text-[1.125rem] font-medium text-white">
                 {profile.roleAtCentre ?? profile.role}
@@ -194,7 +194,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               )}
             </div>
             <div className="lg:col-span-4 lg:col-start-9">
-              <div className="relative aspect-[4/5] max-w-[13rem] overflow-hidden rounded-lg bg-pine sm:max-w-xs lg:max-w-none">
+              <div className="relative aspect-[4/5] max-w-[13rem] overflow-hidden rounded-[24px] bg-forest sm:max-w-xs lg:max-w-none">
                 <Portrait
                   profile={profile}
                   priority

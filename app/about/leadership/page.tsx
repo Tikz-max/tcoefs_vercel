@@ -57,6 +57,9 @@ export default async function LeadershipPage() {
           crumbs={[{ label: "About", href: "/about" }, { label: "Leadership" }]}
           title="Our people"
           lede="The researchers, academic leaders and administrators who run the Centre's research, training and enterprise work."
+          image="/field/tetfund-evaluation.webp"
+          imageAlt="Centre staff and TETFund evaluators outside the Centre building"
+          imagePosition="center 40%"
         >
           <nav aria-label="Sections on this page" className="mt-9">
             <ul className="grid gap-px overflow-hidden rounded-md border border-line bg-line sm:inline-grid sm:grid-flow-col">

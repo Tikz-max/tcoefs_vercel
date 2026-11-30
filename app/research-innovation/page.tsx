@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import { ButtonLink, Section, SectionHeader } from "@/components/site/ui";
 import { CtaPanel, FeatureGrid, IndexRows } from "@/components/site/blocks";
@@ -94,8 +95,9 @@ export default function ResearchInnovationPage() {
           crumbs={[{ label: "Research" }]}
           title="Turning science into *solutions.*"
           lede="At the TETFund Centre of Excellence in Food Security (TCoEFS), research is more than an academic pursuit: it is a tool for transformation. We conduct Applied Research for Development (R4D) that addresses the urgent realities of Nigeria's food system, ensuring that innovations are practical, scalable, and sustainable."
-          image="/news/news3_images_optimized/img14.webp"
-          imageAlt="TCoEFS researchers in discussion during a field visit"
+          image="/field/farm-evaluation-plants.webp"
+          imageAlt="Evaluators examining crops on the research farm"
+          imagePosition="center 40%"
         />
 
         <Section>
@@ -138,6 +140,7 @@ export default function ResearchInnovationPage() {
             }
           />
         </Section>
+        <Gallery themes={["Farm", "Livestock", "Laboratory"]} title="Research in the field" page={8} tone="paper" id="page-gallery" />
       </main>
       <Footer />
     </>

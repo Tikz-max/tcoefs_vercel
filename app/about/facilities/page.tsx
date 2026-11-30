@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Building2, FlaskConical, Leaf, LockKeyhole } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import { CheckList, Section, SectionHeader } from "@/components/site/ui";
 import { FeatureGrid, P, SplitFeature } from "@/components/site/blocks";
@@ -68,9 +69,10 @@ export default function FacilitiesPage() {
           crumbs={[{ label: "About", href: "/about" }, { label: "Facilities" }]}
           title="Research Infrastructure and *Facilities.*"
           lede="Integrated research, training, and enterprise infrastructure supporting sustainable food systems innovation."
-          image="/ENTERPRISE_and_DEMONSTRATION/greenhouse-1-opt.webp"
-          imageAlt="Greenhouse and demonstration farm infrastructure at TCoEFS"
           meta={["Greenhouse", "Laboratory", "Farmland", "Enterprise"]}
+          image="/field/farm-to-greenhouse.webp"
+          imageAlt="Ridged fields leading to the Centre's greenhouse"
+          imagePosition="center 55%"
         />
 
         {/* Snapshot */}
@@ -83,7 +85,7 @@ export default function FacilitiesPage() {
                     i > 0 ? "border-t sm:border-t-0 lg:border-l lg:pl-8" : ""
                   } ${i >= 2 ? "sm:border-t lg:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l sm:pl-8" : ""}`}
                 >
-                  <span className="eyebrow text-wheat-deep">
+                  <span className="eyebrow text-pine">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <p className="text-[1.125rem] font-semibold leading-snug text-ink">
@@ -220,6 +222,7 @@ export default function FacilitiesPage() {
             className="mt-12"
           />
         </Section>
+        <Gallery themes={["Farm", "Laboratory"]} title="Facilities in use" page={8} tone="paper" id="page-gallery" />
       </main>
       <Footer />
     </>

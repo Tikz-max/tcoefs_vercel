@@ -87,17 +87,17 @@ export type FieldNote = {
 export const fieldNotes: FieldNote[] = [
   {
     date: "November 2026",
-    title: "Students study a working dairy",
-    body: "Two staff and six students spent three days at Arla Dano's Dairy Village in Kaduna State, from herd management to yoghurt processing.",
-    image: "/field/dairy-visit.webp",
-    alt: "TCoEFS students beside the cows in the Arla Dano milking parlour",
-  },
-  {
-    date: "November 2026",
     title: "Reproductive biotechnology training begins",
     body: "Veterinarians, technicians and final-year veterinary students trained in laparoscopic artificial insemination and embryo transfer.",
     image: "/field/lai-training-group.webp",
     alt: "Participants and facilitators of the training outside the training building",
+  },
+  {
+    date: "October 2026",
+    title: "Students study a working dairy",
+    body: "Two staff and six students spent three days at Arla Dano's Dairy Village in Kaduna State, from herd management to yoghurt processing.",
+    image: "/field/dairy-visit.webp",
+    alt: "TCoEFS students beside the cows in the Arla Dano milking parlour",
   },
   {
     date: "October 2026",

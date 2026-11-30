@@ -27,7 +27,7 @@ export function IndexRows({
             >
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-0 -top-px h-px origin-left scale-x-0 transition-transform duration-300 ease-expo group-hover:scale-x-100 ${dark ? "bg-wheat" : "bg-pine"}`}
+                className={`absolute inset-x-0 -top-px h-px origin-left scale-x-0 transition-transform duration-300 ease-expo group-hover:scale-x-100 ${dark ? "bg-lime" : "bg-forest"}`}
               />
               <h3
                 className={`display display-md transition-transform duration-300 ease-expo lg:col-span-6 ${dark ? "text-white" : "text-ink"}`}
@@ -92,7 +92,7 @@ export function StatRow({
           } ${stats.length !== 3 && i % 2 === 1 ? "sm:border-l sm:pl-8" : ""} sm:pr-8`}
         >
           <dd
-            className={`display text-[clamp(2.25rem,3.4vw,3rem)] leading-none ${dark ? "text-wheat" : "text-forest"}`}
+            className={`display text-[clamp(2.25rem,3.4vw,3rem)] leading-none ${dark ? "text-lime" : "text-forest"}`}
           >
             {typeof s.value === "number" ? (
               <Counter value={s.value} suffix={s.suffix} />
@@ -137,45 +137,38 @@ export function FeatureGrid({
     4: "sm:grid-cols-2 lg:grid-cols-4",
   }[columns];
   return (
-    <ul
-      className={`grid gap-px overflow-hidden rounded-lg ${dark ? "bg-white/15" : "bg-ink/15"} ${cols} ${className}`}
-      style={{ boxShadow: dark ? "0 0 0 1px rgb(255 255 255 / 0.15)" : "0 0 0 1px rgb(8 23 15 / 0.15)" }}
-    >
+    <ul className={`grid gap-4 ${cols} ${className}`}>
       {items.map((item, i) => {
         const Icon = item.icon;
         return (
-          <li
-            key={item.title}
-            className={`group relative flex flex-col p-7 transition-colors duration-500 sm:p-9 ${
-              dark ? "bg-forest hover:bg-pine" : "bg-paper hover:bg-white"
-            }`}
-          >
-            <Reveal delay={(i % columns) * 0.07} y={16} className="flex h-full flex-col">
-              <div className="flex items-start justify-between">
-                <span
-                  className={`eyebrow ${dark ? "text-wheat" : "text-wheat-deep"}`}
-                >
-                  {item.tag ?? String(i + 1).padStart(2, "0")}
-                </span>
-                {Icon && (
-                  <Icon
-                    strokeWidth={1.2}
-                    className={`size-7 transition-transform duration-300 ease-expo group-hover:-translate-y-1 ${dark ? "text-sage" : "text-pine"}`}
-                  />
+          <li key={item.title}>
+            <Reveal delay={(i % columns) * 0.07} y={16} className="h-full">
+              <div
+                className={`group flex h-full flex-col rounded-[24px] p-7 transition-[transform,background-color] duration-500 hover:-translate-y-1 sm:p-8 ${
+                  dark ? "bg-white/[0.06] ring-1 ring-white/10 hover:bg-white/[0.1]" : "border border-black/[0.06] bg-white hover:shadow-[0_24px_48px_-28px_rgb(12_31_22_/_0.35)]"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  {Icon ? (
+                    <span className={`grid size-12 place-items-center rounded-2xl transition-colors duration-500 ${dark ? "bg-lime/15 text-lime" : "bg-mist text-pine group-hover:bg-lime group-hover:text-ink"}`}>
+                      <Icon strokeWidth={1.6} className="size-6" />
+                    </span>
+                  ) : (
+                    <span />
+                  )}
+                  {item.tag && (
+                    <span className={`rounded-full px-3 py-1 text-[0.78rem] font-semibold ${dark ? "bg-white/10 text-white/80" : "bg-mist text-stone"}`}>{item.tag}</span>
+                  )}
+                </div>
+                <h3 className={`mt-10 font-display text-[1.375rem] font-bold leading-[1.15] tracking-[-0.025em] ${dark ? "text-white" : "text-ink"}`}>
+                  {item.title}
+                </h3>
+                {item.description && (
+                  <p className={`mt-3 text-[0.975rem] leading-relaxed ${dark ? "text-white/70" : "text-stone"}`}>
+                    {item.description}
+                  </p>
                 )}
               </div>
-              <h3
-                className={`display display-sm mt-12 ${dark ? "text-white" : "text-ink"}`}
-              >
-                {item.title}
-              </h3>
-              {item.description && (
-                <p
-                  className={`mt-3 text-[0.9375rem] leading-relaxed ${dark ? "text-white/65" : "text-stone"}`}
-                >
-                  {item.description}
-                </p>
-              )}
             </Reveal>
           </li>
         );
@@ -224,7 +217,7 @@ export function SplitFeature({
           src={image}
           alt={imageAlt}
           sizes="(min-width: 1024px) 46vw, 100vw"
-          className={`${aspect} rounded-lg bg-forest`}
+          className={`${aspect} rounded-[24px] bg-forest`}
           imageClassName={imagePosition}
         />
         {secondaryImage && (
@@ -234,7 +227,7 @@ export function SplitFeature({
             sizes="(min-width: 1024px) 18vw, 40vw"
             delay={0.2}
             parallax={10}
-            className={`absolute -bottom-8 hidden aspect-[4/3] w-[42%] rounded-lg bg-forest shadow-[0_30px_60px_-20px_rgb(8_23_15_/_0.5)] ring-4 sm:block ${
+            className={`absolute -bottom-8 hidden aspect-[4/3] w-[42%] rounded-[20px] bg-forest shadow-[0_30px_60px_-20px_rgb(8_23_15_/_0.5)] ring-4 sm:block ${
               dark ? "ring-forest" : "ring-paper"
             } ${reverse ? "-left-6" : "-right-6"}`}
           />
@@ -242,10 +235,10 @@ export function SplitFeature({
         {badge && (
           <Reveal
             delay={0.3}
-            className={`absolute top-6 rounded-lg bg-wheat px-5 py-4 text-ink ${reverse ? "right-6" : "left-6"}`}
+            className={`absolute top-6 rounded-2xl bg-lime px-5 py-4 text-ink shadow-xl ${reverse ? "right-6" : "left-6"}`}
           >
             <p className="display text-[2.25rem] leading-none">{badge.value}</p>
-            <p className="eyebrow mt-2">{badge.label}</p>
+            <p className="mt-2 text-[0.85rem] font-semibold">{badge.label}</p>
           </Reveal>
         )}
       </div>
@@ -329,25 +322,24 @@ export function CtaPanel({
   return (
     <Reveal>
       <div
-        className={`grain relative grid gap-x-12 gap-y-8 overflow-hidden rounded-lg p-9 sm:p-14 lg:grid-cols-12 lg:items-end lg:p-16 ${
-          dark ? "bg-pine text-white" : "bg-mist text-ink"
+        className={`relative isolate grid gap-x-12 gap-y-8 overflow-hidden rounded-[28px] p-9 sm:p-14 lg:grid-cols-12 lg:items-end lg:p-16 ${
+          dark ? "bg-forest text-white" : "border border-black/[0.06] bg-white text-ink"
         }`}
       >
+        {dark && (
+          <div aria-hidden="true" className="pointer-events-none absolute -right-1/4 -top-1/2 -z-10 h-[160%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(200,245,106,0.18),transparent)]" />
+        )}
         <div className="relative lg:col-span-7">
           {eyebrow && (
-            <Eyebrow tone={dark ? "dark" : "light"} className="mb-6">
+            <Eyebrow tone={dark ? "dark" : "light"} className="mb-5">
               {eyebrow}
             </Eyebrow>
           )}
-          <h2 className="display display-lg">{title}</h2>
+          <h2 className="display text-[clamp(2rem,3.8vw,3.25rem)]">{title.replace(/\*/g, "")}</h2>
         </div>
         <div className="relative lg:col-span-5">
           {children && (
-            <div
-              className={`prose-body ${dark ? "text-white/75" : "text-stone"}`}
-            >
-              {children}
-            </div>
+            <div className={`prose-body ${dark ? "text-white/75" : "text-stone"}`}>{children}</div>
           )}
           <div className="mt-8 flex flex-wrap gap-3">{actions}</div>
         </div>

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import {
   ButtonLink,
@@ -27,7 +28,7 @@ import { site } from "@/lib/site";
 
 function FeaturedCard({ newsletter }: { newsletter: Newsletter }) {
   return (
-    <article className="grain relative flex h-full flex-col overflow-hidden rounded-lg bg-pine p-8 text-white sm:p-12">
+    <article className="grain relative flex h-full flex-col overflow-hidden rounded-[24px] bg-forest p-8 text-white sm:p-12">
       <Contours
         seed={9}
         className="absolute -right-1/4 -top-1/4 h-[150%] w-[80%] text-white/[0.07]"
@@ -59,7 +60,7 @@ function FeaturedCard({ newsletter }: { newsletter: Newsletter }) {
           href={getPublicUrl(newsletter.r2_key)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex h-12 items-center gap-3 rounded-full bg-wheat pl-6 pr-5 text-[0.9375rem] font-medium text-ink transition-colors duration-500 hover:bg-white"
+          className="group inline-flex h-12 items-center gap-3 rounded-full bg-lime pl-6 pr-5 text-[0.9375rem] font-medium text-ink transition-colors duration-500 hover:bg-white"
         >
           Download PDF
           <ArrowDownToLine className="size-4 transition-transform duration-500 ease-expo group-hover:translate-y-0.5" />
@@ -71,7 +72,7 @@ function FeaturedCard({ newsletter }: { newsletter: Newsletter }) {
 
 function EventCard({ event }: { event: UpcomingEvent | null }) {
   return (
-    <article className="flex h-full flex-col rounded-lg bg-wheat p-8 text-ink sm:p-10">
+    <article className="flex h-full flex-col rounded-[24px] bg-lime p-8 text-ink sm:p-10">
       <p className="eyebrow">Upcoming event</p>
       {event ? (
         <>
@@ -117,7 +118,7 @@ function ArchiveRow({
   return (
     <li className="group grid gap-x-8 gap-y-3 border-t border-line py-8 lg:grid-cols-12 lg:items-center">
       <div className="lg:col-span-3">
-        <p className="eyebrow text-wheat-deep">
+        <p className="eyebrow text-pine">
           {String(index + 1).padStart(2, "0")}
           <span className="ml-4 text-stone">{newsletter.date}</span>
         </p>
@@ -126,7 +127,7 @@ function ArchiveRow({
           <span className="opacity-40">/</span>
           {newsletter.issue}
           {newsletter.is_latest && (
-            <span className="ml-1 rounded-full bg-wheat px-2 py-1 text-ink">
+            <span className="ml-1 rounded-full bg-lime px-2 py-1 text-ink">
               Latest
             </span>
           )}
@@ -195,14 +196,17 @@ export default function NewslettersEventsPage() {
           crumbs={[{ label: "News" }, { label: "Newsletters & Events" }]}
           title="Newsletters & *Events.*"
           lede="Stay informed with the latest publications and upcoming events from the TETFund Centre of Excellence in Food Security."
+          image="/field/world-food-day.webp"
+          imageAlt="Guests and officials at the Plateau State World Food Day 2025 celebration"
+          imagePosition="center 35%"
         />
 
         {/* Latest */}
         <Section>
           {loading ? (
             <div className="grid gap-6 lg:grid-cols-12">
-              <div className="h-96 animate-pulse rounded-lg bg-mist lg:col-span-8" />
-              <div className="h-96 animate-pulse rounded-lg bg-mist lg:col-span-4" />
+              <div className="h-96 animate-pulse rounded-[24px] bg-mist lg:col-span-8" />
+              <div className="h-96 animate-pulse rounded-[24px] bg-mist lg:col-span-4" />
             </div>
           ) : !latestNewsletter && !event ? (
             <p className="display display-md border-y border-line py-16 text-center text-stone">
@@ -214,7 +218,7 @@ export default function NewslettersEventsPage() {
                 {latestNewsletter ? (
                   <FeaturedCard newsletter={latestNewsletter} />
                 ) : (
-                  <div className="grid h-full min-h-64 place-items-center rounded-lg bg-mist p-10 text-center font-display text-[1.4rem] text-stone">
+                  <div className="grid h-full min-h-64 place-items-center rounded-[24px] bg-mist p-10 text-center font-display text-[1.4rem] text-stone">
                     No newsletter marked as latest yet.
                   </div>
                 )}
@@ -325,6 +329,7 @@ export default function NewslettersEventsPage() {
             </p>
           </CtaPanel>
         </Section>
+        <Gallery themes={["Events", "Partners", "Students"]} title="Events in photographs" page={8} tone="paper" id="page-gallery" />
       </main>
       <Footer />
     </>

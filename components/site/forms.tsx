@@ -67,7 +67,7 @@ export function EnquiryForm({
         transition={{ duration: 0.8, ease: EASE }}
         className="flex min-h-[22rem] flex-col justify-center"
       >
-        <span className="grid size-14 place-items-center rounded-full bg-pine text-paper">
+        <span className="grid size-14 place-items-center rounded-full bg-forest text-paper">
           <Check className="size-6" />
         </span>
         <h4 className="display display-md mt-8 text-ink">{successTitle}</h4>

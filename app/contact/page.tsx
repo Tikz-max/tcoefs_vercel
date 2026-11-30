@@ -54,6 +54,9 @@ export default function ContactPage() {
           crumbs={[{ label: "Contact" }]}
           title="Contact *us.*"
           lede="For enquiries, partnerships, research collaboration, training, and institutional engagement."
+          image="/field/farm-signboard.webp"
+          imageAlt="Signboard of the Centre's Teaching, Research and Demonstration Farm"
+          imagePosition="center 50%"
         />
 
         {/* Details */}
@@ -68,7 +71,7 @@ export default function ContactPage() {
                     i % 2 === 1 ? "sm:border-l sm:pl-8" : ""
                   } sm:pr-6`}
                 >
-                  <p className="eyebrow text-wheat-deep">{label}</p>
+                  <p className="eyebrow text-pine">{label}</p>
                   <div className="mt-6 flex-1">
                     {lines.map((line, j) => (
                       <p
@@ -137,7 +140,7 @@ export default function ContactPage() {
               </div>
             </div>
             <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-              <div className="rounded-lg bg-white p-8 ring-1 ring-ink/10 sm:p-12">
+              <div className="rounded-[24px] bg-white p-8 ring-1 ring-ink/10 sm:p-12">
                 <EnquiryForm
                   id="contact"
                   submitLabel="Send message"
@@ -218,7 +221,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-6 border-t border-ink/20 py-7 lg:grid-cols-12 lg:gap-x-10"
                 >
-                  <span className="eyebrow text-wheat-deep lg:col-span-1">
+                  <span className="eyebrow text-pine lg:col-span-1">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="display display-lg text-ink transition-transform duration-300 ease-expo lg:col-span-5">
@@ -245,7 +248,7 @@ export default function ContactPage() {
             lede="University of Jos, Naraguta Campus, Plateau State, Nigeria."
           />
           <Reveal className="mt-14">
-            <div className="overflow-hidden rounded-lg ring-1 ring-ink/10">
+            <div className="overflow-hidden rounded-[24px] ring-1 ring-ink/10">
               <iframe
                 src="https://maps.google.com/maps?q=9.964017,8.880296&z=16&output=embed&hl=en"
                 className="block h-[26rem] w-full border-0 grayscale-[35%] sm:h-[32rem]"

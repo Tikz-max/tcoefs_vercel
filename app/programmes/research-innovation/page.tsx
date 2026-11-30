@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Beef, Package, Sprout, TrendingUp, Users, Wheat } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import {
   ButtonLink,
@@ -84,8 +85,9 @@ export default function ResearchInnovationPage() {
           ]}
           title="Research & *Innovation.*"
           lede="Interdisciplinary research advancing resilient, inclusive, and enterprise-driven food systems."
-          image="/ENTERPRISE_and_DEMONSTRATION/greenhouse-inspection-opt.webp"
-          imageAlt="Researchers inspecting seedlings inside the TCoEFS greenhouse"
+          image="/field/sheep-weighing.webp"
+          imageAlt="A ewe being weighed during selection for breed improvement"
+          imagePosition="center 40%"
         />
 
         <Section>
@@ -189,6 +191,7 @@ export default function ResearchInnovationPage() {
             </p>
           </CtaPanel>
         </Section>
+        <Gallery themes={["Livestock", "Laboratory", "Farm"]} title="Research in the field" page={8} tone="paper" id="page-gallery" />
       </main>
       <Footer />
     </>
