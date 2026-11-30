@@ -61,9 +61,6 @@ export default function Programmes() {
                   className="object-cover transition-transform duration-500 ease-expo group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/5 to-ink/35 transition-opacity duration-300 group-hover:opacity-80" />
-                <span className="eyebrow absolute left-5 top-5 text-white/90">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <span className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all duration-500 ease-expo group-hover:bg-wheat group-hover:text-ink">
                   <ArrowUpRight className="size-[1.125rem] transition-transform duration-500 ease-expo group-hover:rotate-45" />
                 </span>

@@ -2,18 +2,19 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Hero from "@/components/home/hero";
 import PartnersStrip from "@/components/home/partners-strip";
-import Pathways from "@/components/home/pathways";
 import Director from "@/components/home/director";
-import Facilities from "@/components/home/facilities";
 import About from "@/components/home/about";
 import Programmes from "@/components/home/programmes";
 import Film from "@/components/home/film";
 import Research from "@/components/home/research";
-import Pillars from "@/components/home/pillars";
 import Spotlights from "@/components/home/spotlights";
 import News, { type NewsItem } from "@/components/home/news";
 import Bulletin from "@/components/home/bulletin";
 import Faq from "@/components/home/faq";
+import FarmStory from "@/components/home/farm-story";
+import Livestock from "@/components/home/livestock";
+import Training from "@/components/home/training";
+import FieldNotes from "@/components/home/field-notes";
 import { getHeroSlides, getSiteStats } from "@/lib/content/server";
 
 // Refresh at most every five minutes; the admin also refreshes it on save.
@@ -56,13 +57,14 @@ export default async function Home() {
       <Navbar />
       <main id="main">
         <Hero slides={heroSlides} />
-        <Pathways />
+        <FarmStory />
+        <Livestock />
+        <Training />
+        <FieldNotes />
         <About stats={stats} />
         <Director />
         <Programmes />
         <Research />
-        <Facilities />
-        <Pillars />
         <Film />
         <Spotlights />
         <News items={news} />

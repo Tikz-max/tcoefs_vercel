@@ -29,13 +29,8 @@ export function IndexRows({
                 aria-hidden="true"
                 className={`absolute inset-x-0 -top-px h-px origin-left scale-x-0 transition-transform duration-300 ease-expo group-hover:scale-x-100 ${dark ? "bg-wheat" : "bg-pine"}`}
               />
-              <span
-                className={`eyebrow lg:col-span-1 ${dark ? "text-wheat" : "text-wheat-deep"}`}
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <h3
-                className={`display display-md transition-transform duration-300 ease-expo lg:col-span-5 ${dark ? "text-white" : "text-ink"}`}
+                className={`display display-md transition-transform duration-300 ease-expo lg:col-span-6 ${dark ? "text-white" : "text-ink"}`}
               >
                 {item.title}
               </h3>
@@ -97,7 +92,7 @@ export function StatRow({
           } ${stats.length !== 3 && i % 2 === 1 ? "sm:border-l sm:pl-8" : ""} sm:pr-8`}
         >
           <dd
-            className={`display text-[clamp(3.25rem,5.6vw,5.25rem)] leading-none ${dark ? "text-wheat" : "text-pine"}`}
+            className={`display text-[clamp(2.25rem,3.4vw,3rem)] leading-none ${dark ? "text-wheat" : "text-forest"}`}
           >
             {typeof s.value === "number" ? (
               <Counter value={s.value} suffix={s.suffix} />
