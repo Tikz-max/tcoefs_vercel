@@ -15,8 +15,8 @@ export type Cluster = {
 const degreeTone: Record<string, string> = {
   PGD: "border-ink/25 text-ink",
   MSc: "border-pine bg-forest text-paper",
-  PhD: "border-ink bg-ink text-paper",
-  MBA: "border-wheat bg-lime text-ink",
+  PhD: "border-dashed border-ink/35 text-stone",
+  MBA: "border-lime bg-lime text-ink",
 };
 
 /** Expandable list of postgraduate programme clusters. */
@@ -99,8 +99,10 @@ export function ClusterAccordion({ clusters }: { clusters: Cluster[] }) {
                                     className={`eyebrow rounded-full border px-3 py-1.5 ${
                                       degreeTone[degree] ?? "border-ink/25 text-ink"
                                     }`}
+                                    title={degree === "PhD" ? "PhD: awaiting accreditation" : undefined}
                                   >
                                     {degree}
+                                    {degree === "PhD" && <span className="sr-only"> (awaiting accreditation)</span>}
                                   </span>
                                 ))}
                               </span>

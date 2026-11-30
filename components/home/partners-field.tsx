@@ -7,7 +7,7 @@ const G = "/field/gallery/";
 const work = [
   {
     who: "U.S. Livestock Genetics Export and Reproduction Specialty Group",
-    what: "A week-long evaluation mission in October 2025, then hands-on training in artificial insemination and embryo transfer in November 2026.",
+    what: "A week-long evaluation mission in October 2025, an online breeding and genetics webinar, and an on-site readiness evaluation and training in November 2026.",
   },
   {
     who: "Plateau State Government and Plateau L-PRES",

@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/auth/admin";
 export const runtime = "nodejs";
 
 // Pages whose content comes from the admin dashboard.
-const ALLOWED = new Set(["/", "/resources", "/news/newsletters-events"]);
+const ALLOWED = new Set(["/", "/resources", "/news/newsletters-events", "/publications"]);
 
 /** Admin-only: refresh cached public pages right after content is saved. */
 export async function POST(request: Request) {

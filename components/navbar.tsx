@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, ChevronDown, Menu, Plus, X } from "lucide-react";
 import { navItems, site, socials, type NavItem } from "@/lib/site";
+import { SiteSearch } from "@/components/site/site-search";
 
 export { Navbar };
 
@@ -20,7 +21,7 @@ function Brand({ light = false }: { light?: boolean }) {
         <span className={`font-display text-[1.125rem] font-bold tracking-[-0.02em] ${light ? "text-white" : "text-ink"}`}>
           TCoEFS
         </span>
-        <span className={`hidden max-w-[13.5rem] text-[0.75rem] leading-tight sm:block ${light ? "text-white/75" : "text-stone"}`}>
+        <span className={`hidden max-w-[13.5rem] text-[0.75rem] leading-tight sm:block xl:hidden 2xl:block ${light ? "text-white/75" : "text-stone"}`}>
           TETFund Centre of Excellence in Food Security, University of Jos
         </span>
       </span>
@@ -59,11 +60,11 @@ function DesktopNav({ pathname, light = false }: { pathname: string; light?: boo
       <nav aria-label="Primary" className="flex h-full items-stretch">
         {navItems.map((item) => {
           const active = isActive(item, pathname);
-          const cls = `relative flex h-full items-center gap-1 px-3.5 text-[0.9375rem] font-medium transition-colors ${
+          const cls = `relative flex h-full items-center gap-1 whitespace-nowrap px-3 text-[0.9375rem] font-medium transition-colors ${
             open === item.label ? "text-pine" : light ? (active ? "text-lime" : "text-white/90 hover:text-white") : active ? "text-pine" : "text-ink hover:text-pine"
           }`;
           const marker = (active || open === item.label) && (
-            <span aria-hidden="true" className={`absolute inset-x-3.5 bottom-0 h-[3px] ${light && open !== item.label ? "bg-lime" : "bg-pine"}`} />
+            <span aria-hidden="true" className={`absolute inset-x-3 bottom-0 h-[3px] ${light && open !== item.label ? "bg-lime" : "bg-pine"}`} />
           );
           if (!item.children) {
             return (
@@ -307,10 +308,11 @@ export default function Navbar() {
         <div className="shell flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
           <Brand light={light} />
           <DesktopNav pathname={pathname} light={light} />
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <SiteSearch light={light} />
             <Link
               href="/partnerships"
-              className={`hidden h-11 items-center rounded-full px-5 text-[0.9375rem] font-semibold transition-colors sm:inline-flex ${
+              className={`hidden h-11 items-center whitespace-nowrap rounded-full px-5 text-[0.9375rem] font-semibold transition-colors sm:inline-flex ${
                 light ? "bg-white text-ink hover:bg-lime" : "bg-forest text-white hover:bg-leaf"
               }`}
             >

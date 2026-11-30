@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { EASE, Reveal, SplitText } from "@/components/site/motion";
 import { Eyebrow, TextLink } from "@/components/site/ui";
 
-const faqs = [
+export const faqs = [
   {
     question:
       "What is the TETFund Centre of Excellence in Food Security (TCoEFS)?",
@@ -37,7 +37,7 @@ const faqs = [
     question: "What training opportunities does the Centre offer?",
     answer: "The TCoEFS offers:",
     points: [
-      "Postgraduate programmes (Masters and PhD) with interdisciplinary curricula.",
+      "Postgraduate programmes: Master's (MSc) programmes are running; PhD programmes open once accredited.",
       "Short-term training courses and workshops on food security, innovation, and sustainable agriculture.",
       "Capacity-building sessions for staff, industry stakeholders, and policymakers.",
       "Farmer-focused training through demonstration plots and Farmer Field Business Schools (FFBS).",

@@ -3,7 +3,7 @@ import { Footer } from "@/components/footer";
 import Hero from "@/components/home/hero";
 import Statement from "@/components/home/statement";
 import Glance from "@/components/home/glance";
-import FarmStory from "@/components/home/farm-story";
+import Spotlight from "@/components/home/spotlight";
 import PartnersField from "@/components/home/partners-field";
 import Gallery from "@/components/home/gallery";
 import People from "@/components/home/people";
@@ -23,7 +23,7 @@ export default async function Home() {
         <Hero slides={heroSlides} />
         <Statement />
         <Glance />
-        <FarmStory />
+        <Spotlight />
         <PartnersField />
         <Gallery />
         <People stats={stats} />

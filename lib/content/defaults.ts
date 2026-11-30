@@ -27,7 +27,7 @@ export const defaultHeroSlides: HeroSlideView[] = [
   {
     src: "/field/broilers-house.webp",
     alt: "White broiler chickens filling the Centre's poultry house",
-    caption: "The Centre's first broiler cycle, December 2025: 1,550 birds, all sold.",
+    caption: "The Centre's poultry unit, December 2025.",
   },
 ];
 

@@ -17,7 +17,7 @@ const programmes = [
   },
   {
     title: "Postgraduate study",
-    text: "PGD, MSc, PhD and MBA programmes across four clusters, taught by a scientific team drawn from seven disciplines.",
+    text: "Master's (MSc) programmes running across four clusters, with students now in examinations. PhD programmes open once accredited.",
     image: "/field/lab-microscope.webp",
     alt: "A trainee looking into a microscope",
     href: "/programmes/postgraduate",
@@ -62,10 +62,10 @@ export default function Glance() {
 
           <FadeUp delay={0.06} className="lg:col-span-3">
             <div className={`${tile} flex h-full min-h-[11rem] lg:min-h-0 flex-col justify-between bg-lime p-6 text-ink`}>
-              <p className="text-[0.85rem] font-semibold">December 2025</p>
+              <p className="text-[0.85rem] font-semibold">Postgraduate</p>
               <div>
-                <CountUp to={1550} className="block text-[3.25rem] font-bold leading-none tracking-[-0.045em]" />
-                <p className="mt-2 text-[0.95rem] font-medium">broilers reared and sold out in the first enterprise cycle</p>
+                <p className="font-display text-[2.6rem] font-bold leading-none tracking-[-0.045em]">MSc</p>
+                <p className="mt-2 text-[0.95rem] font-medium">programmes running, with students now in examinations</p>
               </div>
             </div>
           </FadeUp>

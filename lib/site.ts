@@ -65,6 +65,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Research areas", href: "/programmes/research-innovation", description: "Six themes and the projects under them" },
       { label: "How we do research", href: "/research-innovation", description: "From evidence to adoption on the farm" },
+      { label: "Publications", href: "/publications", description: "Our scientists' work, with DOIs and citations" },
     ],
   },
   {
@@ -80,7 +81,7 @@ export const navItems: NavItem[] = [
     },
     children: [
       { label: "All programmes", href: "/programmes", description: "Degrees, research and training at a glance" },
-      { label: "Postgraduate study", href: "/programmes/postgraduate", description: "PGD, MSc, PhD and MBA, and how to apply" },
+      { label: "Postgraduate study", href: "/programmes/postgraduate", description: "MSc programmes running; PhD awaiting accreditation" },
       { label: "Short courses and extension", href: "/programmes/training-extension", description: "Hands-on courses and farmer clinics" },
       { label: "Capacity building", href: "/training-capacity-building", description: "Training for institutions and staff" },
     ],
@@ -91,8 +92,10 @@ export const navItems: NavItem[] = [
     href: "/news/newsletters-events",
     intro: "Stories from the field, quarterly newsletters and upcoming events.",
     children: [
-      { label: "Newsletters and events", href: "/news/newsletters-events", description: "Every quarterly issue and what is coming up" },
+      { label: "Newsletters and upcoming events", href: "/news/newsletters-events", description: "Every quarterly issue and what is coming up" },
+      { label: "Events", href: "/events", description: "Past workshops, training, webinars and visits" },
       { label: "Photo gallery", href: "/gallery", description: "Our work in photographs, 2025 to 2026" },
+      { label: "Videos", href: "/videos", description: "Films from our YouTube channel" },
       { label: "News", href: "https://blog.tcoefs-unijos.org", description: "Stories and announcements on the Centre blog", external: true },
     ],
   },

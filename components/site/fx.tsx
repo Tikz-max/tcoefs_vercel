@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { needsDarkTile } from "@/lib/partner-logos";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -119,7 +120,7 @@ export function LogoMarquee({ tone = "light" }: { tone?: "light" | "dark" }) {
         {row.map((p, i) => (
           <div
             key={`${p.alt}-${i}`}
-            className={`flex h-20 w-48 shrink-0 items-center justify-center rounded-xl px-6 ${tone === "dark" ? "bg-white" : "border border-black/[0.06] bg-white"}`}
+            className={`flex h-20 w-48 shrink-0 items-center justify-center rounded-xl px-6 ${needsDarkTile(p.src) ? "bg-forest" : tone === "dark" ? "bg-white" : "border border-black/[0.06] bg-white"}`}
             aria-hidden={i >= partners.length}
           >
             <Image src={p.src} alt={i >= partners.length ? "" : p.alt} width={160} height={56} className="max-h-11 w-auto object-contain" />

@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "Postgraduate Programmes",
   description:
-    "Postgraduate programmes in food security and sustainable agriculture: PGD, MSc, PhD and MBA pathways across four thematic clusters.",
+    "Postgraduate programmes in food security and sustainable agriculture. Master's (MSc) programmes are running; PhD programmes will open once accredited.",
 };
 
 const clusters: Cluster[] = [
@@ -98,7 +98,7 @@ export default function PostgraduateProgrammesPage() {
           ]}
           title="Postgraduate Programmes in Food Security and *Sustainable Agriculture.*"
           lede="Advanced academic pathways aligned with climate resilience, agricultural innovation, and food systems transformation."
-          meta={["PGD", "MSc", "PhD", "MBA"]}
+          meta={["MSc programmes running", "PhD awaiting accreditation", "Four thematic clusters"]}
           image="/field/dairy-visit.webp"
           imageAlt="TCoEFS students in the milking parlour during the dairy study visit"
           imagePosition="center 35%"
@@ -118,22 +118,39 @@ export default function PostgraduateProgrammesPage() {
             </P>
             <div className="lg:col-span-5 lg:col-start-8">
               <P delay={0.08}>
-                These programmes have been approved by the University of Jos
-                Postgraduate Board and submitted for final institutional
-                processes. They are structured to strengthen interdisciplinary
-                expertise, research capacity, and enterprise-oriented
-                agricultural transformation.
+                Master&apos;s (MSc) programmes are running, with students now
+                taking their examinations. PhD programmes have been developed
+                and will open for admission once accreditation is complete.
               </P>
             </div>
           </div>
         </Section>
+
+        <section className="bg-paper pb-4">
+          <div className="shell grid gap-4 sm:grid-cols-2">
+            <div className="rounded-[24px] bg-forest p-7 text-white sm:p-8">
+              <span className="inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1 text-[0.8rem] font-semibold text-ink">
+                <span className="size-2 rounded-full bg-forest" /> Running now
+              </span>
+              <h3 className="mt-5 font-display text-[1.6rem] font-bold tracking-[-0.025em]">Master&apos;s (MSc) programmes</h3>
+              <p className="mt-2 text-white/75">Teaching is under way and students are writing their examinations.</p>
+            </div>
+            <div className="rounded-[24px] border border-dashed border-ink/25 bg-white p-7 sm:p-8">
+              <span className="inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1 text-[0.8rem] font-semibold text-stone">
+                <span className="size-2 rounded-full bg-stone/50" /> Awaiting accreditation
+              </span>
+              <h3 className="mt-5 font-display text-[1.6rem] font-bold tracking-[-0.025em] text-ink">PhD programmes</h3>
+              <p className="mt-2 text-stone">Developed and ready; admissions will open once accreditation is granted.</p>
+            </div>
+          </div>
+        </section>
 
         <Section tone="mist">
           <SectionHeader
             eyebrow="Programme structure"
             index="02"
             title="Four thematic *clusters.*"
-            lede="Programmes are organised across four interdisciplinary clusters, each aligned to a strategic thematic area within the TCoEFS mandate."
+            lede="Programmes are organised across four interdisciplinary clusters. PhD options, shown with a dashed outline, open once accredited."
           />
           <div className="mt-12">
             <ClusterAccordion clusters={clusters} />

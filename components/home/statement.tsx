@@ -12,23 +12,25 @@ function Word({ word, range, progress }: { word: string; range: [number, number]
   );
 }
 
-/** One statement whose words darken as it passes through the screen. */
+/** The Centre's motto, whose words darken as it passes through the screen. */
 export default function Statement() {
   const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
-  const text =
-    "In little more than a year the Centre turned idle land into a working farm, sold its first 1,550 broilers, put the money back into crops, and began breeding better sheep and goats with partners from Plateau State and the United States.";
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.5"] });
+  const text = "Feeding the future through knowledge and innovation.";
   const words = text.split(" ");
   return (
-    <section aria-label="The Centre in brief" className="bg-mist">
-      <div className="shell py-24 sm:py-32 lg:py-40">
-        <p ref={ref} className="max-w-6xl font-display text-[clamp(1.75rem,3.5vw,3.25rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-ink">
+    <section aria-label="Our motto" className="bg-mist">
+      <div className="shell py-28 text-center sm:py-36 lg:py-44">
+        <p ref={ref} className="mx-auto max-w-5xl font-display text-[clamp(2.25rem,6vw,5.5rem)] font-bold leading-[1.02] tracking-[-0.045em] text-ink">
           <span className="sr-only">{text}</span>
           <span aria-hidden="true">
             {words.map((w, k) => (
               <Word key={k} word={w} progress={scrollYProgress} range={[k / words.length, (k + 1) / words.length]} />
             ))}
           </span>
+        </p>
+        <p className="mt-8 text-[1.0625rem] text-stone">
+          Research, postgraduate training and enterprise for food security at the University of Jos.
         </p>
       </div>
     </section>

@@ -77,8 +77,8 @@ const focusAreas = [
 const metrics = [
   { value: 20, suffix: "+", label: "Scientific team members" },
   { value: 4, label: "Hectares of research farmland" },
-  { value: 1550, label: "Broilers successfully produced" },
-  { display: "Multiple", label: "Postgraduate programmes developed" },
+  { display: "MSc", label: "Programmes running; PhD awaiting accreditation" },
+  { value: 10, suffix: "+", label: "Partners in research and training" },
 ];
 
 export default function AboutPage() {

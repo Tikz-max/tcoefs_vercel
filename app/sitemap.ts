@@ -17,6 +17,9 @@ const routes = [
   "/news/newsletters-events",
   "/resources",
   "/gallery",
+  "/events",
+  "/videos",
+  "/publications",
   "/contact",
 ];
 

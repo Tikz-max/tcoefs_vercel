@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { needsDarkTile } from "@/lib/partner-logos";
 import {
   Building2,
   CalendarCheck,
@@ -306,13 +307,13 @@ export default function PartnershipsPage() {
                 className="group flex h-full flex-col rounded-[24px] bg-white p-7 ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgb(8_23_15_/_0.35)]"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <div className="relative h-14 w-40">
+                  <div className={`relative h-14 w-40 ${needsDarkTile(partner.src) ? "rounded-xl bg-forest" : ""}`}>
                     <Image
                       src={partner.src}
                       alt={`${partner.name} logo`}
                       fill
                       sizes="160px"
-                      className="object-contain object-left"
+                      className={needsDarkTile(partner.src) ? "object-contain p-2" : "object-contain object-left"}
                     />
                   </div>
                   <span className="eyebrow shrink-0 rounded-full bg-mist px-3 py-1.5 text-pine">

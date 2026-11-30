@@ -42,6 +42,14 @@ variable in Vercel (comma separated), then redeploy.
 Until the table exists and has at least one published profile, the site keeps
 showing the built-in list in `lib/data/leadership.ts`.
 
+## Publications repository (run `publications.sql`)
+
+`publications.sql` creates the `publications` table used by **Admin >
+Publications** and the public `/publications` page. In the admin, paste a DOI
+and click **Fill in from DOI** to fetch the title, authors, journal and year
+from Crossref. Until the table exists, `/publications` lists the publication
+links on researchers' profiles.
+
 ### Environment variables used by the admin
 
 | Variable | Purpose |

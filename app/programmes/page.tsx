@@ -21,7 +21,7 @@ const pathways = [
     overline: "Academic programmes",
     title: "Postgraduate Programmes",
     description:
-      "Advanced academic programmes (PGD, MSc, PhD, and MBA) developed across four thematic areas to build high-level expertise in food systems, climate resilience, livestock systems, crop science, agribusiness, and inclusive agriculture.",
+      "Advanced academic programmes (MSc programmes running now; PhD awaiting accreditation) developed across four thematic areas to build high-level expertise in food systems, climate resilience, livestock systems, crop science, agribusiness, and inclusive agriculture.",
     cta: "Explore postgraduate programmes",
     href: "/programmes/postgraduate",
     image: "/spotlight-images/spotlight-card1/img2.png",

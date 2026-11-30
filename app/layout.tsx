@@ -4,6 +4,7 @@ import "@fontsource-variable/space-grotesk/wght.css";
 import "@fontsource-variable/dm-sans/wght.css";
 import "./globals.css";
 import { MotionProvider } from "@/components/site/motion";
+import { AskWidget } from "@/components/site/ask-widget";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.tcoefs-unijos.org"),
@@ -77,7 +78,10 @@ export default function RootLayout({
             __html: JSON.stringify(organisationJsonLd),
           }}
         />
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {children}
+          <AskWidget />
+        </MotionProvider>
       </body>
     </html>
   );
