@@ -22,7 +22,6 @@ export function TeamCard({
       <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-[#dfe3dc]">
         <Portrait
           profile={profile}
-          tone="mono"
           sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 23vw, (min-width: 640px) 31vw, 48vw"
           className="transition-transform duration-700 ease-soft group-hover:scale-[1.025] motion-reduce:transition-none"
         />

@@ -33,13 +33,13 @@ export const spotlights: Spotlight[] = [
     cta: "Visit the facilities",
   },
   {
-    label: "Postgraduate study",
-    title: "Master's students in the field",
-    body: "MSc programmes are running, and students learn beyond the lecture hall, from the Centre's own farm to a three-day study visit at a commercial dairy.",
+    label: "Students",
+    title: "Learning beyond the classroom",
+    body: "Students from the University's Faculties of Agriculture and Veterinary Medicine, affiliated with the Centre, spent three days following a commercial dairy from herd to yoghurt.",
     image: "/field/dairy-visit.webp",
-    alt: "TCoEFS students in the milking parlour during their dairy study visit",
-    href: "/programmes/postgraduate",
-    cta: "Study with us",
+    alt: "Students from the Faculties of Agriculture and Veterinary Medicine, affiliated with the Centre, in the Arla Dano milking parlour",
+    href: "/events#arla-dano-study-visit",
+    cta: "See the visit",
   },
   {
     label: "Short courses",
@@ -81,9 +81,9 @@ export const fieldNotes: FieldNote[] = [
   {
     date: "October 2026",
     title: "Students study a working dairy",
-    body: "Two staff and six students spent three days at Arla Dano's Dairy Village in Kaduna State, from herd management to yoghurt processing.",
+    body: "Two staff and six students from the Faculties of Agriculture and Veterinary Medicine spent three days at Arla Dano's Dairy Village in Kaduna State.",
     image: "/field/dairy-visit.webp",
-    alt: "TCoEFS students beside the cows in the Arla Dano milking parlour",
+    alt: "Students from the Faculties of Agriculture and Veterinary Medicine, affiliated with the Centre, in the Arla Dano milking parlour",
   },
   {
     date: "October 2026",
