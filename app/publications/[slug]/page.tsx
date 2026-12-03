@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/source-serif-4/opsz.css";
+import "@fontsource-variable/source-serif-4/opsz-italic.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, BookOpen, CalendarDays, FileText, LockOpen, Quote } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CalendarDays, FileText, LockOpen, Quote } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { ShareEvent } from "@/components/site/event-media";
 import { CiteTools } from "@/components/site/article-tools";
-import { JournalCover } from "@/components/site/journal-cover";
+import { CoverFrame } from "@/components/site/journal-cover";
 import { getPublication, getPublications, hasPage } from "@/lib/content/publications";
 import { getTeamProfiles } from "@/lib/content/team";
 import { doiUrl, linkOf, slugOf, type PublicationRecord } from "@/lib/publications/shared";
@@ -99,30 +101,36 @@ export default async function ArticlePage({ params }: Props) {
       <main id="main" className="bg-paper">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
         <div className="border-b border-line bg-mist">
-          <div className="shell py-4">
+          <div className="shell flex flex-wrap items-center justify-between gap-3 py-3.5">
             <Link href="/publications" className="inline-flex items-center gap-2 text-[0.9rem] font-medium text-stone hover:text-ink">
               <ArrowLeft className="size-4" /> Research repository
             </Link>
+            {p.venue && (
+              <p className="text-[0.88rem] text-stone">
+                <span className="font-serif italic text-ink">{p.venue}</span>
+                {issue && <span className="hidden sm:inline"> · {issue}</span>}
+              </p>
+            )}
           </div>
         </div>
 
-        <article className="shell grid gap-12 py-12 sm:py-16 lg:grid-cols-12">
+        <article className="shell grid gap-12 py-12 sm:py-16 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-2 text-[0.82rem] font-semibold">
-              <span className="rounded-full bg-forest px-3 py-1 text-white">{p.article_type ?? p.type}</span>
-              {p.pdf_url && <span className="inline-flex items-center gap-1 rounded-full bg-lime px-3 py-1 text-ink"><LockOpen className="size-3.5" /> Open access</span>}
-              {date && <span className="inline-flex items-center gap-1.5 text-stone"><CalendarDays className="size-3.5" /> {date}</span>}
-            </div>
-            <h1 className="mt-5 font-display text-[clamp(1.8rem,3.4vw,2.9rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink">{p.title}</h1>
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.75rem] font-semibold uppercase tracking-[0.12em]">
+              <span className="text-pine">{p.article_type ?? p.type}</span>
+              {p.pdf_url && <span className="inline-flex items-center gap-1 text-[#b4570b]"><LockOpen className="size-3.5" /> Open access</span>}
+              {date && <span className="inline-flex items-center gap-1.5 font-medium normal-case tracking-normal text-stone"><CalendarDays className="size-3.5" /> {date}</span>}
+            </p>
+            <h1 className="mt-4 font-serif text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-ink">{p.title}</h1>
 
             {p.authors.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-x-1 gap-y-1.5 text-[1.02rem] text-ink">
+              <ul className="mt-6 flex flex-wrap gap-x-1 gap-y-1.5 text-[1.05rem] text-ink">
                 {p.authors.map((a, i) => {
                   const m = memberFor(a);
                   return (
                     <li key={a}>
                       {m ? (
-                        <Link href={`/about/leadership/${m.slug}`} className="font-semibold text-pine underline-offset-4 hover:underline">{displayName(a)}</Link>
+                        <Link href={`/about/leadership/${m.slug}`} className="text-pine underline decoration-pine/40 underline-offset-4 hover:decoration-pine">{displayName(a)}<sup className="ml-0.5 text-[0.65rem] text-pine">●</sup></Link>
                       ) : (
                         displayName(a)
                       )}
@@ -132,55 +140,58 @@ export default async function ArticlePage({ params }: Props) {
                 })}
               </ul>
             )}
-            <p className="mt-3 text-[0.9rem] text-stone">
+            <p className="mt-3 text-[0.88rem] text-stone">
+              {members.length > 0 && <><span className="text-pine">●</span> Centre researcher. </>}
               Published with the affiliation of the TETFund Centre of Excellence in Food Security, University of Jos.
-              {members.length > 0 && " Names in green are Centre researchers."}
             </p>
 
             {p.venue && (
-              <p className="mt-6 flex items-start gap-2.5 text-[1rem] text-ink">
-                <BookOpen className="mt-1 size-4 shrink-0 text-pine" />
-                <span>
-                  {p.journal_url ? (
-                    <a href={p.journal_url} target="_blank" rel="noopener noreferrer" className="font-semibold italic hover:text-pine">{p.venue}</a>
-                  ) : (
-                    <span className="font-semibold italic">{p.venue}</span>
-                  )}
-                  {issue && <span className="text-stone">. {issue}</span>}
-                  {!p.volume && p.published_on && p.published_on.length === 10 && <span className="text-stone">. Published online</span>}
-                </span>
+              <p className="mt-5 border-y border-line py-3 text-[0.95rem] text-stone">
+                {p.journal_url ? (
+                  <a href={p.journal_url} target="_blank" rel="noopener noreferrer" className="font-serif text-[1.02rem] italic text-ink hover:text-pine">{p.venue}</a>
+                ) : (
+                  <span className="font-serif text-[1.02rem] italic text-ink">{p.venue}</span>
+                )}
+                {issue && <span>. {issue}</span>}
+                {!p.volume && p.published_on && p.published_on.length === 10 && <span>. Published online</span>}
+                {p.doi && (
+                  <>
+                    {" · "}
+                    <a href={doiUrl(p.doi)} target="_blank" rel="noopener noreferrer" className="break-all text-pine underline-offset-4 hover:underline">https://doi.org/{p.doi}</a>
+                  </>
+                )}
               </p>
             )}
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               {p.pdf_url && (
-                <a href={p.pdf_url} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
+                <a href={p.pdf_url} target="_blank" rel="noopener" className="inline-flex h-11 items-center gap-2 rounded-md bg-forest px-5 font-semibold text-white transition-colors hover:bg-leaf">
                   <FileText className="size-4" /> Download PDF
                 </a>
               )}
               {link && (
-                <a href={link} target="_blank" rel="noopener noreferrer" className={`inline-flex h-12 items-center gap-2 rounded-full px-6 font-semibold transition-colors ${p.pdf_url ? "border border-ink/20 text-ink hover:border-ink" : "bg-forest text-white hover:bg-leaf"}`}>
-                  {p.doi ? "Read at the publisher" : "Journal website"} <ArrowUpRight className="size-4" />
+                <a href={link} target="_blank" rel="noopener noreferrer" className={`inline-flex h-11 items-center gap-2 rounded-md px-5 font-semibold transition-colors ${p.pdf_url ? "border border-ink/20 text-ink hover:border-ink" : "bg-forest text-white hover:bg-leaf"}`}>
+                  {p.doi ? "View at publisher" : "Journal website"} <ArrowUpRight className="size-4" />
                 </a>
               )}
-              <a href="#cite" className="inline-flex h-12 items-center gap-2 rounded-full border border-ink/20 px-6 font-semibold text-ink hover:border-ink">
+              <a href="#cite" className="inline-flex h-11 items-center gap-2 rounded-md border border-ink/20 px-5 font-semibold text-ink hover:border-ink">
                 <Quote className="size-4" /> Cite
               </a>
             </div>
 
             {p.abstract && (
               <section className="mt-12" aria-labelledby="abstract">
-                <h2 id="abstract" className="font-display text-[1.4rem] font-bold tracking-[-0.02em] text-ink">{p.article_type === "Comment" || p.type === "Book chapter" ? "Summary" : "Abstract"}</h2>
-                <p className="mt-4 text-[1.06rem] leading-[1.75] text-ink/85">{p.abstract}</p>
+                <h2 id="abstract" className="border-b border-line pb-2 font-serif text-[1.45rem] font-semibold text-ink">{p.article_type === "Comment" || p.type === "Book chapter" ? "Summary" : "Abstract"}</h2>
+                <p className="mt-5 font-serif text-[1.12rem] leading-[1.75] text-ink/90">{p.abstract}</p>
               </section>
             )}
             {p.keywords.length > 0 && (
               <section className="mt-8">
-                <h2 className="text-[0.95rem] font-semibold text-ink">Keywords</h2>
+                <h2 className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-stone">Keywords</h2>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {p.keywords.map((k) => (
                     <li key={k}>
-                      <Link href={`/publications?q=${encodeURIComponent(k)}`} className="inline-block rounded-full bg-mist px-3 py-1 text-[0.85rem] font-medium text-ink hover:bg-lime">{k}</Link>
+                      <Link href={`/publications?q=${encodeURIComponent(k)}`} className="inline-block rounded border border-line bg-white px-2.5 py-1 text-[0.85rem] text-ink hover:border-pine hover:text-pine">{k}</Link>
                     </li>
                   ))}
                 </ul>
@@ -188,35 +199,49 @@ export default async function ArticlePage({ params }: Props) {
             )}
 
             <section id="cite" className="mt-12 scroll-mt-28">
-              <h2 className="font-display text-[1.4rem] font-bold tracking-[-0.02em] text-ink">How to cite</h2>
-              <div className="mt-4"><CiteTools p={p} /></div>
+              <h2 className="border-b border-line pb-2 font-serif text-[1.45rem] font-semibold text-ink">Cite this article</h2>
+              <div className="mt-5"><CiteTools p={p} /></div>
             </section>
 
             <section className="mt-12 border-t border-line pt-8">
-              <h2 className="text-[0.95rem] font-semibold text-ink">Share this article</h2>
+              <h2 className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-stone">Share</h2>
               <div className="mt-3"><ShareEvent url={url} title={p.title} /></div>
             </section>
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="space-y-5 lg:sticky lg:top-28">
-              <div className="aspect-[3/4] max-w-[18rem] overflow-hidden rounded-[20px] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.5)]">
-                <JournalCover p={p} size="lg" />
-              </div>
-              <dl className="space-y-4 rounded-[20px] border border-black/[0.06] bg-white p-6 text-[0.92rem]">
-                {p.doi && (
-                  <div><dt className="font-semibold text-ink">DOI</dt><dd><a href={doiUrl(p.doi)} target="_blank" rel="noopener noreferrer" className="break-all text-pine underline-offset-4 hover:underline">{p.doi}</a></dd></div>
+            <div className="space-y-6 lg:sticky lg:top-28">
+              <figure className="max-w-[17rem]">
+                {p.pdf_url ? (
+                  <a href={p.pdf_url} target="_blank" rel="noopener" className="group block" aria-label="Open the PDF">
+                    <CoverFrame p={p} size="lg" className="transition-transform duration-300 group-hover:-translate-y-1" />
+                  </a>
+                ) : (
+                  <CoverFrame p={p} size="lg" />
                 )}
-                {p.venue && <div><dt className="font-semibold text-ink">{p.type === "Book chapter" ? "Book" : "Journal"}</dt><dd className="text-stone">{p.venue}</dd></div>}
-                {issue && <div><dt className="font-semibold text-ink">Issue</dt><dd className="text-stone">{issue}</dd></div>}
-                {date && <div><dt className="font-semibold text-ink">Published</dt><dd className="text-stone">{date}</dd></div>}
-                <div>
-                  <dt className="font-semibold text-ink">Access</dt>
-                  <dd className="text-stone">{p.pdf_url ? (p.license ? `Open access, ${p.license}. Free to read and share with credit to the authors.` : "Open access. Free to read and download.") : "Available from the publisher. For a copy, contact the authors or the Centre."}</dd>
-                </div>
-              </dl>
+                {p.cover_image && (
+                  <figcaption className="mt-2.5 text-[0.8rem] text-stone">
+                    {p.type === "Book chapter" ? "Book cover" : p.pdf_url ? "First page. Select to open the PDF." : "First page"}
+                  </figcaption>
+                )}
+              </figure>
+              <div className="rounded-md border border-line bg-white">
+                <h2 className="border-b border-line px-5 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-stone">Article information</h2>
+                <dl className="divide-y divide-line text-[0.9rem]">
+                  {p.venue && <div className="px-5 py-3"><dt className="text-[0.8rem] text-stone">{p.type === "Book chapter" ? "Book" : "Journal"}</dt><dd className="font-serif italic text-ink">{p.venue}</dd></div>}
+                  {issue && <div className="px-5 py-3"><dt className="text-[0.8rem] text-stone">Issue</dt><dd className="text-ink">{issue}</dd></div>}
+                  {date && <div className="px-5 py-3"><dt className="text-[0.8rem] text-stone">Published</dt><dd className="text-ink">{date}</dd></div>}
+                  {p.doi && (
+                    <div className="px-5 py-3"><dt className="text-[0.8rem] text-stone">DOI</dt><dd><a href={doiUrl(p.doi)} target="_blank" rel="noopener noreferrer" className="break-all text-pine underline-offset-4 hover:underline">{p.doi}</a></dd></div>
+                  )}
+                  <div className="px-5 py-3">
+                    <dt className="text-[0.8rem] text-stone">Access</dt>
+                    <dd className="text-ink">{p.pdf_url ? (p.license ? `Open access under ${p.license}. Free to read and share with credit to the authors.` : "Open access. Free to read and download.") : "Available from the publisher. For a copy, contact the authors or the Centre."}</dd>
+                  </div>
+                </dl>
+              </div>
               {!p.pdf_url && (
-                <a href={`mailto:tcoefs@unijos.edu.ng?subject=${encodeURIComponent(`Copy of: ${p.title}`)}`} className="block rounded-[20px] bg-mist p-5 text-[0.92rem] text-ink hover:bg-lime">
+                <a href={`mailto:tcoefs@unijos.edu.ng?subject=${encodeURIComponent(`Copy of: ${p.title}`)}`} className="block rounded-md border border-line bg-[#fbfaf6] p-5 text-[0.9rem] text-ink hover:border-pine">
                   <span className="font-semibold">Request a copy</span>
                   <span className="mt-1 block text-stone">Email the Centre and we will put you in touch with the authors.</span>
                 </a>
@@ -226,20 +251,21 @@ export default async function ArticlePage({ params }: Props) {
         </article>
 
         {related.length > 0 && (
-          <section className="border-t border-line bg-mist py-14 sm:py-20">
+          <section className="border-t border-line bg-white py-14 sm:py-20">
             <div className="shell">
-              <div className="flex items-end justify-between gap-4">
-                <h2 className="display text-[clamp(1.75rem,3vw,2.5rem)] text-ink">More from the repository</h2>
-                <Link href="/publications" className="font-semibold text-pine underline-offset-4 hover:underline">All research</Link>
+              <div className="flex items-end justify-between gap-4 border-b-2 border-ink pb-3">
+                <h2 className="font-serif text-[clamp(1.5rem,2.6vw,2rem)] font-semibold text-ink">More from the repository</h2>
+                <Link href="/publications" className="text-[0.9rem] font-semibold text-pine underline-offset-4 hover:underline">All research</Link>
               </div>
-              <ul className="mt-8 grid gap-4 md:grid-cols-3">
+              <ul className="mt-8 grid gap-8 md:grid-cols-3">
                 {related.map((r) => (
                   <li key={r.id}>
-                    <Link href={`/publications/${slugOf(r)}`} className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-black/[0.06] bg-white">
-                      <span className="block h-28"><JournalCover p={r} size="sm" /></span>
-                      <span className="block p-5">
-                        <span className="block font-display text-[1.05rem] font-bold leading-snug tracking-[-0.015em] text-ink group-hover:text-pine">{r.title}</span>
-                        <span className="mt-2 block text-[0.85rem] text-stone">{r.authors.map(displayName).join(", ")}</span>
+                    <Link href={`/publications/${slugOf(r)}`} className="group grid grid-cols-[4.5rem_1fr] gap-4">
+                      <CoverFrame p={r} size="sm" />
+                      <span>
+                        <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-pine">{r.article_type ?? r.type}</span>
+                        <span className="mt-1 block font-serif text-[1.02rem] font-semibold leading-snug text-ink group-hover:text-pine">{r.title}</span>
+                        <span className="mt-1.5 block font-serif text-[0.85rem] italic text-stone">{r.venue}{r.year ? `, ${r.year}` : ""}</span>
                       </span>
                     </Link>
                   </li>

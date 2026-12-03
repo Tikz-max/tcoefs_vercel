@@ -26,20 +26,20 @@ export function CiteTools({ p }: { p: PublicationRecord }) {
     URL.revokeObjectURL(a.href);
   };
   return (
-    <div className="rounded-[20px] bg-mist p-5">
+    <div className="rounded-md border border-line bg-[#fbfaf6] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div role="tablist" aria-label="Citation format" className="flex gap-1">
           {(["apa", "bibtex"] as const).map((f) => (
-            <button key={f} role="tab" aria-selected={format === f} onClick={() => setFormat(f)} className={`rounded-full px-3 py-1 text-[0.82rem] font-semibold ${format === f ? "bg-forest text-white" : "text-stone hover:text-ink"}`}>
+            <button key={f} role="tab" aria-selected={format === f} onClick={() => setFormat(f)} className={`rounded px-3 py-1 text-[0.82rem] font-semibold ${format === f ? "bg-forest text-white" : "text-stone hover:text-ink"}`}>
               {f === "apa" ? "APA" : "BibTeX"}
             </button>
           ))}
         </div>
         <div className="flex gap-1.5">
-          <button onClick={copy} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[0.82rem] font-semibold text-ink">
+          <button onClick={copy} className="inline-flex items-center gap-1.5 rounded border border-line bg-white px-3 py-1.5 text-[0.82rem] font-semibold text-ink">
             {copied ? <Check className="size-3.5 text-pine" /> : <Copy className="size-3.5" />} {copied ? "Copied" : "Copy"}
           </button>
-          <button onClick={download} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[0.82rem] font-semibold text-ink" title="For EndNote, Zotero and Mendeley">
+          <button onClick={download} className="inline-flex items-center gap-1.5 rounded border border-line bg-white px-3 py-1.5 text-[0.82rem] font-semibold text-ink" title="For EndNote, Zotero and Mendeley">
             <Download className="size-3.5" /> RIS
           </button>
         </div>
