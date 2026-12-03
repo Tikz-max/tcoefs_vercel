@@ -7,7 +7,7 @@ import type { PublicationRecord } from "@/lib/publications/shared";
 // Records in Admin > Publications
 // with the same DOI take precedence.
 
-export const featuredPublications: PublicationRecord[] = [
+const records: PublicationRecord[] = [
   {
     id: "builtin-okpanachi-2025-in-vitro",
     title: "In Vitro Fermentation Characteristics, Methane, Carbon Dioxide Production, and Incubation Time for Selected Chaffs, Leaves, and Peels as Feed Resources for Ruminants",
@@ -401,3 +401,16 @@ export const featuredPublications: PublicationRecord[] = [
     is_published: true,
   },
 ];
+
+// First-page thumbnails (public/publications/covers) for the hosted PDFs,
+// plus the Elsevier book cover for the chapter.
+const COVERS: Record<string, string> = {
+  "builtin-okpanachi-idachaba-2027": "okpanachi-idachaba-2027-guinea-fowl-chapter",
+};
+const coverOf = (p: PublicationRecord) =>
+  COVERS[p.id] ?? (p.pdf_url?.startsWith("/publications/") ? p.pdf_url.replace(/^\/publications\/(.+)\.pdf$/, "$1") : null);
+
+export const featuredPublications: PublicationRecord[] = records.map((p) => {
+  const c = coverOf(p);
+  return { ...p, cover_image: c ? `/publications/covers/${c}.webp` : null };
+});

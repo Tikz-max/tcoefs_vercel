@@ -38,6 +38,8 @@ export type PublicationRecord = {
   article_type?: string | null; // as labelled by the journal, e.g. "Case report"
   license?: string | null; // e.g. "CC BY 4.0"
   journal_url?: string | null;
+  /** Thumbnail of the first page (or book cover), e.g. /publications/covers/x.webp */
+  cover_image?: string | null;
 };
 
 export type PublicationInput = Omit<PublicationRecord, "id">;
