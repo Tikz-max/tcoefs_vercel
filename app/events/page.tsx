@@ -4,14 +4,18 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
 import { EventArchive } from "@/components/site/event-archive";
-import { events } from "@/lib/content/events";
+import { events, isUpcoming } from "@/lib/content/events";
 
 export const metadata: Metadata = {
   title: "Events",
   description: "Workshops, training, webinars, lectures, visits and field work at the TETFund Centre of Excellence in Food Security, University of Jos.",
 };
 
+export const revalidate = 3600;
+
 export default function EventsPage() {
+  const upcoming = events.filter((e) => isUpcoming(e));
+  const past = events.filter((e) => !isUpcoming(e));
   return (
     <>
       <Navbar />
@@ -36,9 +40,17 @@ export default function EventsPage() {
                 Newsletters and upcoming events
               </Link>
             </div>
+            {upcoming.length > 0 && (
+              <div className="mb-16">
+                <h2 className="display text-[clamp(2rem,4vw,3.5rem)] text-ink">Upcoming</h2>
+                <div className="mt-8">
+                  <EventArchive events={upcoming} />
+                </div>
+              </div>
+            )}
             <h2 className="display text-[clamp(2rem,4vw,3.5rem)] text-ink">Past events</h2>
             <div className="mt-8">
-              <EventArchive events={events} />
+              <EventArchive events={past} />
             </div>
           </div>
         </section>

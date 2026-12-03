@@ -14,9 +14,39 @@ export type CentreEvent = {
   photos: string[];
   /** YouTube video id, when there is a film of the event */
   video: string | null;
+  /** Optional details, shown when present */
+  time?: string;
+  flyer?: string;
+  topics?: string[];
+  audience?: string;
+  contact?: { name: string; email: string };
+  /** Registration link; shown only while the event is upcoming */
+  registerUrl?: string;
 };
 
 export const events: CentreEvent[] = [
+  {
+    "slug": "uslge-nutrition-range-management-2026",
+    "start": "2026-12-07",
+    "end": null,
+    "kind": "Webinar",
+    "title": "Sheep and Goat Nutrition, Production and Grazing Management Training: Africa",
+    "place": "Online (Zoom)",
+    "time": "2:00 pm to 3:00 pm WAT",
+    "summary": "An online training from U.S. Livestock Genetics Export (USLGE), shared by the Centre, to strengthen knowledge and practical capacity in small ruminant production, reproductive management and sustainable grazing.",
+    "topics": [
+      "The seven phases of ewe and doe production and their changing nutritional needs",
+      "Successful ram and buck management for better breeding performance",
+      "Nutrition and range management for effective flock nutrition",
+      "Training rams and bucks for semen collection"
+    ],
+    "audience": "Veterinarians, animal scientists, livestock researchers, extension officers, students, farmers and other livestock stakeholders",
+    "contact": { "name": "Prof. Dauda Bawa", "email": "bawadb@unijos.edu.ng" },
+    "partners": ["U.S. Livestock Genetics Export"],
+    "photos": [],
+    "video": null,
+    "registerUrl": "https://zoom.us/meeting/register/3qS4ub3WTUSpk4hubVjO6Q#/registration"
+  },
   {
     "slug": "lai-et-readiness-training",
     "start": "2026-11-04",
@@ -48,9 +78,20 @@ export const events: CentreEvent[] = [
     "slug": "rsg-webinar",
     "start": "2026-11-02",
     "kind": "Webinar",
-    "title": "Webinar: sheep and goat breeding and genetics improvement",
+    "title": "Sheep and Goat Breeding and Genetics Improvement Training",
     "place": "Online (Zoom)",
-    "summary": "An online training organised by U.S. Livestock Genetics Export and presented by Reproduction Specialty Group: reproductive physiology, artificial insemination, laparoscopic insemination and breed selection.",
+    "time": "1:00 pm WAT",
+    "summary": "An online training organised by U.S. Livestock Genetics Export (USLGE) and presented by Reproduction Specialty Group (RSG), shared by the Centre, on advancing sheep and goat production through reproductive technologies, artificial insemination and genetic selection.",
+    "topics": [
+      "Reproductive anatomy and physiology",
+      "Artificial insemination (AI)",
+      "Laparoscopic AI (LAI) and the Splash technique",
+      "Breed selection and genetic improvement for Nigeria and Kenya"
+    ],
+    "audience": "Veterinarians, animal scientists, extension officers, researchers, students, farmers and other livestock stakeholders",
+    "contact": { "name": "Prof. Dauda Bawa", "email": "bawadb@unijos.edu.ng" },
+    "flyer": "/events/uslge-rsg-webinar-2026-11-02.webp",
+    "registerUrl": "https://zoom.us/meeting/register/d0_m_akwQqm2GHlYWX1--w",
     "partners": [
       "U.S. Livestock Genetics Export",
       "Reproduction Specialty Group"
@@ -322,6 +363,13 @@ function part(d: string) {
 }
 
 /** "4 to 6 November 2026", "October 2026", "16 February to 7 March 2026" */
+/** True until the end of the event's last day (Lagos time is close enough to UTC+1). */
+export function isUpcoming(e: Pick<CentreEvent, "start" | "end">, now = new Date()) {
+  const last = e.end ?? e.start;
+  if (last.length < 10) return false;
+  return new Date(`${last}T23:59:59+01:00`).getTime() >= now.getTime();
+}
+
 export function eventDate(e: Pick<CentreEvent, "start" | "end">) {
   const a = part(e.start);
   if (!a.day) return `${MONTHS[a.m - 1]} ${a.y}`;
