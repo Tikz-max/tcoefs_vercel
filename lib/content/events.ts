@@ -138,28 +138,6 @@ export const builtInEvents: CentreEvent[] = [
     "registerUrl": "https://zoom.us/meeting/register/3qS4ub3WTUSpk4hubVjO6Q#/registration"
   },
   {
-    "slug": "uslge-nutrition-range-management-2026",
-    "start": "2026-12-07",
-    "end": null,
-    "kind": "Webinar",
-    "title": "Sheep and Goat Nutrition, Production and Grazing Management Training: Africa",
-    "place": "Online (Zoom)",
-    "time": "2:00 pm to 3:00 pm WAT",
-    "summary": "An online training from U.S. Livestock Genetics Export (USLGE), shared by the Centre, to strengthen knowledge and practical capacity in small ruminant production, reproductive management and sustainable grazing.",
-    "topics": [
-      "The seven phases of ewe and doe production and their changing nutritional needs",
-      "Successful ram and buck management for better breeding performance",
-      "Nutrition and range management for effective flock nutrition",
-      "Training rams and bucks for semen collection"
-    ],
-    "audience": "Veterinarians, animal scientists, livestock researchers, extension officers, students, farmers and other livestock stakeholders",
-    "contact": { "name": "Prof. Dauda Bawa", "email": "bawadb@unijos.edu.ng" },
-    "partners": ["U.S. Livestock Genetics Export"],
-    "photos": [],
-    "video": null,
-    "registerUrl": "https://zoom.us/meeting/register/3qS4ub3WTUSpk4hubVjO6Q#/registration"
-  },
-  {
     "slug": "lai-et-readiness-training",
     "start": "2026-11-04",
     "end": "2026-11-06",
