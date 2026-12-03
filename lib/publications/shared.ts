@@ -57,7 +57,7 @@ export function slugOf(p: Pick<PublicationRecord, "title" | "year">) {
 
 /** RIS record (EndNote, Zotero, Mendeley). */
 export function ris(p: PublicationRecord) {
-  const ty = p.type === "Journal article" || p.venue ? "JOUR" : p.type === "Book chapter" ? "CHAP" : p.type === "Book" ? "BOOK" : p.type === "Report" ? "RPRT" : "GEN";
+  const ty = p.type === "Book chapter" ? "CHAP" : p.type === "Journal article" || p.venue ? "JOUR" : p.type === "Book" ? "BOOK" : p.type === "Report" ? "RPRT" : "GEN";
   const [sp, ep] = (p.pages ?? "").split(/[-–]/).map((s) => s.trim());
   const lines = [
     `TY  - ${ty}`,

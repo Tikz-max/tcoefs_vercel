@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     citation_title: p.title,
     citation_author: p.authors,
     ...(p.published_on || p.year ? { citation_publication_date: (p.published_on ?? String(p.year)).replace(/-/g, "/") } : {}),
-    ...(p.venue ? { citation_journal_title: p.venue } : {}),
+    ...(p.venue ? { [p.type === "Book chapter" ? "citation_inbook_title" : "citation_journal_title"]: p.venue } : {}),
     ...(p.volume ? { citation_volume: p.volume } : {}),
     ...(p.issue ? { citation_issue: p.issue } : {}),
     ...(first ? { citation_firstpage: first } : {}),
@@ -80,14 +80,14 @@ export default async function ArticlePage({ params }: Props) {
 
   const ld = {
     "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
+    "@type": p.type === "Book chapter" ? "Chapter" : "ScholarlyArticle",
     headline: p.title,
     name: p.title,
     author: p.authors.map((a) => ({ "@type": "Person", name: displayName(a) })),
     ...(p.published_on || p.year ? { datePublished: p.published_on ?? String(p.year) } : {}),
     ...(p.abstract ? { abstract: p.abstract } : {}),
     ...(p.keywords.length ? { keywords: p.keywords.join(", ") } : {}),
-    ...(p.venue ? { isPartOf: { "@type": "Periodical", name: p.venue } } : {}),
+    ...(p.venue ? { isPartOf: { "@type": p.type === "Book chapter" ? "Book" : "Periodical", name: p.venue } } : {}),
     ...(p.doi ? { sameAs: doiUrl(p.doi), identifier: { "@type": "PropertyValue", propertyID: "DOI", value: p.doi } } : {}),
     sourceOrganization: { "@type": "Organization", name: "TETFund Centre of Excellence in Food Security, University of Jos", url: SITE },
     url,
@@ -170,7 +170,7 @@ export default async function ArticlePage({ params }: Props) {
 
             {p.abstract && (
               <section className="mt-12" aria-labelledby="abstract">
-                <h2 id="abstract" className="font-display text-[1.4rem] font-bold tracking-[-0.02em] text-ink">{p.article_type === "Comment" ? "Summary" : "Abstract"}</h2>
+                <h2 id="abstract" className="font-display text-[1.4rem] font-bold tracking-[-0.02em] text-ink">{p.article_type === "Comment" || p.type === "Book chapter" ? "Summary" : "Abstract"}</h2>
                 <p className="mt-4 text-[1.06rem] leading-[1.75] text-ink/85">{p.abstract}</p>
               </section>
             )}
@@ -207,7 +207,7 @@ export default async function ArticlePage({ params }: Props) {
                 {p.doi && (
                   <div><dt className="font-semibold text-ink">DOI</dt><dd><a href={doiUrl(p.doi)} target="_blank" rel="noopener noreferrer" className="break-all text-pine underline-offset-4 hover:underline">{p.doi}</a></dd></div>
                 )}
-                {p.venue && <div><dt className="font-semibold text-ink">Journal</dt><dd className="text-stone">{p.venue}</dd></div>}
+                {p.venue && <div><dt className="font-semibold text-ink">{p.type === "Book chapter" ? "Book" : "Journal"}</dt><dd className="text-stone">{p.venue}</dd></div>}
                 {issue && <div><dt className="font-semibold text-ink">Issue</dt><dd className="text-stone">{issue}</dd></div>}
                 {date && <div><dt className="font-semibold text-ink">Published</dt><dd className="text-stone">{date}</dd></div>}
                 <div>
