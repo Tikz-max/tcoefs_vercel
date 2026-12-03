@@ -14,15 +14,15 @@ export { Navbar };
 function Brand({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" aria-label="TCoEFS, University of Jos: home" className="flex shrink-0 items-center gap-3">
-      <span className="grid size-12 place-items-center rounded-full bg-white p-1 shadow-[0_0_0_1px_rgb(12_31_22_/_0.08)]">
+      <span className="grid size-11 place-items-center rounded-full bg-white p-1 shadow-[0_0_0_1px_rgb(12_31_22_/_0.08)]">
         <Image src="/brand/tcoefs-logo.png" alt="" width={104} height={90} priority className="h-auto w-full" />
       </span>
       <span className="flex flex-col leading-[1.15]">
         <span className={`font-display text-[1.125rem] font-bold tracking-[-0.02em] ${light ? "text-white" : "text-ink"}`}>
           TCoEFS
         </span>
-        <span className={`hidden max-w-[13.5rem] text-[0.75rem] leading-tight sm:block xl:hidden 2xl:block ${light ? "text-white/75" : "text-stone"}`}>
-          TETFund Centre of Excellence in Food Security, University of Jos
+        <span className={`hidden text-[0.75rem] leading-tight sm:block ${light ? "text-white/75" : "text-stone"}`}>
+          University of Jos
         </span>
       </span>
     </Link>
@@ -59,20 +59,25 @@ function DesktopNav({ pathname, light = false }: { pathname: string; light?: boo
       onMouseLeave={hide}
       onKeyDown={(e) => e.key === "Escape" && setOpen(null)}
     >
-      <nav aria-label="Primary" className="flex h-full items-stretch">
+      <nav aria-label="Primary" className="flex h-full items-center gap-0.5">
         {navItems.map((item) => {
           const active = isActive(item, pathname);
-          const cls = `relative flex h-full items-center gap-1 whitespace-nowrap px-3 text-[0.9375rem] font-medium transition-colors ${
-            open === item.label ? "text-pine" : light ? (active ? "text-lime" : "text-white/90 hover:text-white") : active ? "text-pine" : "text-ink hover:text-pine"
+          const on = open === item.label;
+          const cls = `flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[0.9rem] font-medium transition-colors duration-200 ${
+            light
+              ? on || active
+                ? "bg-white/15 text-white"
+                : "text-white/85 hover:bg-white/10 hover:text-white"
+              : on
+                ? "bg-mist text-ink"
+                : active
+                  ? "bg-mist text-pine"
+                  : "text-ink/80 hover:bg-mist hover:text-ink"
           }`;
-          const marker = (active || open === item.label) && (
-            <span aria-hidden="true" className={`absolute inset-x-3 bottom-0 h-[3px] ${light && open !== item.label ? "bg-lime" : "bg-pine"}`} />
-          );
           if (!item.children) {
             return (
               <Link key={item.label} href={item.href!} className={cls} onMouseEnter={() => show("")}>
                 {item.label}
-                {marker}
               </Link>
             );
           }
@@ -87,8 +92,7 @@ function DesktopNav({ pathname, light = false }: { pathname: string; light?: boo
               className={cls}
             >
               {item.label}
-              <ChevronDown className={`size-4 transition-transform ${open === item.label ? "rotate-180" : ""}`} />
-              {marker}
+              <ChevronDown className={`size-3.5 opacity-60 transition-transform duration-200 ${open === item.label ? "rotate-180" : ""}`} />
             </button>
           );
         })}
@@ -98,7 +102,7 @@ function DesktopNav({ pathname, light = false }: { pathname: string; light?: boo
         <div
           id="mega-panel"
           onMouseEnter={() => show(current.label)}
-          className="absolute inset-x-0 top-full border-y border-line bg-white shadow-[0_24px_48px_-24px_rgb(20_26_22_/_0.25)] animate-in fade-in duration-150"
+          className="absolute inset-x-0 top-full border-b border-line bg-white text-ink shadow-[0_30px_60px_-30px_rgb(12_31_22_/_0.3)] animate-in fade-in slide-in-from-top-1 duration-200"
         >
           <div className="shell grid grid-cols-12 gap-10 py-10">
             <div className="col-span-3">
@@ -179,7 +183,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
         <button
           type="button"
           aria-label="Open menu"
-          className="grid size-11 place-items-center rounded-full border border-current/25"
+          className="grid size-10 place-items-center rounded-full border border-current/20"
         >
           <Menu className="size-5" />
         </button>
@@ -299,7 +303,7 @@ export default function Navbar() {
       className={`${overlay ? "fixed inset-x-0" : "sticky"} top-0 z-50 transition-[background-color,box-shadow,color] duration-300 ${
         light
           ? "bg-gradient-to-b from-black/45 to-transparent text-white"
-          : `bg-white text-ink ${scrolled ? "shadow-[0_1px_0_0_var(--color-line),0_10px_30px_-18px_rgb(12_31_22_/_0.25)]" : "shadow-[0_1px_0_0_var(--color-line)]"}`
+          : `bg-white/85 text-ink backdrop-blur-xl backdrop-saturate-150 ${scrolled ? "shadow-[0_1px_0_0_var(--color-line),0_12px_32px_-20px_rgb(12_31_22_/_0.28)]" : "shadow-[0_1px_0_0_var(--color-line)]"}`
       }`}
     >
       <a
@@ -309,14 +313,14 @@ export default function Navbar() {
         Skip to main content
       </a>
       <div className="relative">
-        <div className="shell flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
+        <div className="shell flex h-[4.25rem] items-center justify-between gap-6 lg:h-[4.5rem]">
           <Brand light={light} />
           <DesktopNav pathname={pathname} light={light} />
           <div className="flex items-center gap-2 sm:gap-3">
             <SiteSearch light={light} />
             <Link
               href="/partnerships"
-              className={`hidden h-11 items-center whitespace-nowrap rounded-full px-5 text-[0.9375rem] font-semibold transition-colors sm:inline-flex ${
+              className={`hidden h-10 items-center whitespace-nowrap rounded-full px-4.5 text-[0.9rem] font-semibold transition-colors duration-200 sm:inline-flex ${
                 light ? "bg-white text-ink hover:bg-lime" : "bg-forest text-white hover:bg-leaf"
               }`}
             >

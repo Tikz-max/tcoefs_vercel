@@ -77,7 +77,7 @@ export function SiteSearch({ light = false }: { light?: boolean }) {
         <button
           type="button"
           aria-label="Search the site"
-          className={`grid size-11 place-items-center rounded-full border transition-colors ${light ? "border-white/30 text-white hover:bg-white/10" : "border-ink/15 text-ink hover:border-ink"}`}
+          className={`grid size-10 place-items-center rounded-full border transition-colors duration-200 ${light ? "border-white/25 text-white hover:bg-white/10" : "border-ink/10 text-ink hover:bg-mist"}`}
         >
           <Search className="size-[1.125rem]" />
         </button>

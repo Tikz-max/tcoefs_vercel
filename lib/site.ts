@@ -65,7 +65,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Research areas", href: "/programmes/research-innovation", description: "Six themes and the projects under them" },
       { label: "How we do research", href: "/research-innovation", description: "From evidence to adoption on the farm" },
-      { label: "Publications", href: "/publications", description: "Our scientists' work, with DOIs and citations" },
+      { label: "Research repository", href: "/publications", description: "Papers by our scientists, with abstracts and open-access PDFs" },
     ],
   },
   {

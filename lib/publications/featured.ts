@@ -403,9 +403,11 @@ const records: PublicationRecord[] = [
 ];
 
 // First-page thumbnails (public/publications/covers) for the hosted PDFs,
-// plus the Elsevier book cover for the chapter.
+// plus the Elsevier book cover and the first page of the T&F article.
 const COVERS: Record<string, string> = {
   "builtin-okpanachi-idachaba-2027": "okpanachi-idachaba-2027-guinea-fowl-chapter",
+  // First page only, as a preview; the full text stays with the publisher.
+  "builtin-magazzino-bawa-2026": "magazzino-bawa-2026-co2-financial-development",
 };
 const coverOf = (p: PublicationRecord) =>
   COVERS[p.id] ?? (p.pdf_url?.startsWith("/publications/") ? p.pdf_url.replace(/^\/publications\/(.+)\.pdf$/, "$1") : null);
