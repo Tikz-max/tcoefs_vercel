@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { navItems, site, socials } from "@/lib/site";
 import { SpotlightRail } from "@/components/site/spotlight-rail";
+import { NewsletterSignup } from "@/components/site/newsletter-signup";
 
 /** Footer: a call to work together, then the full sitemap, built from the navigation. */
 export function Footer() {
@@ -33,6 +34,17 @@ export function Footer() {
               Contact us
             </Link>
           </div>
+        </div>
+      </div>
+
+      {/* Stay in touch */}
+      <div className="border-b border-white/12">
+        <div className="shell grid gap-6 py-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
+            <h2 className="font-display text-[1.5rem] font-bold tracking-[-0.02em]">Stay in touch</h2>
+            <p className="mt-1 max-w-lg text-white/70">Get the Centre&apos;s newsletter and hear about trainings, webinars and events first.</p>
+          </div>
+          <div className="lg:col-span-6"><NewsletterSignup source="footer" /></div>
         </div>
       </div>
 

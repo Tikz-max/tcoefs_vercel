@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FadeUp } from "@/components/site/fx";
-import { fieldNotes } from "@/lib/content/field";
+import type { FieldNote } from "@/lib/content/field";
 
 /** Latest activity as tiles: one large story and the rest beside it. */
-export default function FieldNotes() {
-  const [lead, ...rest] = fieldNotes;
+export default function FieldNotes({ notes }: { notes: FieldNote[] }) {
+  if (notes.length === 0) return null;
+  const [lead, ...rest] = notes;
   return (
     <section aria-labelledby="field-notes" className="bg-mist py-24 sm:py-32">
       <div className="shell">

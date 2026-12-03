@@ -5,6 +5,8 @@ import "@fontsource-variable/dm-sans/wght.css";
 import "./globals.css";
 import { MotionProvider } from "@/components/site/motion";
 import { AskWidget } from "@/components/site/ask-widget";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.tcoefs-unijos.org"),
@@ -19,6 +21,10 @@ export const metadata: Metadata = {
     icon: "/brand/tcoefs-logo.png",
     apple: "/brand/tcoefs-logo.png",
   },
+  // Google Search Console: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel.
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
   openGraph: {
     type: "website",
     siteName: "TCoEFS, University of Jos",
@@ -81,6 +87,8 @@ export default function RootLayout({
         <MotionProvider>
           {children}
           <AskWidget />
+          <Analytics />
+          <SpeedInsights />
         </MotionProvider>
       </body>
     </html>

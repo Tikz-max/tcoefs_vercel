@@ -59,6 +59,31 @@ open Admin > Events and click **Import current events** once. Until then the
 site uses the built-in list in `lib/content/events.ts`. The older
 `upcoming_events` table is no longer used.
 
+## Newsletter sign-up (run `subscribers.sql`)
+
+Creates the `subscribers` table behind the "Stay in touch" form (footer and
+Events page) and **Admin > Subscribers**, where you can copy all addresses for
+BCC or download a CSV for Mailchimp or Brevo. Visitors can only add
+themselves; only administrators can read the list. Each subscriber has a
+private unsubscribe link (`/unsubscribe?token=...`), included in the CSV.
+
+## Spotlight and news (run `stories.sql`)
+
+Creates the `stories` table behind **Admin > Spotlight & News**: the homepage
+Spotlight cards and the "Latest from the Centre" tiles. After running it, click
+**Import current content** in that tab. Until then the built-in items in
+`lib/content/field.ts` are shown. The older `spotlight_cards` table is no
+longer used.
+
+## Visitor statistics and Google Search Console
+
+- Statistics: in Vercel open the project, then **Analytics** and **Speed
+  Insights**, and click **Enable**. The site already sends the data.
+- Search Console: add the property `https://www.tcoefs-unijos.org`, choose
+  the **HTML tag** method, copy only the `content="..."` value into a Vercel
+  environment variable `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, redeploy, click
+  Verify, then submit `https://www.tcoefs-unijos.org/sitemap.xml`.
+
 ### Environment variables used by the admin
 
 | Variable | Purpose |

@@ -54,7 +54,9 @@ and respect the visitor's reduced-motion setting.
   the homepage slider. Until events are imported, the built-in list in
   `lib/content/events.ts` is used.
 - **Newsletters, resources:** their admin tabs.
-- **Spotlights, news tiles, videos:** edit
+- **Spotlight and news tiles:** Admin > Spotlight & News.
+- **Newsletter subscribers:** Admin > Subscribers.
+- **Videos and anything else:** edit
   `lib/content/field.ts` and `lib/content/videos.ts` (the videos page also
   loads the latest uploads from the YouTube channel automatically).
 - **New photographs:** add WebP files to `public/field/gallery/` and an entry
@@ -63,5 +65,5 @@ and respect the visitor's reduced-motion setting.
 ## Database setup (Supabase, once)
 
 Run these in Supabase > SQL Editor, in order: `schema.sql`, `cms.sql`,
-`team.sql`, `publications.sql`, `events.sql`. Details and environment variables:
+`team.sql`, `publications.sql`, `events.sql`, `subscribers.sql`, `stories.sql`. Details and environment variables:
 `supabase/README.md`.
