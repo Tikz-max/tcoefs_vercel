@@ -493,6 +493,25 @@ export const scientificTeam: TeamProfile[] = [
       "Her recent work involves leading critical baseline assessments for the SPARC and SPRiNG projects, focusing on peace, resilience, and early warning systems in Plateau State, Nigeria. An active member of the International Sociological Association (ISA), she is dedicated to bridging the gap between academic research and community development through her leadership in various NGOs and advisory boards."
     ],
   },
+  {
+    slug: "tersur-akpensuen",
+    name: "Dr. Tersur Theophilus Akpensuen",
+    role: "Scientific Team Member",
+    group: "Scientific Team",
+    specialization: "Forage Science and Grazing Systems",
+    institution: "Agri-Food and Biosciences Institute (AFBI), Hillsborough, United Kingdom",
+    roleAtCentre: "Researcher (currently in the United Kingdom)",
+    researchInterests: ["Tropical grasslands", "Forage legumes and multispecies swards", "Nitrogen stewardship", "Greenhouse gas emissions from grazing systems", "Sustainable beef and sheep systems"],
+    publications: [
+      { title: "Legumes can enable nitrogen stewardship for tropical grasslands (Communications Sustainability, 2026)", url: "https://doi.org/10.1038/s44458-026-00181-0" },
+      { title: "Make African grasslands climate-change resilient (Communications Earth & Environment, 2025)", url: "https://doi.org/10.1038/s43247-025-02109-3" },
+    ],
+    profileSummary: [
+      "Dr. Tersur Theophilus (Theo) Akpensuen is a forage and grazing-systems scientist affiliated with the TETFund Centre of Excellence in Food Security, University of Jos. He holds a PhD in Animal Science (Forage Science) from Ahmadu Bello University, Zaria.",
+      "He is currently in the United Kingdom with the Agri-Food and Biosciences Institute (AFBI), Hillsborough. He was previously a postdoctoral researcher in grassland systems at Rothamsted Research, North Wyke, where his work evaluated grazing and on-farm practices that could reduce greenhouse gas emissions.",
+      "His recent commentaries argue for making African grasslands climate-resilient through multispecies swards and reseeding (Communications Earth & Environment, 2025), and for managing the whole soil–plant–animal nitrogen cycle, with forage legumes, in tropical pastures (Communications Sustainability, 2026)."
+    ],
+  },
 ];
 
 export const supportTeam: TeamProfile[] = [

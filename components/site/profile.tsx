@@ -6,7 +6,7 @@ export function initialsOf(name: string) {
     .replace(/^(Assoc\.\s*Prof\.|Prof\.|Dr\.|Mr\.|Mrs\.|Ms\.)\s+/i, "")
     .split(" ")
     .filter(Boolean)
-    .slice(0, 2)
+    .filter((part, i, all) => i === 0 || i === all.length - 1)
     .map((part) => part[0])
     .join("");
 }

@@ -127,8 +127,30 @@ function Editor({ record, onClose, onSaved, updatedBy }: { record: PublicationRe
               <input className={input} value={p.url ?? ""} onChange={(e) => set("url", e.target.value || null)} />
             </div>
             <div>
-              <label className={label}>Open-access PDF link (optional)</label>
-              <input className={input} value={p.pdf_url ?? ""} onChange={(e) => set("pdf_url", e.target.value || null)} />
+              <label className={label}>Open-access PDF (optional)</label>
+              <div className="flex gap-2">
+                <input className={input} value={p.pdf_url ?? ""} onChange={(e) => set("pdf_url", e.target.value || null)} placeholder="Paste a link or upload" />
+                <label className="inline-flex shrink-0 cursor-pointer items-center rounded-lg border border-gray-300 px-3 text-sm hover:bg-gray-50">
+                  Upload
+                  <input
+                    type="file"
+                    accept="application/pdf"
+                    className="sr-only"
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      const fd = new FormData();
+                      fd.append("file", f);
+                      const res = await fetch("/api/publications/upload", { method: "POST", body: fd });
+                      const data = await res.json().catch(() => ({}));
+                      if (res.ok && data.url) set("pdf_url", data.url);
+                      else window.alert(data.error ?? "Upload failed.");
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+              </div>
+              <p className="mt-1 text-xs text-gray-500">Only for open-access papers (for example CC BY). Otherwise leave empty and the page links to the publisher.</p>
             </div>
           </div>
           <div>

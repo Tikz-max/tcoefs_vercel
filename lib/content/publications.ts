@@ -1,7 +1,8 @@
 import { cache } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { getTeamProfiles } from "@/lib/content/team";
-import { cleanDoi, type PublicationRecord } from "@/lib/publications/shared";
+import { cleanDoi, slugOf, type PublicationRecord } from "@/lib/publications/shared";
+import { featuredPublications } from "@/lib/publications/featured";
 
 // The public repository: records added in Admin > Publications, plus the
 // publication links researchers listed on their profiles (when the same DOI
@@ -32,7 +33,18 @@ async function fromDatabase(): Promise<PublicationRecord[]> {
 }
 
 export const getPublications = cache(async (): Promise<PublicationRecord[]> => {
-  const [db, team] = await Promise.all([fromDatabase(), getTeamProfiles()]);
+  const [fromDb, team] = await Promise.all([fromDatabase(), getTeamProfiles()]);
+  // Built-in papers: a database record with the same DOI wins, but keeps any
+  // details it lacks (abstract, PDF, licence...) from the built-in entry.
+  const builtByDoi = new Map(featuredPublications.map((f) => [f.doi?.toLowerCase() ?? f.id, f]));
+  const db = fromDb.map((r) => {
+    const f = r.doi ? builtByDoi.get(r.doi.toLowerCase()) : undefined;
+    if (!f) return r;
+    builtByDoi.delete(r.doi!.toLowerCase());
+    const merged = { ...f, ...Object.fromEntries(Object.entries(r).filter(([, v]) => v !== null && v !== "" && !(Array.isArray(v) && v.length === 0))) };
+    return merged as PublicationRecord;
+  });
+  db.push(...builtByDoi.values());
   const seen = new Set(db.flatMap((p) => [p.doi?.toLowerCase(), p.url].filter(Boolean) as string[]));
   const fromProfiles: PublicationRecord[] = [];
   for (const person of team) {
@@ -66,5 +78,14 @@ export const getPublications = cache(async (): Promise<PublicationRecord[]> => {
       });
     }
   }
-  return [...db, ...fromProfiles].sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title));
+  return [...db, ...fromProfiles].sort(
+    (a, b) => (b.year ?? 0) - (a.year ?? 0) || (b.published_on ?? "").localeCompare(a.published_on ?? "") || a.title.localeCompare(b.title),
+  );
 });
+
+/** Records that have enough detail for their own page. */
+export const hasPage = (p: PublicationRecord) => !p.id.startsWith("profile-");
+
+export async function getPublication(slug: string) {
+  return (await getPublications()).find((p) => hasPage(p) && slugOf(p) === slug);
+}
