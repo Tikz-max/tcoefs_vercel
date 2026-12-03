@@ -125,7 +125,7 @@ export default function ProgrammesPage() {
                     </span>
                   </div>
                   <div className="relative aspect-[3/2] overflow-hidden rounded-[24px] bg-forest lg:col-span-3">
-                    <Image quality={90}
+                    <Image
                       src={pathway.image}
                       alt={pathway.alt}
                       fill

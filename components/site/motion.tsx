@@ -192,7 +192,6 @@ export function RevealImage({
       <Image
         alt={alt}
         fill
-        quality={90}
         className={`object-cover ${imageClassName ?? ""}`}
         {...props}
       />

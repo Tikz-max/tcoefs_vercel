@@ -88,7 +88,7 @@ export function EventMedia({ flyer, photos, video, title }: { flyer?: string; ph
                 className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-mist"
                 aria-label={`Open photograph ${i + 1} from ${title}`}
               >
-                <Image quality={90} src={src} alt="" fill sizes="(min-width:1024px) 20vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                <Image src={src} alt="" fill sizes="(min-width:1024px) 20vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
               </button>
             </li>
           ))}
@@ -124,7 +124,7 @@ export function EventMedia({ flyer, photos, video, title }: { flyer?: string; ph
               )}
               {open !== null && items[open] && (
                 <>
-                  <Image quality={90} src={items[open]} alt="" fill sizes="100vw" className="object-contain" />
+                  <Image src={items[open]} alt="" fill sizes="100vw" className="object-contain" />
                   {items.length > 1 && (
                     <>
                       <button type="button" onClick={() => step(-1)} aria-label="Previous" className="absolute left-0 grid size-12 place-items-center rounded-full bg-white/10 hover:bg-white/20"><ChevronLeft className="size-6" /></button>
@@ -147,7 +147,7 @@ export function FlyerButton({ src, title }: { src: string; title: string }) {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className="group relative block w-full overflow-hidden rounded-[20px] bg-mist ring-1 ring-black/[0.06]" aria-label={`Open the flyer for ${title}`}>
-        <Image quality={90} src={src} alt={`Flyer: ${title}`} width={900} height={1100} sizes="(min-width:1024px) 30vw, 100vw" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]" />
+        <Image src={src} alt={`Flyer: ${title}`} width={900} height={1100} sizes="(min-width:1024px) 30vw, 100vw" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]" />
       </button>
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Portal>
@@ -160,7 +160,7 @@ export function FlyerButton({ src, title }: { src: string; title: string }) {
               </Dialog.Close>
             </div>
             <div className="relative mt-4 flex-1">
-              <Image quality={90} src={src} alt={`Flyer: ${title}`} fill sizes="100vw" className="object-contain" />
+              <Image src={src} alt={`Flyer: ${title}`} fill sizes="100vw" className="object-contain" />
             </div>
           </Dialog.Content>
         </Dialog.Portal>

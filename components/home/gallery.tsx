@@ -105,7 +105,7 @@ export default function Gallery({
                   className="group relative block w-full overflow-hidden rounded-[20px] bg-[#dfe3dc] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
                   aria-label={`Open photograph: ${p.alt} (${p.event}, ${p.date})`}
                 >
-                  <Image quality={90}
+                  <Image
                     src={p.src}
                     alt=""
                     width={p.w}
@@ -166,7 +166,7 @@ export default function Gallery({
                     transition={{ duration: 0.25 }}
                     className="absolute inset-0"
                   >
-                    <Image quality={90} src={current.src} alt={current.alt} fill sizes="100vw" className="object-contain" />
+                    <Image src={current.src} alt={current.alt} fill sizes="100vw" className="object-contain" />
                   </motion.div>
                 </AnimatePresence>
                 <button type="button" onClick={() => step(-1)} aria-label="Previous photograph" className="absolute left-0 grid size-12 place-items-center rounded-full bg-white/10 hover:bg-white/20 sm:left-2">
