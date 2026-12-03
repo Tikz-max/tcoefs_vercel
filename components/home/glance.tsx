@@ -50,7 +50,7 @@ export default function Glance() {
         <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:grid-rows-[15rem_15rem]">
           <FadeUp className="lg:col-span-7 lg:row-span-2">
             <Link href="/enterprise-demonstration" className={`${tile} group relative block h-80 text-white lg:h-full`}>
-              <Image src="/field/planting-2026-rows.webp" alt="The planting team working along ridged rows on the research farm" fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              <Image quality={90} src="/field/planting-2026-rows.webp" alt="The planting team working along ridged rows on the research farm" fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
               <div className="absolute inset-x-6 bottom-6 sm:inset-x-8 sm:bottom-8">
                 <span className="rounded-full bg-white/15 px-3 py-1 text-[0.8rem] backdrop-blur">26 May 2026</span>
@@ -80,7 +80,7 @@ export default function Glance() {
           </FadeUp>
           <FadeUp delay={0.18} className="lg:col-span-3">
             <div className={`${tile} relative h-full min-h-[11rem] lg:min-h-0`}>
-              <Image src="/field/sheep-weighing.webp" alt="A ewe being weighed during selection for breed improvement" fill sizes="(min-width:1024px) 25vw, 100vw" className="object-cover" />
+              <Image quality={90} src="/field/sheep-weighing.webp" alt="A ewe being weighed during selection for breed improvement" fill sizes="(min-width:1024px) 25vw, 100vw" className="object-cover" />
               <span className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/90 px-3 py-2 text-[0.82rem] font-medium text-ink backdrop-blur">Ouda, Balami, Red Sokoto and Sahel ewes selected, October 2026</span>
             </div>
           </FadeUp>
@@ -133,7 +133,7 @@ export default function Glance() {
             <div className="relative min-h-[18rem] lg:min-h-full">
               <AnimatePresence mode="popLayout">
                 <motion.div key={p.image} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0">
-                  <Image src={p.image} alt={p.alt} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+                  <Image quality={90} src={p.image} alt={p.alt} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
                 </motion.div>
               </AnimatePresence>
             </div>

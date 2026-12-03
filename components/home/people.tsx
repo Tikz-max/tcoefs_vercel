@@ -75,7 +75,7 @@ export default async function People({ stats }: { stats: StatView[] }) {
           {youtube && (
             <FadeUp delay={0.12} className="flex-1">
               <a href={youtube.href} target="_blank" rel="noopener noreferrer" className="group relative flex h-full min-h-[15rem] items-end overflow-hidden rounded-[24px] bg-forest p-7 text-white">
-                <Image src="/field/lai-demo.webp" alt="" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover opacity-55 transition-transform duration-700 group-hover:scale-105" />
+                <Image quality={90} src="/field/lai-demo.webp" alt="" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover opacity-55 transition-transform duration-700 group-hover:scale-105" />
                 <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-[70%] place-items-center rounded-full bg-lime text-ink transition-transform group-hover:scale-110">
                   <Play className="ml-0.5 size-6" />
                 </span>

@@ -35,7 +35,7 @@ export function PageHero({
     <section className="relative isolate overflow-hidden bg-forest text-white">
       {image && (
         <>
-          <Image
+          <Image quality={90}
             src={image}
             alt={imageAlt}
             fill

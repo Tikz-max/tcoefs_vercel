@@ -119,7 +119,7 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
                   className="group relative block aspect-[892/1080] w-full max-w-[15rem] self-start overflow-hidden rounded-2xl bg-mist ring-1 ring-black/[0.06]"
                   aria-label={`Open the flyer for ${e.title}`}
                 >
-                  <Image src={e.flyer} alt="" fill sizes="240px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <Image quality={90} src={e.flyer} alt="" fill sizes="240px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                 </button>
               )}
             </div>
@@ -138,7 +138,7 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
               </Dialog.Close>
             </div>
             <div className="relative mt-4 flex-1">
-              {photo && <Image src={photo.src} alt="" fill sizes="100vw" className="object-contain" />}
+              {photo && <Image quality={90} src={photo.src} alt="" fill sizes="100vw" className="object-contain" />}
               {video && (
                 <iframe
                   className="absolute inset-0 m-auto aspect-video max-h-full w-full max-w-6xl rounded-2xl"
