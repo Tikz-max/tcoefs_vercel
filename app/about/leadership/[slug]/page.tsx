@@ -10,6 +10,8 @@ import { Contours } from "@/components/site/ui";
 import { Reveal } from "@/components/site/motion";
 import { getTeamProfile, getTeamProfiles } from "@/lib/content/team";
 import { leadershipProfiles } from "@/lib/data/leadership";
+import { getPublications, hasPage } from "@/lib/content/publications";
+import { slugOf } from "@/lib/publications/shared";
 
 export const revalidate = 300;
 // Profiles added from the admin after the last build are rendered on demand.
@@ -71,7 +73,11 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
   const profile = await getTeamProfile(slug);
   if (!profile) notFound();
 
-  const publications = profile.publications ?? [];
+  // Papers in the research repository that list this person as an author.
+  const repository = (await getPublications().catch(() => [])).filter((p) => hasPage(p) && p.member_slugs.includes(profile.slug));
+  const listedDois = repository.map((p) => p.doi?.toLowerCase()).filter(Boolean) as string[];
+  // Other publications from the profile, without repeating those above.
+  const publications = (profile.publications ?? []).filter((pub) => !listedDois.some((d) => pub.url?.toLowerCase().includes(d)));
   const links = profile.links ?? [];
 
   const sections = [
@@ -84,8 +90,11 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
     profile.researchInterests?.length
       ? { id: "interests", title: "Research interests" }
       : null,
+    repository.length
+      ? { id: "repository", title: "In the research repository" }
+      : null,
     publications.length
-      ? { id: "publications", title: "Publications" }
+      ? { id: "publications", title: repository.length ? "Other publications" : "Publications" }
       : null,
   ].filter(Boolean) as { id: string; title: string }[];
   const groupLabel: Record<string, string> = {
@@ -352,10 +361,31 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
                 </ContentSection>
               ) : null}
 
+              {repository.length ? (
+                <ContentSection id="repository" title="In the research repository">
+                  <ul>
+                    {repository.map((p) => (
+                      <li key={p.id} className="border-b border-line py-4 first:pt-0 last:border-b-0">
+                        <Link href={`/publications/${slugOf(p)}`} className="group flex items-start gap-3 text-ink">
+                          <FileText className="mt-1 size-4 shrink-0 text-pine" />
+                          <span>
+                            <span className="link-draw pb-0.5 text-[1rem] leading-relaxed group-hover:text-pine">{p.title}</span>
+                            <span className="mt-1 block text-[0.875rem] text-stone">
+                              {[p.venue, p.year].filter(Boolean).join(", ")}
+                              {p.pdf_url ? " · Open access PDF" : ""}
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </ContentSection>
+              ) : null}
+
               {publications.length ? (
                 <ContentSection
                   id="publications"
-                  title="Publications"
+                  title={repository.length ? "Other publications" : "Publications"}
                 >
                   <p className="mb-5 text-[0.9375rem] text-stone">
                     Selected work associated with TCoEFS.
