@@ -40,7 +40,7 @@ export default function Spotlight({ spotlights }: { spotlights: SpotlightItem[] 
               <li key={s.title} className="relative h-full w-screen px-[var(--gutter)]">
                 <div className="relative mx-auto grid h-full max-w-[84rem] grid-cols-12 overflow-hidden rounded-[28px] bg-white/[0.04] ring-1 ring-white/10">
                   <div className="relative col-span-7 h-full">
-                    <Image quality={90} src={s.image} alt={s.alt} fill sizes="55vw" className="object-cover" />
+                    <Image src={s.image} alt={s.alt} fill sizes="55vw" className="object-cover" />
                   </div>
                   <div className="col-span-5 flex flex-col justify-between p-10 xl:p-12">
                     <p className="font-display text-[1rem] font-bold text-lime">
@@ -72,7 +72,7 @@ export default function Spotlight({ spotlights }: { spotlights: SpotlightItem[] 
         {spotlights.map((s) => (
           <li key={s.title} className="overflow-hidden rounded-[24px] bg-white/[0.05] ring-1 ring-white/10">
             <div className="relative aspect-[16/10]">
-              <Image quality={90} src={s.image} alt={s.alt} fill sizes="100vw" className="object-cover" />
+              <Image src={s.image} alt={s.alt} fill sizes="100vw" className="object-cover" />
             </div>
             <div className="p-6">
               <p className="text-[0.875rem] font-medium text-lime">{s.label}</p>

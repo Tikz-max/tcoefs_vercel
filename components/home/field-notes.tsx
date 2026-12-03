@@ -29,7 +29,7 @@ export default function FieldNotes({ notes }: { notes: FieldNote[] }) {
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           <FadeUp className="lg:col-span-2 lg:row-span-2">
             <article className="group relative h-full min-h-[26rem] overflow-hidden rounded-[24px] text-white">
-              <Image quality={90} src={lead.image} alt={lead.alt} fill sizes="(min-width:1024px) 62vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              <Image src={lead.image} alt={lead.alt} fill sizes="(min-width:1024px) 62vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
               <div className="absolute inset-x-7 bottom-7 max-w-xl">
                 <span className="rounded-full bg-lime px-3 py-1 text-[0.8rem] font-semibold text-ink">{lead.date}</span>
@@ -42,7 +42,7 @@ export default function FieldNotes({ notes }: { notes: FieldNote[] }) {
             <FadeUp key={n.title} delay={i * 0.08}>
               <article className="group h-full overflow-hidden rounded-[24px] border border-black/[0.06] bg-white">
                 <div className="relative aspect-[16/9] overflow-hidden">
-                  <Image quality={90} src={n.image} alt={n.alt} fill sizes="(min-width:1024px) 31vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+                  <Image src={n.image} alt={n.alt} fill sizes="(min-width:1024px) 31vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
                 </div>
                 <div className="p-6">
                   <p className="text-[0.85rem] font-medium text-pine">{n.date}</p>
