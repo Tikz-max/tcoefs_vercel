@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/login", "/api/", "/auth/", "/unauthorized"],
+      disallow: ["/admin", "/login", "/api/", "/auth/", "/unauthorized", "/unsubscribe"],
     },
     sitemap: "https://www.tcoefs-unijos.org/sitemap.xml",
   };

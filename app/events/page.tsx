@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SubscribeCalendar } from "@/components/site/add-to-calendar";
+import { NewsletterSignup } from "@/components/site/newsletter-signup";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
@@ -43,6 +44,10 @@ export default async function EventsPage() {
                 </p>
               </div>
               <SubscribeCalendar />
+              <div className="border-t border-white/12 pt-6 lg:col-span-2">
+                <p className="mb-3 font-semibold">Or get event announcements by email</p>
+                <div className="max-w-xl"><NewsletterSignup source="events" /></div>
+              </div>
             </div>
             {upcoming.length > 0 && (
               <div className="mb-16">

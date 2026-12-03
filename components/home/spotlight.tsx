@@ -5,13 +5,13 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { spotlights } from "@/lib/content/field";
+import type { Spotlight as SpotlightItem } from "@/lib/content/field";
 
 /**
  * Spotlight: the Centre's current initiatives. On large screens the cards
  * move sideways as the page scrolls down; on phones they stack.
  */
-export default function Spotlight() {
+export default function Spotlight({ spotlights }: { spotlights: SpotlightItem[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const n = spotlights.length;
@@ -28,7 +28,7 @@ export default function Spotlight() {
           </h2>
         </div>
         <p className="max-w-md text-[1.0625rem] leading-relaxed text-white/70">
-          Five initiatives from the farm, the laboratory and the classroom.
+          Initiatives from the farm, the laboratory and the classroom.
         </p>
       </div>
 

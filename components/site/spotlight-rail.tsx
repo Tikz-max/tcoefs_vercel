@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Rail } from "@/components/site/fx";
-import { fieldNotes } from "@/lib/content/field";
+import { fieldNotes as builtIn, type FieldNote } from "@/lib/content/field";
 
 /**
  * "Latest from the Centre": recent activity as photo cards, shown above the
@@ -13,6 +14,19 @@ import { fieldNotes } from "@/lib/content/field";
  */
 export function SpotlightRail() {
   const pathname = usePathname();
+  const [fieldNotes, setNotes] = useState<FieldNote[]>(builtIn);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/stories")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (live && d?.news?.length) setNotes(d.news);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
   if (pathname === "/" || pathname.startsWith("/admin") || pathname.startsWith("/demo") || pathname === "/login") return null;
 
   return (

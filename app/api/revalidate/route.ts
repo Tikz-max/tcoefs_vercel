@@ -32,6 +32,11 @@ export async function POST(request: Request) {
     revalidatePath("/api/search-index");
     refreshed.push("/events");
   }
+  if (paths.includes("/stories")) {
+    revalidatePath("/");
+    revalidatePath("/api/stories");
+    refreshed.push("/stories");
+  }
   if (paths.includes("/about/leadership")) {
     revalidatePath("/about/leadership");
     revalidatePath("/about/leadership/[slug]", "page");

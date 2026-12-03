@@ -11,13 +11,14 @@ import FieldNotes from "@/components/home/field-notes";
 import FeaturedEvent from "@/components/home/featured-event";
 import { getHeroSlides, getSiteStats } from "@/lib/content/server";
 import { getEvents } from "@/lib/content/events-server";
+import { getStories } from "@/lib/content/stories-server";
 import { isUpcoming } from "@/lib/content/events";
 
 // Refresh at most every five minutes; the admin also refreshes it on save.
 export const revalidate = 300;
 
 export default async function Home() {
-  const [heroSlides, stats, events] = await Promise.all([getHeroSlides(), getSiteStats(), getEvents()]);
+  const [heroSlides, stats, events, stories] = await Promise.all([getHeroSlides(), getSiteStats(), getEvents(), getStories()]);
   const featured = events.filter((e) => e.featured && isUpcoming(e)).sort((a, b) => a.start.localeCompare(b.start))[0] ?? null;
 
   return (
@@ -28,11 +29,11 @@ export default async function Home() {
         <FeaturedEvent event={featured} />
         <Statement />
         <Glance />
-        <Spotlight />
+        <Spotlight spotlights={stories.spotlights} />
         <PartnersField />
         <Gallery />
         <People stats={stats} />
-        <FieldNotes />
+        <FieldNotes notes={stories.news} />
       </main>
       <Footer />
     </>

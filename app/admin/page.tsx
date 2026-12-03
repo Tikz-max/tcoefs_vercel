@@ -22,12 +22,15 @@ import {
   Gauge,
   Users,
   Library,
+  Mail,
 } from "lucide-react";
 import { HeroSlidesPanel } from "@/components/admin/hero-slides-panel";
 import { SiteStatsPanel } from "@/components/admin/site-stats-panel";
 import { TeamPanel } from "@/components/admin/team-panel";
 import { PublicationsPanel } from "@/components/admin/publications-panel";
 import { EventsPanel } from "@/components/admin/events-panel";
+import { SubscribersPanel } from "@/components/admin/subscribers-panel";
+import { StoriesPanel } from "@/components/admin/stories-panel";
 import {
   GalleryUploadButton,
   ImageUploadField,
@@ -64,7 +67,7 @@ export default function AdminDashboard() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<
-    "hero" | "figures" | "team" | "publications" | "video" | "spotlight" | "event" | "newsletters" | "resources"
+    "hero" | "figures" | "team" | "publications" | "video" | "spotlight" | "event" | "newsletters" | "resources" | "subscribers"
   >("hero");
   const router = useRouter();
   const supabase = createClient();
@@ -711,7 +714,7 @@ export default function AdminDashboard() {
             >
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5" />
-                Spotlight Cards ({spotlightCards.length}/5)
+                Spotlight & News
               </div>
             </button>
             <button
@@ -753,6 +756,19 @@ export default function AdminDashboard() {
                 Resources ({resources.length})
               </div>
             </button>
+            <button
+              onClick={() => setActiveTab("subscribers")}
+              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
+                activeTab === "subscribers"
+                  ? "border-[#316840] text-[#316840]"
+                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Mail className="w-5 h-5" />
+                Subscribers
+              </div>
+            </button>
           </nav>
         </div>
       </div>
@@ -785,332 +801,22 @@ export default function AdminDashboard() {
         )}
 
         {activeTab === "video" && (
-          <div className="bg-white rounded-lg shadow-sm p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <Video className="w-6 h-6 text-[#316840]" />
-              <h2 className="text-xl font-semibold text-[#2f3e2f]">
-                YouTube Video Management
-              </h2>
-            </div>
-            <p className="text-gray-600 mb-6">
-              Update the YouTube video displayed below the counter on the
-              homepage.
+          <div className="rounded-lg bg-white p-6 shadow-sm">
+            <h2 className="text-xl font-semibold text-[#2f3e2f]">Videos</h2>
+            <p className="mt-2 max-w-2xl text-gray-600">
+              Nothing to do here. The <a href="/videos" target="_blank" className="text-[#316840] underline">Videos page</a> and the
+              Social media page load the latest uploads from the Centre&apos;s YouTube channel by themselves. To show a new video,
+              upload it to YouTube. To attach a film to an event, paste its YouTube link in Admin &gt; Events.
             </p>
-
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Current Video ID
-                </label>
-                <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
-                  <code className="text-sm text-gray-800">
-                    {youtubeVideo?.video_id || "Not set"}
-                  </code>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  New YouTube URL or Video ID
-                </label>
-                <input
-                  type="text"
-                  value={newVideoUrl}
-                  onChange={(e) => setNewVideoUrl(e.target.value)}
-                  placeholder="e.g., https://www.youtube.com/watch?v=VIDEO_ID or just VIDEO_ID"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent"
-                />
-                <p className="mt-2 text-xs text-gray-500">
-                  You can paste the full YouTube URL or just the video ID
-                </p>
-              </div>
-
-              <button
-                onClick={handleUpdateVideo}
-                disabled={videoSaving}
-                className="flex items-center gap-2 px-6 py-3 bg-[#316840] text-white rounded-lg hover:bg-[#2d5a2d] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <Save className="w-5 h-5" />
-                {videoSaving ? "Updating..." : "Update Video"}
-              </button>
-            </div>
           </div>
         )}
 
         {/* Spotlight Cards Tab */}
         {activeTab === "spotlight" && (
-          <div className="space-y-6">
-            <div className="bg-white rounded-lg shadow-sm p-6">
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
-                  <Sparkles className="w-6 h-6 text-[#316840]" />
-                  <h2 className="text-xl font-semibold text-[#2f3e2f]">
-                    Spotlight Cards Management
-                  </h2>
-                </div>
-                <button
-                  onClick={handleAddSpotlight}
-                  disabled={spotlightCards.length >= 5}
-                  className="flex items-center gap-2 px-4 py-2 bg-[#316840] text-white rounded-lg hover:bg-[#2d5a2d] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <Plus className="w-5 h-5" />
-                  Add Card
-                </button>
-              </div>
-
-              {spotlightCards.length >= 5 && (
-                <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-                  <p className="text-sm text-yellow-800">
-                    Maximum of 5 spotlight cards reached. Delete one to add a
-                    new card.
-                  </p>
-                </div>
-              )}
-
-              <div className="grid gap-4">
-                {spotlightCards.map((card, index) => (
-                  <div
-                    key={card.id}
-                    className="border border-gray-200 rounded-lg p-4 hover:border-[#316840] transition-colors"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="flex-shrink-0 w-24 h-24 bg-gray-100 rounded-lg overflow-hidden">
-                        {card.image && (
-                          <img
-                            src={card.image}
-                            alt={card.title}
-                            className="w-full h-full object-cover"
-                          />
-                        )}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between gap-4">
-                          <div>
-                            <h3 className="font-semibold text-gray-900 mb-1">
-                              {index + 1}. {card.title}
-                            </h3>
-                            <p className="text-sm text-gray-600 line-clamp-2">
-                              {card.description}
-                            </p>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <button
-                              onClick={() => handleEditSpotlight(card)}
-                              className="px-3 py-1.5 text-sm text-[#316840] border border-[#316840] rounded-lg hover:bg-[#316840] hover:text-white transition-colors"
-                            >
-                              Edit
-                            </button>
-                            <button
-                              onClick={() =>
-                                handleDeleteSpotlight(card.id, card.title)
-                              }
-                              className="px-3 py-1.5 text-sm text-red-600 border border-red-600 rounded-lg hover:bg-red-600 hover:text-white transition-colors"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-
-                {spotlightCards.length === 0 && (
-                  <div className="text-center py-12 text-gray-500">
-                    <Sparkles className="w-12 h-12 mx-auto mb-3 opacity-30" />
-                    <p>
-                      No spotlight cards yet. Click "Add Card" to create one.
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Spotlight Form Modal */}
-            {showSpotlightForm && (
-              <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-                <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-6">
-                      <h3 className="text-xl font-semibold text-[#2f3e2f]">
-                        {editingSpotlight
-                          ? "Edit Spotlight Card"
-                          : "Add Spotlight Card"}
-                      </h3>
-                      <button
-                        onClick={() => setShowSpotlightForm(false)}
-                        className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-                      >
-                        <X className="w-5 h-5" />
-                      </button>
-                    </div>
-
-                    <div className="space-y-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Title *
-                        </label>
-                        <input
-                          type="text"
-                          value={spotlightForm.title}
-                          onChange={(e) =>
-                            setSpotlightForm({
-                              ...spotlightForm,
-                              title: e.target.value,
-                            })
-                          }
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Description *
-                        </label>
-                        <textarea
-                          value={spotlightForm.description}
-                          onChange={(e) =>
-                            setSpotlightForm({
-                              ...spotlightForm,
-                              description: e.target.value,
-                            })
-                          }
-                          rows={3}
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent"
-                        />
-                      </div>
-
-                      <ImageUploadField
-                        label="Card picture *"
-                        value={spotlightForm.image}
-                        onChange={(url) =>
-                          setSpotlightForm({ ...spotlightForm, image: url })
-                        }
-                      />
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Gallery Images (one per line)
-                        </label>
-                        <div className="mb-2">
-                          <GalleryUploadButton
-                            onAdd={(urls) =>
-                              setSpotlightForm({
-                                ...spotlightForm,
-                                images: [spotlightForm.images, ...urls]
-                                  .filter(Boolean)
-                                  .join("\n"),
-                              })
-                            }
-                          />
-                        </div>
-                        <textarea
-                          value={spotlightForm.images}
-                          onChange={(e) =>
-                            setSpotlightForm({
-                              ...spotlightForm,
-                              images: e.target.value,
-                            })
-                          }
-                          rows={4}
-                          placeholder="/path/to/image1.jpg&#10;/path/to/image2.jpg&#10;/path/to/image3.jpg"
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent font-mono text-sm"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          YouTube Video ID (optional)
-                        </label>
-                        <input
-                          type="text"
-                          value={spotlightForm.video_id}
-                          onChange={(e) =>
-                            setSpotlightForm({
-                              ...spotlightForm,
-                              video_id: e.target.value,
-                            })
-                          }
-                          placeholder="e.g., dQw4w9WgXcQ"
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Full Content Title
-                        </label>
-                        <input
-                          type="text"
-                          value={spotlightForm.full_content_title}
-                          onChange={(e) =>
-                            setSpotlightForm({
-                              ...spotlightForm,
-                              full_content_title: e.target.value,
-                            })
-                          }
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Full Content Text
-                        </label>
-                        <textarea
-                          value={spotlightForm.full_content_text}
-                          onChange={(e) =>
-                            setSpotlightForm({
-                              ...spotlightForm,
-                              full_content_text: e.target.value,
-                            })
-                          }
-                          rows={6}
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Details/Bullet Points (one per line)
-                        </label>
-                        <textarea
-                          value={spotlightForm.full_content_details}
-                          onChange={(e) =>
-                            setSpotlightForm({
-                              ...spotlightForm,
-                              full_content_details: e.target.value,
-                            })
-                          }
-                          rows={4}
-                          placeholder="First detail point&#10;Second detail point&#10;Third detail point"
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 mt-6 pt-6 border-t border-gray-200">
-                      <button
-                        onClick={handleSaveSpotlight}
-                        disabled={spotlightSaving}
-                        className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-[#316840] text-white rounded-lg hover:bg-[#2d5a2d] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                      >
-                        <Save className="w-5 h-5" />
-                        {spotlightSaving ? "Saving..." : "Save Card"}
-                      </button>
-                      <button
-                        onClick={() => setShowSpotlightForm(false)}
-                        className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
+          <StoriesPanel updatedBy={user?.user_metadata?.user_name || user?.email} />
         )}
+
+        {activeTab === "subscribers" && <SubscribersPanel />}
 
         {activeTab === "event" && (
           <EventsPanel updatedBy={user?.user_metadata?.user_name || user?.email} />
