@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/source-serif-4/opsz.css";
-import "@fontsource-variable/source-serif-4/opsz-italic.css";
 import Link from "next/link";
-import { LockOpen } from "lucide-react";
+import { ArrowRight, LockOpen } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
 import { PublicationList } from "@/components/site/publication-list";
-import { CoverFrame } from "@/components/site/journal-cover";
+import { JournalCover } from "@/components/site/journal-cover";
 import { getPublications, hasPage } from "@/lib/content/publications";
 import { getTeamProfiles } from "@/lib/content/team";
 import { slugOf } from "@/lib/publications/shared";
@@ -26,7 +24,8 @@ export default async function PublicationsPage() {
   const [items, team] = await Promise.all([getPublications(), getTeamProfiles()]);
   const people = team.map((p) => ({ slug: p.slug, name: p.name }));
   const pages = Object.fromEntries(items.filter(hasPage).map((p) => [p.id, slugOf(p)]));
-  const latest = items.filter((p) => hasPage(p) && p.abstract).slice(0, 4);
+  const latest = items.filter((p) => hasPage(p) && p.abstract).slice(0, 3);
+  const [lead, ...side] = latest;
   const journals = new Set(items.map((i) => i.venue).filter(Boolean)).size;
   const open = items.filter((i) => i.pdf_url).length;
 
@@ -44,51 +43,58 @@ export default async function PublicationsPage() {
           meta={[`${items.length} records`, `${journals} journals`, `${open} open access`]}
         />
 
-        {latest.length > 0 && (
-          <section className="border-b border-line bg-paper py-16 sm:py-20" aria-labelledby="latest">
+        {lead && (
+          <section className="bg-paper py-16 sm:py-24" aria-labelledby="latest">
             <div className="shell">
-              <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-3">
-                <h2 id="latest" className="font-serif text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight text-ink">Latest articles</h2>
-                <a href="#archive" className="text-[0.9rem] font-semibold text-pine underline-offset-4 hover:underline">Browse the archive</a>
-              </div>
-              <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-                {latest.map((p) => (
-                  <li key={p.id}>
-                    <Link href={`/publications/${slugOf(p)}`} className="group block">
-                      <CoverFrame p={p} size="md" className="transition-transform duration-300 group-hover:-translate-y-1" />
-                      <span className="mt-5 flex flex-wrap items-center gap-x-3 text-[0.7rem] font-semibold uppercase tracking-[0.1em]">
-                        <span className="text-pine">{p.article_type ?? p.type}</span>
-                        {p.pdf_url && <span className="inline-flex items-center gap-1 text-[#b4570b]"><LockOpen className="size-3" /> Open access</span>}
+              <p className="text-[0.95rem] font-medium text-pine">Latest research</p>
+              <h2 id="latest" className="display mt-2 text-[clamp(2rem,3.8vw,3.25rem)] text-ink">New from the Centre</h2>
+              <div className="mt-10 grid gap-5 lg:grid-cols-12">
+                <Link href={`/publications/${slugOf(lead)}`} className="group grid overflow-hidden rounded-[28px] border border-black/[0.06] bg-white sm:grid-cols-5 lg:col-span-7">
+                  <span className="block min-h-[14rem] sm:col-span-2"><JournalCover p={lead} size="lg" /></span>
+                  <span className="flex flex-col p-7 sm:col-span-3">
+                    <span className="flex flex-wrap gap-2 text-[0.8rem] font-semibold">
+                      <span className="rounded-full bg-mist px-2.5 py-1 text-pine">{lead.article_type ?? lead.type}</span>
+                      {lead.pdf_url && <span className="inline-flex items-center gap-1 rounded-full bg-lime px-2.5 py-1 text-ink"><LockOpen className="size-3" /> Open access</span>}
+                    </span>
+                    <span className="mt-4 block font-display text-[1.45rem] font-bold leading-snug tracking-[-0.02em] text-ink group-hover:text-pine">{lead.title}</span>
+                    <span className="mt-2 block text-[0.92rem] text-stone">{lead.authors.map(displayName).join(", ")}</span>
+                    <span className="mt-4 line-clamp-4 text-[0.95rem] leading-relaxed text-ink/75">{lead.abstract}</span>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold text-pine">Read the abstract <ArrowRight className="size-4" /></span>
+                  </span>
+                </Link>
+                <div className="grid gap-5 lg:col-span-5">
+                  {side.map((p) => (
+                    <Link key={p.id} href={`/publications/${slugOf(p)}`} className="group flex overflow-hidden rounded-[24px] border border-black/[0.06] bg-white">
+                      <span className="block w-28 shrink-0 sm:w-36"><JournalCover p={p} size="sm" /></span>
+                      <span className="block p-5">
+                        <span className="text-[0.8rem] font-semibold text-pine">{p.article_type ?? p.type} · {p.year}</span>
+                        <span className="mt-1.5 block font-display text-[1.08rem] font-bold leading-snug tracking-[-0.015em] text-ink group-hover:text-pine">{p.title}</span>
+                        <span className="mt-1.5 block text-[0.85rem] text-stone">{p.authors.map(displayName).join(", ")}</span>
                       </span>
-                      <span className="mt-2 block font-serif text-[1.12rem] font-semibold leading-snug text-ink group-hover:text-pine">{p.title}</span>
-                      <span className="mt-2 block text-[0.85rem] text-ink/75">{p.authors.map(displayName).join(", ")}</span>
-                      <span className="mt-1 block font-serif text-[0.88rem] italic text-stone">{p.venue}{p.year ? `, ${p.year}` : ""}</span>
                     </Link>
-                  </li>
-                ))}
-              </ul>
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
         )}
 
-        <section className="scroll-mt-24 bg-white py-16 sm:py-20" id="archive-section" aria-labelledby="archive">
+        <section className="bg-mist py-16 sm:py-24" aria-labelledby="archive">
           <div className="shell">
-            <div className="mb-8 border-b-2 border-ink pb-3">
-              <h2 id="archive" className="scroll-mt-28 font-serif text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight text-ink">Archive</h2>
-              <p className="mt-1 text-[0.95rem] text-stone">All articles, chapters and reports, newest first.</p>
-            </div>
+            <p className="text-[0.95rem] font-medium text-pine">Archive</p>
+            <h2 id="archive" className="display mt-2 mb-8 text-[clamp(2rem,3.8vw,3.25rem)] text-ink">All research, by year</h2>
             <PublicationList items={items} people={people} pages={pages} />
-            <div className="mt-14 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-2">
-              <div className="bg-[#fbfaf6] p-7 sm:p-9">
-                <h2 className="font-serif text-[1.35rem] font-semibold text-ink">Are you a TCoEFS researcher?</h2>
+            <div className="mt-12 grid gap-4 md:grid-cols-2">
+              <div className="rounded-[24px] border border-black/[0.06] bg-white p-7 sm:p-9">
+                <h2 className="font-display text-[1.4rem] font-bold tracking-[-0.02em] text-ink">Are you a TCoEFS researcher?</h2>
                 <p className="mt-2 text-[0.975rem] leading-relaxed text-stone">
                   Send the DOI and PDF of any paper that carries the Centre&apos;s affiliation to{" "}
                   <a href="mailto:tcoefs@unijos.edu.ng" className="font-semibold text-pine">tcoefs@unijos.edu.ng</a>. It will appear here, with its abstract, and on
                   your profile.
                 </p>
               </div>
-              <div className="bg-[#fbfaf6] p-7 sm:p-9">
-                <h2 className="font-serif text-[1.35rem] font-semibold text-ink">Using this research</h2>
+              <div className="rounded-[24px] border border-black/[0.06] bg-white p-7 sm:p-9">
+                <h2 className="font-display text-[1.4rem] font-bold tracking-[-0.02em] text-ink">Using this research</h2>
                 <p className="mt-2 text-[0.975rem] leading-relaxed text-stone">
                   Open-access papers are free to read and share with credit to the authors. Every record has a citation in APA, BibTeX and RIS. Reports, proposals and
                   training materials are in <Link href="/resources" className="font-semibold text-pine">Resources</Link>.

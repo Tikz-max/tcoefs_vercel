@@ -77,7 +77,6 @@
 @theme inline {
     --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
-    --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
     --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 
     /* Palette drawn from the Jos Plateau: highland green, granite, sorghum gold */
