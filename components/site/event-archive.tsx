@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { AddToCalendar } from "@/components/site/add-to-calendar";
+import { eventTimes, googleCalendarUrl, outlookCalendarUrl } from "@/lib/content/calendar";
 import Link from "next/link";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -85,6 +87,9 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
                 <Link href={`/events/${e.slug}`} className="inline-flex h-11 items-center gap-2 rounded-full border border-ink/15 px-5 font-semibold text-ink transition-colors hover:border-ink">
                   Event page and sharing
                 </Link>
+                {isUpcoming(e) && eventTimes(e) && (
+                  <AddToCalendar links={{ google: googleCalendarUrl(e)!, outlook: outlookCalendarUrl(e)!, ics: `/events/${e.slug}/ics` }} compact />
+                )}
               </div>
               {e.partners.length > 0 && (
                 <p className="mt-4 flex flex-wrap gap-2">

@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowUpRight, CalendarDays, Check, Clock, Mail, MapPin, User
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { EventMedia, FlyerButton, ShareEvent } from "@/components/site/event-media";
+import { AddToCalendar, EventWhen } from "@/components/site/add-to-calendar";
+import { eventTimes, googleCalendarUrl, outlookCalendarUrl } from "@/lib/content/calendar";
 import { getEvent, getEvents } from "@/lib/content/events-server";
 import { builtInEvents, coverOf, eventDate, isUpcoming } from "@/lib/content/events";
 
@@ -54,6 +56,9 @@ export default async function EventPage({ params }: Props) {
   const others = all.filter((x) => x.slug !== e.slug).slice(0, 3);
   const paragraphs = (e.details ?? "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   const online = /online|zoom|virtual|webinar/i.test(`${e.place} ${e.kind}`);
+  const times = upcoming ? eventTimes(e) : null;
+  const cal = times ? { google: googleCalendarUrl(e)!, outlook: outlookCalendarUrl(e)!, ics: `/events/${e.slug}/ics` } : null;
+  const startIso = times ? (times.allDay ? `${e.start}T00:00:00+01:00` : times.start.toISOString()) : null;
 
   const ld = {
     "@context": "https://schema.org",
@@ -77,14 +82,17 @@ export default async function EventPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
 
         {/* Header */}
-        <section className="relative isolate overflow-hidden bg-forest text-white">
-          {hero && (
-            <>
-              <Image src={hero} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
-              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/55 to-black/35" />
-            </>
-          )}
-          {!hero && <div aria-hidden="true" className="pointer-events-none absolute -right-1/4 -top-1/2 -z-10 h-[160%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(200,245,106,0.16),transparent)]" />}
+        <section className="relative isolate bg-forest text-white">
+          <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+            {hero ? (
+              <>
+                <Image src={hero} alt="" fill priority sizes="100vw" className="object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/35" />
+              </>
+            ) : (
+              <div className="pointer-events-none absolute -right-1/4 -top-1/2 h-[160%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(200,245,106,0.16),transparent)]" />
+            )}
+          </div>
           <div className={`shell ${hero ? "pb-14 pt-28 sm:pt-36" : "pb-14 pt-14 sm:pt-20"}`}>
             <Link href="/events" className="inline-flex items-center gap-2 text-[0.9rem] text-white/80 hover:text-white">
               <ArrowLeft className="size-4" /> All events
@@ -99,11 +107,17 @@ export default async function EventPage({ params }: Props) {
               {e.time && <li className="flex items-center gap-2"><Clock className="size-4 text-lime" /> {e.time}</li>}
               {e.place && <li className="flex items-center gap-2"><MapPin className="size-4 text-lime" /> {e.place}</li>}
             </ul>
-            {upcoming && e.registerUrl && (
-              <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-lime px-7 font-semibold text-ink transition-transform hover:-translate-y-0.5">
-                Register <ArrowUpRight className="size-4" />
-              </a>
-            )}
+            {startIso && times && <EventWhen startIso={startIso} allDay={times.allDay} />}
+            {(upcoming && e.registerUrl) || cal ? (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {upcoming && e.registerUrl && (
+                  <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-lime px-7 font-semibold text-ink transition-transform hover:-translate-y-0.5">
+                    Register <ArrowUpRight className="size-4" />
+                  </a>
+                )}
+                {cal && <AddToCalendar links={cal} tone="dark" />}
+              </div>
+            ) : null}
           </div>
         </section>
 
@@ -139,10 +153,15 @@ export default async function EventPage({ params }: Props) {
                 )}
               </dl>
 
-              {upcoming && e.registerUrl && (
-                <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-forest px-7 font-semibold text-white transition-colors hover:bg-leaf">
-                  Register <ArrowUpRight className="size-4" />
-                </a>
+              {((upcoming && e.registerUrl) || cal) && (
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {upcoming && e.registerUrl && (
+                    <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-forest px-7 font-semibold text-white transition-colors hover:bg-leaf">
+                      Register <ArrowUpRight className="size-4" />
+                    </a>
+                  )}
+                  {cal && <AddToCalendar links={cal} />}
+                </div>
               )}
 
               <div className="mt-10 border-t border-line pt-8">

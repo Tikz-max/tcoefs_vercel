@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SubscribeCalendar } from "@/components/site/add-to-calendar";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
@@ -33,14 +34,15 @@ export default async function EventsPage() {
         />
         <section className="bg-mist py-16 sm:py-24">
           <div className="shell">
-            <div className="mb-12 flex flex-col gap-4 rounded-[24px] bg-forest p-7 text-white sm:flex-row sm:items-center sm:justify-between sm:p-9">
+            <div className="mb-12 grid gap-6 rounded-[24px] bg-forest p-7 text-white sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <h2 className="font-display text-[1.5rem] font-bold tracking-[-0.02em]">Coming up</h2>
-                <p className="mt-1 text-white/75">Upcoming events, quarterly newsletters and how to take part.</p>
+                <h2 className="font-display text-[1.5rem] font-bold tracking-[-0.02em]">Never miss an event</h2>
+                <p className="mt-1 max-w-xl text-white/75">
+                  Add the Centre&apos;s events calendar to your phone or computer. New events appear in it by themselves. Or read our{" "}
+                  <Link href="/news/newsletters-events" className="font-semibold text-lime underline-offset-4 hover:underline">newsletters</Link>.
+                </p>
               </div>
-              <Link href="/news/newsletters-events" className="inline-flex h-12 items-center self-start rounded-full bg-lime px-7 font-semibold text-ink sm:self-auto">
-                Newsletters and upcoming events
-              </Link>
+              <SubscribeCalendar />
             </div>
             {upcoming.length > 0 && (
               <div className="mb-16">

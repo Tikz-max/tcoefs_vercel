@@ -155,6 +155,7 @@ export const builtInEvents: CentreEvent[] = [
     "audience": "Veterinarians, animal scientists, livestock researchers, extension officers, students, farmers and other livestock stakeholders",
     "contact": { "name": "Prof. Dauda Bawa", "email": "bawadb@unijos.edu.ng" },
     "partners": ["U.S. Livestock Genetics Export"],
+    "flyer": "/events/uslge-nutrition-range-management-2026-12-07.webp",
     "photos": [],
     "video": null,
     "registerUrl": "https://zoom.us/meeting/register/3qS4ub3WTUSpk4hubVjO6Q#/registration"
