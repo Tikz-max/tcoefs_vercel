@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { MapPin, Play, X } from "lucide-react";
-import { eventDate, type CentreEvent } from "@/lib/content/events";
+import { ArrowUpRight, Check, Clock, Mail, MapPin, Play, Users, X } from "lucide-react";
+import { eventDate, isUpcoming, type CentreEvent } from "@/lib/content/events";
 
 /** Past events, filterable by year and kind, each with its photographs. */
 export function EventArchive({ events }: { events: CentreEvent[] }) {
@@ -20,6 +20,7 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
 
   return (
     <div>
+      {events.length > 3 && (
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div role="group" aria-label="Year" className="flex flex-wrap gap-2">
           <button className={chip(!year)} onClick={() => setYear("")}>All years</button>
@@ -30,19 +31,53 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
           {kinds.map((k) => <button key={k} className={chip(kind === k)} onClick={() => setKind(k)}>{k}</button>)}
         </div>
       </div>
+      )}
 
-      <ol className="relative mt-12 border-l-2 border-forest/15 pl-6 sm:pl-10">
+      <ol className={`relative ${events.length > 3 ? "mt-12" : ""} border-l-2 border-forest/15 pl-6 sm:pl-10`}>
         {shown.map((e) => (
           <li key={e.slug} id={e.slug} className="relative scroll-mt-28 pb-12 last:pb-0">
             <span aria-hidden="true" className="absolute -left-[33px] top-1.5 size-4 rounded-full border-4 border-mist bg-lime sm:-left-[49px]" />
-            <div className="rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-8">
+            <div className={`rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-8 ${e.flyer ? "grid gap-8 md:grid-cols-[1fr_15rem]" : ""}`}>
+              <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-[0.85rem]">
+                {isUpcoming(e) && <span className="rounded-full bg-lime px-3 py-1 font-semibold text-ink">Upcoming</span>}
                 <span className="rounded-full bg-forest px-3 py-1 font-semibold text-white">{e.kind}</span>
                 <span className="font-semibold text-pine">{eventDate(e)}</span>
+                {e.time && <span className="inline-flex items-center gap-1 text-stone"><Clock className="size-3.5" /> {e.time}</span>}
                 <span className="inline-flex items-center gap-1 text-stone"><MapPin className="size-3.5" /> {e.place}</span>
               </div>
               <h3 className="mt-4 font-display text-[clamp(1.35rem,2.2vw,1.75rem)] font-bold leading-tight tracking-[-0.025em] text-ink">{e.title}</h3>
               <p className="mt-3 max-w-3xl text-[1rem] leading-relaxed text-stone">{e.summary}</p>
+              {e.topics && e.topics.length > 0 && (
+                <div className="mt-5">
+                  <p className="text-[0.9rem] font-semibold text-ink">{isUpcoming(e) ? "What you will learn" : "What it covered"}</p>
+                  <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+                    {e.topics.map((t) => (
+                      <li key={t} className="flex items-start gap-2 text-[0.95rem] text-stone">
+                        <Check className="mt-1 size-4 shrink-0 text-pine" /> {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {e.audience && (
+                <p className="mt-4 flex items-start gap-2 text-[0.95rem] text-stone">
+                  <Users className="mt-1 size-4 shrink-0 text-pine" /> <span><span className="font-semibold text-ink">Open to:</span> {e.audience}</span>
+                </p>
+              )}
+              {e.contact && (
+                <p className="mt-2 flex items-start gap-2 text-[0.95rem] text-stone">
+                  <Mail className="mt-1 size-4 shrink-0 text-pine" />
+                  <span><span className="font-semibold text-ink">Enquiries:</span> {e.contact.name},{" "}
+                    <a href={`mailto:${e.contact.email}`} className="font-semibold text-pine underline-offset-4 hover:underline">{e.contact.email}</a>
+                  </span>
+                </p>
+              )}
+              {e.registerUrl && isUpcoming(e) && (
+                <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
+                  Register <ArrowUpRight className="size-4" />
+                </a>
+              )}
               {e.partners.length > 0 && (
                 <p className="mt-4 flex flex-wrap gap-2">
                   {e.partners.map((p) => <span key={p} className="rounded-full bg-mist px-3 py-1 text-[0.8rem] font-medium text-ink">{p}</span>)}
@@ -62,6 +97,17 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
                     </button>
                   ))}
                 </div>
+              )}
+              </div>
+              {e.flyer && (
+                <button
+                  type="button"
+                  onClick={() => setPhoto({ src: e.flyer!, title: `${e.title}: flyer` })}
+                  className="group relative block aspect-[892/1080] w-full max-w-[15rem] self-start overflow-hidden rounded-2xl bg-mist ring-1 ring-black/[0.06]"
+                  aria-label={`Open the flyer for ${e.title}`}
+                >
+                  <Image src={e.flyer} alt="" fill sizes="240px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                </button>
               )}
             </div>
           </li>
