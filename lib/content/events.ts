@@ -115,6 +115,28 @@ export const coverOf = (e: Pick<CentreEvent, "flyer" | "photos">) => e.flyer ?? 
 
 export const builtInEvents: CentreEvent[] = [
   {
+    "slug": "uslge-disease-parasite-training-2026",
+    "featured": true,
+    "start": "2026-12-14",
+    "end": null,
+    "kind": "Webinar",
+    "title": "Sheep and Goat Disease and Parasite Training: Africa",
+    "place": "Online (Zoom)",
+    "time": "2:00 pm WAT",
+    "summary": "An online training from U.S. Livestock Genetics Export (USLGE), shared by the Centre, on keeping sheep and goat flocks healthy through disease surveillance, biosecurity and parasite control.",
+    "topics": [
+      "Disease surveillance and management: how to identify, monitor and manage diseases in sheep and goats",
+      "Biosecurity: preventing disease outbreaks and protecting flock and herd health",
+      "Parasite control: effective strategies for parasite prevention and management"
+    ],
+    "contact": { "name": "Prof. Dauda Bawa", "email": "bawadb@unijos.edu.ng" },
+    "partners": ["U.S. Livestock Genetics Export"],
+    "flyer": "/events/uslge-disease-parasite-training-2026-12-14.webp",
+    "photos": [],
+    "video": null,
+    "registerUrl": "https://zoom.us/meeting/register/sXpdnbxBT9Ov-hXieY-xwg#/registration"
+  },
+  {
     "slug": "uslge-nutrition-range-management-2026",
     "featured": true,
     "start": "2026-12-07",
