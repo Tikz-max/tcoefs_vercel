@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { navItems } from "@/lib/site";
 import { getTeamProfiles } from "@/lib/content/team";
-import { getPublications } from "@/lib/content/publications";
+import { getPublications, hasPage } from "@/lib/content/publications";
+import { slugOf } from "@/lib/publications/shared";
 import { eventDate } from "@/lib/content/events";
 import { getEvents } from "@/lib/content/events-server";
 import { featuredVideos } from "@/lib/content/videos";
@@ -32,8 +33,8 @@ export async function GET() {
       type: "Publication",
       title: p.title,
       text: [p.authors.slice(0, 3).join(", "), p.venue, p.year, p.doi].filter(Boolean).join(" · "),
-      href: p.doi ? `https://doi.org/${p.doi}` : p.url ?? "/publications",
-      external: Boolean(p.doi || p.url),
+      href: hasPage(p) ? `/publications/${slugOf(p)}` : p.doi ? `https://doi.org/${p.doi}` : p.url ?? "/publications",
+      external: !hasPage(p) && Boolean(p.doi || p.url),
     })),
     ...featuredVideos.map((v) => ({ type: "Video", title: v.title, text: v.description ?? "", href: "/videos" })),
   ];

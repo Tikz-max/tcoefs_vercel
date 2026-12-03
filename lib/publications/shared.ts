@@ -33,9 +33,51 @@ export type PublicationRecord = {
   abstract: string | null;
   keywords: string[];
   is_published: boolean;
+  /** Optional details used by the article pages (built-in records). */
+  published_on?: string | null; // YYYY-MM-DD or YYYY-MM
+  article_type?: string | null; // as labelled by the journal, e.g. "Case report"
+  license?: string | null; // e.g. "CC BY 4.0"
+  journal_url?: string | null;
 };
 
 export type PublicationInput = Omit<PublicationRecord, "id">;
+
+/** Web address of a record's page on this site. */
+export function slugOf(p: Pick<PublicationRecord, "title" | "year">) {
+  const words = p.title
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f₀-₉]/g, "")
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w && !["a", "an", "the", "of", "and", "in", "for", "as", "to", "on"].includes(w))
+    .slice(0, 7);
+  return [...words, p.year ?? ""].filter(Boolean).join("-");
+}
+
+/** RIS record (EndNote, Zotero, Mendeley). */
+export function ris(p: PublicationRecord) {
+  const ty = p.type === "Journal article" || p.venue ? "JOUR" : p.type === "Book chapter" ? "CHAP" : p.type === "Book" ? "BOOK" : p.type === "Report" ? "RPRT" : "GEN";
+  const [sp, ep] = (p.pages ?? "").split(/[-–]/).map((s) => s.trim());
+  const lines = [
+    `TY  - ${ty}`,
+    `TI  - ${p.title}`,
+    ...p.authors.map((a) => `AU  - ${a}`),
+    p.year ? `PY  - ${p.year}` : "",
+    p.published_on ? `DA  - ${p.published_on.replace(/-/g, "/")}` : "",
+    p.venue ? `JO  - ${p.venue}` : "",
+    p.volume ? `VL  - ${p.volume}` : "",
+    p.issue ? `IS  - ${p.issue}` : "",
+    sp ? `SP  - ${sp}` : "",
+    ep ? `EP  - ${ep}` : "",
+    p.doi ? `DO  - ${p.doi}` : "",
+    linkOf(p) ? `UR  - ${linkOf(p)}` : "",
+    p.abstract ? `AB  - ${p.abstract}` : "",
+    ...p.keywords.map((k) => `KW  - ${k}`),
+    "ER  - ",
+  ];
+  return lines.filter(Boolean).join("\r\n") + "\r\n";
+}
 
 export const emptyPublication = (): PublicationInput => ({
   title: "",

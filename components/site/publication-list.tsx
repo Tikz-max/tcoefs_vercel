@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { Check, Copy, ExternalLink, FileText, Quote, Search, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, Check, Copy, ExternalLink, FileText, Quote, Search, X } from "lucide-react";
 import { apa, bibtex, linkOf, type PublicationRecord } from "@/lib/publications/shared";
 
 type Person = { slug: string; name: string };
@@ -43,8 +43,13 @@ function CiteBox({ p }: { p: PublicationRecord }) {
 }
 
 /** Searchable, filterable list of publications with citations. */
-export function PublicationList({ items, people, fixedMember }: { items: PublicationRecord[]; people: Person[]; fixedMember?: string }) {
+export function PublicationList({ items, people, fixedMember, pages = {} }: { items: PublicationRecord[]; people: Person[]; fixedMember?: string; pages?: Record<string, string> }) {
   const [q, setQ] = useState("");
+  // A keyword link from an article page arrives as ?q=...
+  useEffect(() => {
+    const k = new URLSearchParams(window.location.search).get("q");
+    if (k) setQ(k);
+  }, []);
   const [member, setMember] = useState(fixedMember ?? "");
   const [type, setType] = useState("");
   const [year, setYear] = useState("");
@@ -106,17 +111,30 @@ export function PublicationList({ items, people, fixedMember }: { items: Publica
       </p>
 
       <ol className="mt-4 space-y-3">
-        {shown.map((p) => {
+        {shown.map((p, idx) => {
           const link = linkOf(p);
+          const page = pages[p.id];
+          const showYear = !fixedMember && !year && (idx === 0 || shown[idx - 1].year !== p.year);
           return (
-            <li key={p.id} className="rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-7">
+            <li key={p.id} className="space-y-3">
+              {showYear && (
+                <h3 className={`flex items-baseline gap-3 font-display text-[1.6rem] font-bold tracking-[-0.02em] text-ink ${idx === 0 ? "" : "pt-8"}`}>
+                  {p.year ?? "Undated"}
+                  <span className="text-[0.95rem] font-medium text-stone">
+                    {shown.filter((x) => x.year === p.year).length} {shown.filter((x) => x.year === p.year).length === 1 ? "record" : "records"}
+                  </span>
+                </h3>
+              )}
+            <div className="rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-7">
               <div className="flex flex-wrap items-center gap-2 text-[0.8rem]">
-                <span className="rounded-full bg-mist px-2.5 py-1 font-semibold text-pine">{p.type}</span>
+                <span className="rounded-full bg-mist px-2.5 py-1 font-semibold text-pine">{p.article_type ?? p.type}</span>
                 {p.year && <span className="font-semibold text-stone">{p.year}</span>}
                 {p.pdf_url && <span className="rounded-full bg-lime px-2.5 py-1 font-semibold text-ink">Open access</span>}
               </div>
               <h3 className="mt-3 font-display text-[1.25rem] font-bold leading-snug tracking-[-0.02em] text-ink">
-                {link ? (
+                {page ? (
+                  <Link href={`/publications/${page}`} className="hover:text-pine">{p.title}</Link>
+                ) : link ? (
                   <a href={link} target="_blank" rel="noopener noreferrer" className="hover:text-pine">{p.title}</a>
                 ) : (
                   p.title
@@ -131,6 +149,7 @@ export function PublicationList({ items, people, fixedMember }: { items: Publica
                   {p.pages && `, ${p.pages}`}
                 </p>
               )}
+              {p.abstract && <p className="mt-3 line-clamp-3 max-w-3xl text-[0.95rem] leading-relaxed text-ink/75">{p.abstract}</p>}
               {p.member_slugs.length > 0 && (
                 <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[0.875rem]">
                   <span className="text-stone">TCoEFS:</span>
@@ -140,6 +159,11 @@ export function PublicationList({ items, people, fixedMember }: { items: Publica
                 </p>
               )}
               <div className="mt-4 flex flex-wrap gap-2">
+                {page && (
+                  <Link href={`/publications/${page}`} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-forest px-3.5 text-[0.85rem] font-semibold text-white">
+                    {p.abstract ? "Abstract and details" : "Details"} <ArrowRight className="size-3.5" />
+                  </Link>
+                )}
                 {p.doi && (
                   <a href={link!} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
                     DOI {p.doi} <ExternalLink className="size-3.5" />
@@ -151,7 +175,7 @@ export function PublicationList({ items, people, fixedMember }: { items: Publica
                   </a>
                 )}
                 {p.pdf_url && (
-                  <a href={p.pdf_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-full bg-forest px-3.5 text-[0.85rem] font-semibold text-white">
+                  <a href={p.pdf_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
                     <FileText className="size-3.5" /> PDF
                   </a>
                 )}
@@ -160,6 +184,7 @@ export function PublicationList({ items, people, fixedMember }: { items: Publica
                 </button>
               </div>
               {citing === p.id && <CiteBox p={p} />}
+            </div>
             </li>
           );
         })}
