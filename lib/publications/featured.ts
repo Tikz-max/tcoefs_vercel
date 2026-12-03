@@ -2,8 +2,8 @@ import type { PublicationRecord } from "@/lib/publications/shared";
 
 // Papers with the Centre's affiliation, entered from the published PDFs
 // (titles, authors, abstracts and keywords as printed). PDFs are hosted on the
-// site only where the article is open access under a Creative Commons
-// licence; the rest link to the publisher. Records in Admin > Publications
+// site for the open-access articles; the Taylor & Francis article links to
+// the publisher, which holds the copyright. Records in Admin > Publications
 // with the same DOI take precedence.
 
 export const featuredPublications: PublicationRecord[] = [
@@ -35,7 +35,7 @@ export const featuredPublications: PublicationRecord[] = [
     id: "builtin-akpensuen-2026",
     title: "Legumes can enable nitrogen stewardship for tropical grasslands",
     authors: ["Akpensuen, T. T."],
-    member_slugs: [],
+    member_slugs: ["tersur-akpensuen"],
     year: 2026,
     type: "Journal article",
     article_type: "Comment",
@@ -51,7 +51,7 @@ export const featuredPublications: PublicationRecord[] = [
     journal_url: "https://www.nature.com/commssustain/",
     abstract:
       "Nitrogen availability is one of the most immediate constraints on tropical pasture productivity. Here I argue that reliable nitrogen availability can be achieved through deliberate management of the full soil–plant–animal nitrogen cycle, with legumes as part of a sustainable nitrogen architecture.",
-    keywords: ["Tropical grasslands", "Forage legumes", "Nitrogen cycle", "Biological nitrogen fixation", "Livestock systems"],
+    keywords: ["Nitrogen stewardship", "Tropical grasslands", "Forage legumes", "Synthetic nitrogen", "Soil fertility", "Rhizobia"],
     is_published: true,
   },
   {
@@ -68,7 +68,7 @@ export const featuredPublications: PublicationRecord[] = [
     pages: "103–116",
     doi: "10.66038/IDeRJ-26-014",
     url: null,
-    pdf_url: null,
+    pdf_url: "/publications/bawa-pam-anga-2026-temperature-shocks-agriculture.pdf",
     published_on: "2026",
     license: null,
     journal_url: "https://journal.diaderc.org/",
@@ -114,7 +114,7 @@ export const featuredPublications: PublicationRecord[] = [
     pages: "123–132",
     doi: null,
     url: "https://www.njast.com.ng",
-    pdf_url: null,
+    pdf_url: "/publications/okpanachi-2024-crude-fibre-minerals-ruminant-feeds.pdf",
     published_on: "2024",
     license: null,
     journal_url: "https://www.njast.com.ng",

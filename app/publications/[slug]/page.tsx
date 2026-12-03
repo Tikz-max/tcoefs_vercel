@@ -212,7 +212,7 @@ export default async function ArticlePage({ params }: Props) {
                 {date && <div><dt className="font-semibold text-ink">Published</dt><dd className="text-stone">{date}</dd></div>}
                 <div>
                   <dt className="font-semibold text-ink">Access</dt>
-                  <dd className="text-stone">{p.pdf_url ? `Open access${p.license ? `, ${p.license}` : ""}. Free to read and share with credit.` : "Available from the publisher. For a copy, contact the authors or the Centre."}</dd>
+                  <dd className="text-stone">{p.pdf_url ? (p.license ? `Open access, ${p.license}. Free to read and share with credit to the authors.` : "Open access. Free to read and download.") : "Available from the publisher. For a copy, contact the authors or the Centre."}</dd>
                 </div>
               </dl>
               {!p.pdf_url && (

@@ -493,6 +493,23 @@ export const scientificTeam: TeamProfile[] = [
       "Her recent work involves leading critical baseline assessments for the SPARC and SPRiNG projects, focusing on peace, resilience, and early warning systems in Plateau State, Nigeria. An active member of the International Sociological Association (ISA), she is dedicated to bridging the gap between academic research and community development through her leadership in various NGOs and advisory boards."
     ],
   },
+  {
+    slug: "tersur-akpensuen",
+    name: "Tersur Theophilus Akpensuen",
+    role: "Scientific Team Member",
+    group: "Scientific Team",
+    specialization: "Pasture and Livestock Systems",
+    institution: "Faculty of Agriculture, University of Jos",
+    roleAtCentre: "Researcher (currently in the United Kingdom)",
+    researchInterests: ["Tropical grasslands", "Forage legumes", "Nitrogen stewardship", "Sustainable beef and sheep systems"],
+    publications: [
+      { title: "Legumes can enable nitrogen stewardship for tropical grasslands", url: "https://doi.org/10.1038/s44458-026-00181-0" },
+    ],
+    profileSummary: [
+      "Tersur Theophilus Akpensuen is a researcher with the Faculty of Agriculture and the TETFund Centre of Excellence in Food Security, University of Jos. He is currently in the United Kingdom with the Sustainable Beef and Sheep Systems group of the Agri-Food and Biosciences Institute (AFBI), Hillsborough.",
+      "His work concerns tropical grasslands and livestock feeding systems. In Communications Sustainability (2026) he argues for managing the whole soil–plant–animal nitrogen cycle, with forage legumes as part of a sustainable nitrogen architecture for tropical pastures."
+    ],
+  },
 ];
 
 export const supportTeam: TeamProfile[] = [
