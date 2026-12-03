@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock, MapPin } from "lucide-react";
 import { eventDate, type CentreEvent } from "@/lib/content/events";
+import { AddToCalendar } from "@/components/site/add-to-calendar";
+import { eventTimes, googleCalendarUrl, outlookCalendarUrl } from "@/lib/content/calendar";
 
 /** Homepage banner for an upcoming event marked "Feature on the homepage" in the admin. */
 export default function FeaturedEvent({ event }: { event: CentreEvent | null }) {
@@ -28,6 +30,7 @@ export default function FeaturedEvent({ event }: { event: CentreEvent | null }) 
               Register <ArrowUpRight className="size-4" />
             </a>
           )}
+          {eventTimes(event) && <AddToCalendar tone="dark" links={{ google: googleCalendarUrl(event)!, outlook: outlookCalendarUrl(event)!, ics: `/events/${event.slug}/ics` }} />}
           <Link href={`/events/${event.slug}`} className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 px-6 font-semibold transition-colors hover:border-white">
             Details <ArrowRight className="size-4" />
           </Link>
