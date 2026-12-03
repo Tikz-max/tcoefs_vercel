@@ -50,6 +50,15 @@ and click **Fill in from DOI** to fetch the title, authors, journal and year
 from Crossref. Until the table exists, `/publications` lists the publication
 links on researchers' profiles.
 
+## Events (run `events.sql`)
+
+`events.sql` creates the `events` table used by **Admin > Events**, the
+`/events` page, each event's own page (`/events/<slug>`), the homepage
+"Coming up" banner and the box on Newsletters & Events. After running it,
+open Admin > Events and click **Import current events** once. Until then the
+site uses the built-in list in `lib/content/events.ts`. The older
+`upcoming_events` table is no longer used.
+
 ### Environment variables used by the admin
 
 | Variable | Purpose |

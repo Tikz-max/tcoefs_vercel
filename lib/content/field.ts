@@ -20,7 +20,7 @@ export const spotlights: Spotlight[] = [
     body: "With U.S. Livestock Genetics Export, Reproduction Specialty Group and the Plateau State Government, the Centre is preparing veterinarians, technicians and students to improve local flocks through reproductive biotechnology.",
     image: "/field/pen-goats.webp",
     alt: "Goats and sheep in the programme pen at the Veterinary Teaching Hospital",
-    href: "/events#lai-et-readiness-training",
+    href: "/events/lai-et-readiness-training",
     cta: "See the training",
   },
   {
@@ -38,7 +38,7 @@ export const spotlights: Spotlight[] = [
     body: "Students from the University's Faculties of Agriculture and Veterinary Medicine, affiliated with the Centre, spent three days following a commercial dairy from herd to yoghurt.",
     image: "/field/dairy-visit.webp",
     alt: "Students from the Faculties of Agriculture and Veterinary Medicine, affiliated with the Centre, in the Arla Dano milking parlour",
-    href: "/events#arla-dano-study-visit",
+    href: "/events/arla-dano-study-visit",
     cta: "See the visit",
   },
   {

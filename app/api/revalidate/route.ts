@@ -23,6 +23,15 @@ export async function POST(request: Request) {
   refreshed.forEach((p) => revalidatePath(p));
   // Team changes: the leadership page, every profile page, the homepage
   // leadership block and the sitemap.
+  if (paths.includes("/events")) {
+    revalidatePath("/events");
+    revalidatePath("/events/[slug]", "page");
+    revalidatePath("/");
+    revalidatePath("/news/newsletters-events");
+    revalidatePath("/sitemap.xml");
+    revalidatePath("/api/search-index");
+    refreshed.push("/events");
+  }
   if (paths.includes("/about/leadership")) {
     revalidatePath("/about/leadership");
     revalidatePath("/about/leadership/[slug]", "page");
