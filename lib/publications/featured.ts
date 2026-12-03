@@ -4,7 +4,7 @@ import type { PublicationRecord } from "@/lib/publications/shared";
 // (titles, authors, abstracts and keywords as printed). PDFs are hosted on the
 // site for the open-access articles; the Taylor & Francis article links to
 // the publisher, which holds the copyright, as does the Elsevier chapter.
-// Articles whose licence is not yet confirmed (JARD, UBJSTI) link out only. Records in Admin > Publications
+// Records in Admin > Publications
 // with the same DOI take precedence.
 
 export const featuredPublications: PublicationRecord[] = [
