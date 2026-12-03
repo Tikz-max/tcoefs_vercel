@@ -8,19 +8,24 @@ import PartnersField from "@/components/home/partners-field";
 import Gallery from "@/components/home/gallery";
 import People from "@/components/home/people";
 import FieldNotes from "@/components/home/field-notes";
+import FeaturedEvent from "@/components/home/featured-event";
 import { getHeroSlides, getSiteStats } from "@/lib/content/server";
+import { getEvents } from "@/lib/content/events-server";
+import { isUpcoming } from "@/lib/content/events";
 
 // Refresh at most every five minutes; the admin also refreshes it on save.
 export const revalidate = 300;
 
 export default async function Home() {
-  const [heroSlides, stats] = await Promise.all([getHeroSlides(), getSiteStats()]);
+  const [heroSlides, stats, events] = await Promise.all([getHeroSlides(), getSiteStats(), getEvents()]);
+  const featured = events.filter((e) => e.featured && isUpcoming(e)).sort((a, b) => a.start.localeCompare(b.start))[0] ?? null;
 
   return (
     <>
       <Navbar />
       <main id="main">
         <Hero slides={heroSlides} />
+        <FeaturedEvent event={featured} />
         <Statement />
         <Glance />
         <Spotlight />

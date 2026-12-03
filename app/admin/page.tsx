@@ -27,6 +27,7 @@ import { HeroSlidesPanel } from "@/components/admin/hero-slides-panel";
 import { SiteStatsPanel } from "@/components/admin/site-stats-panel";
 import { TeamPanel } from "@/components/admin/team-panel";
 import { PublicationsPanel } from "@/components/admin/publications-panel";
+import { EventsPanel } from "@/components/admin/events-panel";
 import {
   GalleryUploadButton,
   ImageUploadField,
@@ -723,7 +724,7 @@ export default function AdminDashboard() {
             >
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5" />
-                Upcoming Event
+                Events
               </div>
             </button>
             <button
@@ -1111,134 +1112,8 @@ export default function AdminDashboard() {
           </div>
         )}
 
-        {/* Upcoming Event Tab */}
         {activeTab === "event" && (
-          <div className="bg-white rounded-lg shadow-sm p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <Calendar className="w-6 h-6 text-[#316840]" />
-              <h2 className="text-xl font-semibold text-[#2f3e2f]">
-                Upcoming Event Management
-              </h2>
-            </div>
-
-            {upcomingEvent && !showEventForm && (
-              <div className="mb-6">
-                <div className="border border-gray-200 rounded-lg p-4">
-                  <h3 className="font-semibold text-lg text-gray-900 mb-2">
-                    {upcomingEvent.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 mb-1">
-                    📅 {upcomingEvent.date_range}
-                  </p>
-                  <p className="text-sm text-gray-600 mb-3">
-                    📍 {upcomingEvent.location}
-                  </p>
-                  <button
-                    onClick={handleResetEvent}
-                    className="px-4 py-2 bg-[#316840] text-white rounded-lg hover:bg-[#2d5a2d] transition-colors"
-                  >
-                    Update Event
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {(!upcomingEvent || showEventForm) && (
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Event Title *
-                  </label>
-                  <input
-                    type="text"
-                    value={eventForm.title}
-                    onChange={(e) =>
-                      setEventForm({ ...eventForm, title: e.target.value })
-                    }
-                    placeholder="e.g., Annual Food Security Conference"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Date Range *
-                  </label>
-                  <input
-                    type="text"
-                    value={eventForm.date_range}
-                    onChange={(e) =>
-                      setEventForm({ ...eventForm, date_range: e.target.value })
-                    }
-                    placeholder="e.g., 12th - 17th October 2025"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Location *
-                  </label>
-                  <input
-                    type="text"
-                    value={eventForm.location}
-                    onChange={(e) =>
-                      setEventForm({ ...eventForm, location: e.target.value })
-                    }
-                    placeholder="e.g., Plateau State, Nigeria"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Link (optional)
-                  </label>
-                  <input
-                    type="url"
-                    value={eventForm.link}
-                    onChange={(e) =>
-                      setEventForm({ ...eventForm, link: e.target.value })
-                    }
-                    placeholder="https://blog.tcoefs-unijos.org"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent"
-                  />
-                </div>
-
-                <div className="flex items-center gap-3 pt-4">
-                  <button
-                    onClick={handleSaveEvent}
-                    disabled={eventSaving}
-                    className="flex items-center gap-2 px-6 py-3 bg-[#316840] text-white rounded-lg hover:bg-[#2d5a2d] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    <Save className="w-5 h-5" />
-                    {eventSaving ? "Saving..." : "Save Event"}
-                  </button>
-                  {showEventForm && upcomingEvent && (
-                    <button
-                      onClick={() => setShowEventForm(false)}
-                      className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
-                    >
-                      Cancel
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {!upcomingEvent && !showEventForm && (
-              <div className="text-center py-12 text-gray-500">
-                <Calendar className="w-12 h-12 mx-auto mb-3 opacity-30" />
-                <p className="mb-4">No upcoming event set.</p>
-                <button
-                  onClick={handleResetEvent}
-                  className="px-6 py-3 bg-[#316840] text-white rounded-lg hover:bg-[#2d5a2d] transition-colors"
-                >
-                  Add Event
-                </button>
-              </div>
-            )}
-          </div>
+          <EventsPanel updatedBy={user?.user_metadata?.user_name || user?.email} />
         )}
         {/* Resources Tab */}
         {activeTab === "resources" && (

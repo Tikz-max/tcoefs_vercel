@@ -21,9 +21,11 @@ import {
 } from "@/components/site/ui";
 import { CtaPanel } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/motion";
-import { getNewsletters, getUpcomingEvent } from "@/lib/services/admin";
+import { getNewsletters } from "@/lib/services/admin";
+import { createClient } from "@/lib/supabase/client";
+import { builtInEvents, eventDate, isUpcoming, rowToEvent, type CentreEvent, type EventRow } from "@/lib/content/events";
 import { getPublicUrl } from "@/lib/r2/newsletters";
-import type { Newsletter, UpcomingEvent } from "@/lib/types/database";
+import type { Newsletter } from "@/lib/types/database";
 import { site } from "@/lib/site";
 
 function FeaturedCard({ newsletter }: { newsletter: Newsletter }) {
@@ -70,7 +72,19 @@ function FeaturedCard({ newsletter }: { newsletter: Newsletter }) {
   );
 }
 
-function EventCard({ event }: { event: UpcomingEvent | null }) {
+/** The soonest upcoming event: from Admin > Events, else the built-in list. */
+async function getNextEvent(): Promise<CentreEvent | null> {
+  let list = builtInEvents;
+  try {
+    const { data } = await createClient().from("events").select("*").eq("is_published", true);
+    if (data && data.length) list = (data as EventRow[]).map(rowToEvent);
+  } catch {
+    /* built-in list */
+  }
+  return list.filter((e) => isUpcoming(e)).sort((a, b) => a.start.localeCompare(b.start))[0] ?? null;
+}
+
+function EventCard({ event }: { event: CentreEvent | null }) {
   return (
     <article className="flex h-full flex-col rounded-[24px] bg-lime p-8 text-ink sm:p-10">
       <p className="eyebrow">Upcoming event</p>
@@ -80,18 +94,16 @@ function EventCard({ event }: { event: UpcomingEvent | null }) {
           <ul className="mt-8 space-y-3 border-t border-ink/20 pt-6 text-[0.9375rem]">
             <li className="flex items-start gap-3">
               <CalendarDays className="mt-0.5 size-4 shrink-0" />
-              {event.date_range}
+              {eventDate(event)}{event.time ? `, ${event.time}` : ""}
             </li>
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 size-4 shrink-0" />
-              {event.location}
+              {event.place}
             </li>
           </ul>
-          {event.link && (
+          {(
             <a
-              href={event.link}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`/events/${event.slug}`}
               className="group mt-auto inline-flex items-center gap-2 pt-10 text-[0.9375rem] font-medium"
             >
               <span className="link-draw pb-0.5">View details</span>
@@ -159,12 +171,12 @@ function ArchiveRow({
 
 export default function NewslettersEventsPage() {
   const [newsletters, setNewsletters] = useState<Newsletter[]>([]);
-  const [event, setEvent] = useState<UpcomingEvent | null>(null);
+  const [event, setEvent] = useState<CentreEvent | null>(null);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    Promise.all([getNewsletters(), getUpcomingEvent()])
+    Promise.all([getNewsletters().catch(() => []), getNextEvent()])
       .then(([nl, ev]) => {
         setNewsletters(nl);
         setEvent(ev);

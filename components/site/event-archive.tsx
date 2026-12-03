@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, Check, Clock, Mail, MapPin, Play, Users, X } from "lucide-react";
@@ -46,7 +47,9 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
                 {e.time && <span className="inline-flex items-center gap-1 text-stone"><Clock className="size-3.5" /> {e.time}</span>}
                 <span className="inline-flex items-center gap-1 text-stone"><MapPin className="size-3.5" /> {e.place}</span>
               </div>
-              <h3 className="mt-4 font-display text-[clamp(1.35rem,2.2vw,1.75rem)] font-bold leading-tight tracking-[-0.025em] text-ink">{e.title}</h3>
+              <h3 className="mt-4 font-display text-[clamp(1.35rem,2.2vw,1.75rem)] font-bold leading-tight tracking-[-0.025em] text-ink">
+                <Link href={`/events/${e.slug}`} className="hover:text-pine">{e.title}</Link>
+              </h3>
               <p className="mt-3 max-w-3xl text-[1rem] leading-relaxed text-stone">{e.summary}</p>
               {e.topics && e.topics.length > 0 && (
                 <div className="mt-5">
@@ -73,11 +76,16 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
                   </span>
                 </p>
               )}
-              {e.registerUrl && isUpcoming(e) && (
-                <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
-                  Register <ArrowUpRight className="size-4" />
-                </a>
-              )}
+              <div className="mt-6 flex flex-wrap gap-2">
+                {e.registerUrl && isUpcoming(e) && (
+                  <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
+                    Register <ArrowUpRight className="size-4" />
+                  </a>
+                )}
+                <Link href={`/events/${e.slug}`} className="inline-flex h-11 items-center gap-2 rounded-full border border-ink/15 px-5 font-semibold text-ink transition-colors hover:border-ink">
+                  Event page and sharing
+                </Link>
+              </div>
               {e.partners.length > 0 && (
                 <p className="mt-4 flex flex-wrap gap-2">
                   {e.partners.map((p) => <span key={p} className="rounded-full bg-mist px-3 py-1 text-[0.8rem] font-medium text-ink">{p}</span>)}

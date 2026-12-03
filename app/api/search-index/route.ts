@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { navItems } from "@/lib/site";
 import { getTeamProfiles } from "@/lib/content/team";
 import { getPublications } from "@/lib/content/publications";
-import { events, eventDate } from "@/lib/content/events";
+import { eventDate } from "@/lib/content/events";
+import { getEvents } from "@/lib/content/events-server";
 import { featuredVideos } from "@/lib/content/videos";
 
 export const revalidate = 3600;
@@ -11,7 +12,7 @@ export type SearchEntry = { type: string; title: string; text: string; href: str
 
 /** Everything the site-wide search can find, as one small JSON list. */
 export async function GET() {
-  const [team, pubs] = await Promise.all([getTeamProfiles(), getPublications()]);
+  const [team, pubs, events] = await Promise.all([getTeamProfiles(), getPublications(), getEvents()]);
   const entries: SearchEntry[] = [
     { type: "Page", title: "Home", text: "TETFund Centre of Excellence in Food Security, University of Jos", href: "/" },
     { type: "Page", title: "Contact", text: "Email, phone, address and enquiry form", href: "/contact" },
@@ -26,7 +27,7 @@ export async function GET() {
       text: [p.roleAtCentre ?? p.role, p.specialization, ...(p.researchInterests ?? [])].filter(Boolean).join(" · "),
       href: `/about/leadership/${p.slug}`,
     })),
-    ...events.map((e) => ({ type: "Event", title: e.title, text: `${eventDate(e)} · ${e.place}`, href: `/events#${e.slug}` })),
+    ...events.map((e) => ({ type: "Event", title: e.title, text: `${eventDate(e)} · ${e.place}`, href: `/events/${e.slug}` })),
     ...pubs.map((p) => ({
       type: "Publication",
       title: p.title,

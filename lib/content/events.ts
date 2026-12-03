@@ -1,5 +1,6 @@
-// Archive of the Centre's events, newest first, drawn from its own posts.
-// Add new events at the top. Photos live in public/field/gallery.
+// Events: shared type, date helpers, database mapping, and the built-in list
+// the site shows until events are managed in Admin > Events (supabase/events.sql).
+// Server loading is in lib/content/events-server.ts.
 
 export type CentreEvent = {
   slug: string;
@@ -22,11 +23,100 @@ export type CentreEvent = {
   contact?: { name: string; email: string };
   /** Registration link; shown only while the event is upcoming */
   registerUrl?: string;
+  /** Longer description, paragraphs separated by blank lines */
+  details?: string;
+  /** Show on the homepage while upcoming */
+  featured?: boolean;
 };
 
-export const events: CentreEvent[] = [
+export type EventRow = {
+  id: string;
+  slug: string;
+  start_date: string;
+  end_date: string | null;
+  time: string | null;
+  kind: string;
+  title: string;
+  place: string;
+  summary: string;
+  details: string | null;
+  topics: string[];
+  audience: string | null;
+  contact_name: string | null;
+  contact_email: string | null;
+  partners: string[];
+  flyer_url: string | null;
+  photos: string[];
+  video_id: string | null;
+  register_url: string | null;
+  featured: boolean;
+  is_published: boolean;
+};
+
+export type EventInput = Omit<EventRow, "id">;
+
+const arr = (v: unknown) => (Array.isArray(v) ? (v as string[]).filter(Boolean) : []);
+const opt = (v: string | null | undefined) => (v && v.trim() ? v.trim() : undefined);
+
+export function rowToEvent(r: EventRow): CentreEvent {
+  return {
+    slug: r.slug,
+    start: r.start_date,
+    end: r.end_date || null,
+    kind: r.kind || "Event",
+    title: r.title,
+    place: r.place ?? "",
+    summary: r.summary ?? "",
+    partners: arr(r.partners),
+    photos: arr(r.photos),
+    video: opt(r.video_id) ?? null,
+    time: opt(r.time),
+    flyer: opt(r.flyer_url),
+    topics: arr(r.topics),
+    audience: opt(r.audience),
+    contact: r.contact_name || r.contact_email ? { name: r.contact_name ?? "", email: r.contact_email ?? "" } : undefined,
+    registerUrl: opt(r.register_url),
+    details: opt(r.details),
+    featured: !!r.featured,
+  };
+}
+
+export function eventToInput(e: CentreEvent): EventInput {
+  return {
+    slug: e.slug,
+    start_date: e.start,
+    end_date: e.end,
+    time: e.time ?? null,
+    kind: e.kind,
+    title: e.title,
+    place: e.place,
+    summary: e.summary,
+    details: e.details ?? null,
+    topics: e.topics ?? [],
+    audience: e.audience ?? null,
+    contact_name: e.contact?.name ?? null,
+    contact_email: e.contact?.email ?? null,
+    partners: e.partners,
+    flyer_url: e.flyer ?? null,
+    photos: e.photos,
+    video_id: e.video,
+    register_url: e.registerUrl ?? null,
+    featured: !!e.featured,
+    is_published: true,
+  };
+}
+
+/** Newest first; month-only dates sort as the first of the month. */
+export const byDateDesc = (a: Pick<CentreEvent, "start">, b: Pick<CentreEvent, "start">) =>
+  (b.start.length === 7 ? `${b.start}-01` : b.start).localeCompare(a.start.length === 7 ? `${a.start}-01` : a.start);
+
+/** Picture for cards and link previews: flyer, else first photo. */
+export const coverOf = (e: Pick<CentreEvent, "flyer" | "photos">) => e.flyer ?? e.photos[0] ?? null;
+
+export const builtInEvents: CentreEvent[] = [
   {
     "slug": "uslge-nutrition-range-management-2026",
+    "featured": true,
     "start": "2026-12-07",
     "end": null,
     "kind": "Webinar",
@@ -378,3 +468,6 @@ export function eventDate(e: Pick<CentreEvent, "start" | "end">) {
   if (a.m === b.m && a.y === b.y) return `${a.day} to ${b.day} ${MONTHS[a.m - 1]} ${a.y}`;
   return `${a.day} ${MONTHS[a.m - 1]} to ${b.day} ${MONTHS[b.m - 1]} ${b.y}`;
 }
+
+/** @deprecated use getEvents() from lib/content/events-server.ts */
+export const events = builtInEvents;

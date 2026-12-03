@@ -4,17 +4,19 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
 import { EventArchive } from "@/components/site/event-archive";
-import { events, isUpcoming } from "@/lib/content/events";
+import { isUpcoming } from "@/lib/content/events";
+import { getEvents } from "@/lib/content/events-server";
 
 export const metadata: Metadata = {
   title: "Events",
   description: "Workshops, training, webinars, lectures, visits and field work at the TETFund Centre of Excellence in Food Security, University of Jos.",
 };
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
-export default function EventsPage() {
-  const upcoming = events.filter((e) => isUpcoming(e));
+export default async function EventsPage() {
+  const events = await getEvents();
+  const upcoming = events.filter((e) => isUpcoming(e)).reverse();
   const past = events.filter((e) => !isUpcoming(e));
   return (
     <>

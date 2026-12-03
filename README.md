@@ -49,8 +49,12 @@ and respect the visitor's reduced-motion setting.
 - **People:** Admin > Team (add, edit, hide, import Google Form responses).
 - **Publications:** Admin > Publications (paste a DOI to fill in the details).
 - **Homepage pictures and figures:** Admin > Homepage Pictures / Figures.
-- **Newsletters, resources, upcoming event:** their admin tabs.
-- **Events archive, spotlights, news tiles, videos:** edit `lib/content/events.ts`,
+- **Events:** Admin > Events. Each event has its own shareable page at
+  `/events/<web-address>`; tick "Feature on the homepage" for the banner under
+  the homepage slider. Until events are imported, the built-in list in
+  `lib/content/events.ts` is used.
+- **Newsletters, resources:** their admin tabs.
+- **Spotlights, news tiles, videos:** edit
   `lib/content/field.ts` and `lib/content/videos.ts` (the videos page also
   loads the latest uploads from the YouTube channel automatically).
 - **New photographs:** add WebP files to `public/field/gallery/` and an entry
@@ -59,5 +63,5 @@ and respect the visitor's reduced-motion setting.
 ## Database setup (Supabase, once)
 
 Run these in Supabase > SQL Editor, in order: `schema.sql`, `cms.sql`,
-`team.sql`, `publications.sql`. Details and environment variables:
+`team.sql`, `publications.sql`, `events.sql`. Details and environment variables:
 `supabase/README.md`.

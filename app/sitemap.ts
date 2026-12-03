@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getTeamProfiles } from "@/lib/content/team";
+import { getEvents } from "@/lib/content/events-server";
 
 const BASE = "https://www.tcoefs-unijos.org";
 
@@ -27,7 +28,7 @@ const routes = [
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const leadershipProfiles = await getTeamProfiles();
+  const [leadershipProfiles, events] = await Promise.all([getTeamProfiles(), getEvents()]);
   return [
     ...routes.map((route) => ({
       url: `${BASE}${route}`,
@@ -38,6 +39,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${BASE}/about/leadership/${profile.slug}`,
       changeFrequency: "yearly" as const,
       priority: 0.4,
+    })),
+    ...events.map((e) => ({
+      url: `${BASE}/events/${e.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
     })),
   ];
 }
