@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Gallery from "@/components/home/gallery";
@@ -10,11 +11,12 @@ import {
   type Cluster,
 } from "@/components/site/cluster-accordion";
 
-export const metadata: Metadata = {
-  title: "Postgraduate Programmes",
+export const metadata: Metadata = pageMeta({
+  path: "/programmes/postgraduate",
+  title: "Postgraduate Programmes in Food Security",
   description:
-    "Postgraduate programmes in food security and sustainable agriculture. Master's (MSc) programmes are running; PhD programmes will open once accredited.",
-};
+    "Master’s (MSc) programmes in food security and sustainable agriculture at the University of Jos, Nigeria, run by the TETFund Centre of Excellence in Food Security. PhD programmes open once accredited.",
+});
 
 const clusters: Cluster[] = [
   {

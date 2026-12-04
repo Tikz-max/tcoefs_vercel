@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import {
   BarChart3,
   Building,
@@ -19,11 +20,12 @@ import { ButtonLink, Section, SectionHeader } from "@/components/site/ui";
 import { CtaPanel, FeatureGrid, P } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/motion";
 
-export const metadata: Metadata = {
-  title: "Training & Capacity Building",
+export const metadata: Metadata = pageMeta({
+  path: "/training-capacity-building",
+  title: "Training and Capacity Building",
   description:
-    "Empowering people and transforming food systems through practical, evidence-based and inclusive training.",
-};
+    "Practical, evidence-based training in climate-smart agriculture, livestock production and agribusiness for institutions, staff and farmers from the TETFund Centre of Excellence in Food Security, University of Jos.",
+});
 
 const philosophy = [
   {

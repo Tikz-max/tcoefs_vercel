@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Building2, FlaskConical, Leaf, LockKeyhole } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -8,11 +9,13 @@ import { CheckList, Section, SectionHeader } from "@/components/site/ui";
 import { FeatureGrid, P, SplitFeature } from "@/components/site/blocks";
 import { Reveal, RevealImage } from "@/components/site/motion";
 
-export const metadata: Metadata = {
-  title: "Research Infrastructure and Facilities",
+export const metadata: Metadata = pageMeta({
+  path: "/about/facilities",
+  title: "Facilities: Research Farm, Greenhouse and Laboratories",
   description:
-    "Explore TCoEFS greenhouse, laboratory, farmland, and enterprise infrastructure supporting sustainable food systems innovation.",
-};
+    "The research farm, greenhouse, laboratories, livestock housing and enterprise units of the TETFund Centre of Excellence in Food Security at the University of Jos, Plateau State, Nigeria.",
+  image: "/field/farm-to-greenhouse.webp",
+});
 
 const snapshots = [
   "Completed greenhouse facilities",

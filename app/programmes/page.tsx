@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -10,11 +11,12 @@ import { CheckList, Section, SectionHeader } from "@/components/site/ui";
 import { P, SplitFeature } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/motion";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/programmes",
   title: "Programmes",
   description:
-    "Academic excellence, applied research, and capacity development for sustainable food systems transformation.",
-};
+    "Postgraduate degrees, research and innovation, and training and extension in food security and sustainable agriculture at the TETFund Centre of Excellence in Food Security, University of Jos, Nigeria.",
+});
 
 const pathways = [
   {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, LockOpen } from "lucide-react";
 import { Navbar } from "@/components/navbar";
@@ -12,11 +13,12 @@ import { slugOf } from "@/lib/publications/shared";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Research repository",
+export const metadata: Metadata = pageMeta({
+  path: "/publications",
+  title: "Research Repository: Food Security Publications",
   description:
-    "Peer-reviewed research from the TETFund Centre of Excellence in Food Security, University of Jos: abstracts, DOIs, open-access PDFs and ready-to-use citations.",
-};
+    "Peer-reviewed research on food security, livestock, crops and agricultural economics in Nigeria from the TETFund Centre of Excellence in Food Security, University of Jos: abstracts, DOIs, open-access PDFs and citations.",
+});
 
 const displayName = (a: string) => (a.includes(",") ? `${a.split(",").slice(1).join(",").trim()} ${a.split(",")[0].trim()}` : a);
 

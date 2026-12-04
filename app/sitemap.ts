@@ -15,6 +15,9 @@ const routes = [
   "/programmes/postgraduate",
   "/programmes/research-innovation",
   "/programmes/training-extension",
+  "/programmes/sheep-goat-breeding",
+  "/research-innovation",
+  "/training-capacity-building",
   "/enterprise-demonstration",
   "/partnerships",
   "/news/newsletters-events",
@@ -35,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...routes.map((route) => ({
       url: `${BASE}${route}`,
       changeFrequency: "monthly" as const,
-      priority: route === "" ? 1 : 0.7,
+      priority: route === "" ? 1 : route === "/programmes/sheep-goat-breeding" || route === "/publications" ? 0.9 : 0.7,
     })),
     ...leadershipProfiles.map((profile) => ({
       url: `${BASE}/about/leadership/${profile.slug}`,

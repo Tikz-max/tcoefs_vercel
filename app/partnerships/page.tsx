@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { needsDarkTile } from "@/lib/partner-logos";
 import {
@@ -31,11 +32,12 @@ import { FeatureGrid, P } from "@/components/site/blocks";
 import { EnquiryForm } from "@/components/site/forms";
 import { Reveal, SplitText, Stagger } from "@/components/site/motion";
 
-export const metadata: Metadata = {
-  title: "Partnerships and Strategic Engagement",
+export const metadata: Metadata = pageMeta({
+  path: "/partnerships",
+  title: "Partnerships",
   description:
-    "Collaborating to advance sustainable food systems, innovation, and measurable impact.",
-};
+    "National and international partners of the TETFund Centre of Excellence in Food Security, University of Jos, including U.S. Livestock Genetics Export, Kansas State University, Plateau State Government and NVRI Vom.",
+});
 
 const modelItems = [
   {

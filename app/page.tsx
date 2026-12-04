@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Hero from "@/components/home/hero";
@@ -13,6 +15,19 @@ import { getHeroSlides, getSiteStats } from "@/lib/content/server";
 import { getEvents } from "@/lib/content/events-server";
 import { getStories } from "@/lib/content/stories-server";
 import { isUpcoming } from "@/lib/content/events";
+
+export const metadata: Metadata = {
+  ...pageMeta({
+    path: "/",
+    title: "TETFund Centre of Excellence in Food Security, University of Jos",
+    description:
+      "The TETFund Centre of Excellence in Food Security (TCoEFS), University of Jos, Nigeria: research, postgraduate training, livestock breeding, climate-smart agriculture and partnerships for food security in Nigeria and Africa.",
+  }),
+  title: { absolute: "TETFund Centre of Excellence in Food Security (TCoEFS) | University of Jos, Nigeria" },
+};
+const homeTitle = "TETFund Centre of Excellence in Food Security (TCoEFS), University of Jos";
+metadata.openGraph = { ...metadata.openGraph, title: homeTitle };
+metadata.twitter = { ...metadata.twitter, title: homeTitle };
 
 // Refresh at most every five minutes; the admin also refreshes it on save.
 export const revalidate = 300;

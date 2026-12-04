@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Beef, Package, Sprout, TrendingUp, Users, Wheat } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -13,11 +14,12 @@ import {
 } from "@/components/site/ui";
 import { CtaPanel, FeatureGrid, P, SplitFeature } from "@/components/site/blocks";
 
-export const metadata: Metadata = {
-  title: "Research & Innovation",
+export const metadata: Metadata = pageMeta({
+  path: "/programmes/research-innovation",
+  title: "Research Areas",
   description:
-    "Interdisciplinary research advancing resilient, inclusive, and enterprise-driven food systems.",
-};
+    "Research areas of the TETFund Centre of Excellence in Food Security: climate-smart agriculture, livestock productivity and genetics, seed systems, post-harvest value addition and food systems economics in Nigeria.",
+});
 
 const researchAreas = [
   {
@@ -119,6 +121,11 @@ export default function ResearchInnovationPage() {
             title="Core research *areas.*"
           />
           <FeatureGrid items={researchAreas} className="mt-12" />
+          <div className="mt-10">
+            <ButtonLink href="/programmes/sheep-goat-breeding" variant="ink">
+              Sheep and goat breeding programme
+            </ButtonLink>
+          </div>
         </Section>
 
         <Section tone="forest" className="grain">

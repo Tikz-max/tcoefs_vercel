@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Building2, FlaskConical, Layers, TrendingUp, Users } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -8,11 +9,13 @@ import { CheckList, Section, SectionHeader } from "@/components/site/ui";
 import { FeatureGrid, P, SplitFeature, StatRow } from "@/components/site/blocks";
 import { RevealImage } from "@/components/site/motion";
 
-export const metadata: Metadata = {
-  title: "Enterprise and Demonstration",
+export const metadata: Metadata = pageMeta({
+  path: "/enterprise-demonstration",
+  title: "Enterprise and Demonstration Farm",
   description:
-    "Integrating research, production, and sustainability through practical enterprise models.",
-};
+    "Demonstration farmland, crop and livestock enterprise units at the TETFund Centre of Excellence in Food Security, University of Jos, where research is shown working on a commercial scale.",
+  image: "/field/farm-tractor.webp",
+});
 
 const poultryItems = [
   "Enterprise viability",

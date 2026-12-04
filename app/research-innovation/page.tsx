@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Gallery from "@/components/home/gallery";
@@ -6,11 +7,12 @@ import { PageHero } from "@/components/site/page-hero";
 import { ButtonLink, Section, SectionHeader } from "@/components/site/ui";
 import { CtaPanel, FeatureGrid, IndexRows } from "@/components/site/blocks";
 
-export const metadata: Metadata = {
-  title: "Turning Science into Solutions",
+export const metadata: Metadata = pageMeta({
+  path: "/research-innovation",
+  title: "How We Do Research",
   description:
-    "Applied Research for Development at TCoEFS: research philosophy, core themes and flagship projects.",
-};
+    "How the TETFund Centre of Excellence in Food Security turns science into solutions for farmers in Nigeria: applied research philosophy, core themes and flagship projects such as Livestock Genetics for 2050.",
+});
 
 const philosophy = [
   {

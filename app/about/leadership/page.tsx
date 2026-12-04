@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/navbar";
@@ -12,11 +13,12 @@ import { getTeam } from "@/lib/content/team";
 // Team profiles can be edited from the admin; refresh at least every 5 minutes.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/about/leadership",
   title: "Leadership and Scientific Team",
   description:
-    "Meet the leadership, scientific team, and administrative support team driving research excellence, innovation, and institutional transformation at TCoEFS.",
-};
+    "Meet the Director, scientific team and administrators of the TETFund Centre of Excellence in Food Security, University of Jos: experts in crop science, animal production, agricultural economics and food systems.",
+});
 
 function SectionTitle({
   id,
