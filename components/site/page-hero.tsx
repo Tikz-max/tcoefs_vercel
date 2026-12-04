@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { Kinetic } from "@/components/site/fx";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 type Crumb = { label: string; href?: string };
 
@@ -33,6 +34,10 @@ export function PageHero({
   const clean = title.replace(/\*/g, "").replace(/\.$/, "");
   return (
     <section className="relative isolate overflow-hidden bg-forest text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs)) }}
+      />
       {image && (
         <>
           <Image

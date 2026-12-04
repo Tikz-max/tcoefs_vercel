@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -9,10 +10,12 @@ import { YOUTUBE_CHANNEL } from "@/lib/content/videos";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/videos",
   title: "Videos",
-  description: "Films of the TETFund Centre of Excellence in Food Security at work: lectures, training, field work and partnerships.",
-};
+  description:
+    "Films of the TETFund Centre of Excellence in Food Security at work: lectures, livestock breeding training, field work and partnerships.",
+});
 
 export default async function VideosPage() {
   const videos = await getVideos();

@@ -58,12 +58,13 @@ export const navItems: NavItem[] = [
       "Applied research on climate-smart farming, livestock, seed systems, food economics and post-harvest losses.",
     feature: {
       title: "Better sheep and goats for Plateau's farmers",
-      href: "/programmes/research-innovation",
+      href: "/programmes/sheep-goat-breeding",
       image: "/field/sheep-weighing.webp",
       alt: "A ewe being weighed during selection for the breed improvement programme",
     },
     children: [
       { label: "Research areas", href: "/programmes/research-innovation", description: "Six themes and the projects under them" },
+      { label: "Sheep and goat breeding", href: "/programmes/sheep-goat-breeding", description: "Artificial insemination and embryo transfer with USLGE and RSG" },
       { label: "How we do research", href: "/research-innovation", description: "From evidence to adoption on the farm" },
       { label: "Research repository", href: "/publications", description: "Papers by our scientists, with abstracts and open-access PDFs" },
     ],

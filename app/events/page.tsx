@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SubscribeCalendar } from "@/components/site/add-to-calendar";
 import { NewsletterSignup } from "@/components/site/newsletter-signup";
@@ -9,10 +10,12 @@ import { EventArchive } from "@/components/site/event-archive";
 import { isUpcoming } from "@/lib/content/events";
 import { getEvents } from "@/lib/content/events-server";
 
-export const metadata: Metadata = {
-  title: "Events",
-  description: "Workshops, training, webinars, lectures, visits and field work at the TETFund Centre of Excellence in Food Security, University of Jos.",
-};
+export const metadata: Metadata = pageMeta({
+  path: "/events",
+  title: "Events, Training and Webinars",
+  description:
+    "Workshops, training, webinars, lectures, field visits and study tours on food security, livestock breeding and climate-smart agriculture at the TETFund Centre of Excellence in Food Security, University of Jos.",
+});
 
 export const revalidate = 300;
 

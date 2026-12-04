@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -8,11 +9,12 @@ import { EnquiryForm } from "@/components/site/forms";
 import { Reveal, SplitText } from "@/components/site/motion";
 import { site, socials } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMeta({
+  path: "/contact",
+  title: "Contact Us",
   description:
-    "For enquiries, partnerships, research collaboration, training, and institutional engagement with TCoEFS, University of Jos.",
-};
+    "Contact the TETFund Centre of Excellence in Food Security, University of Jos, Naraguta Campus, Plateau State, Nigeria, for research collaboration, partnerships, training and postgraduate enquiries.",
+});
 
 const contactDetails = [
   {

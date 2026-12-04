@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import {
   Beef,
   Leaf,
@@ -20,11 +21,12 @@ import { IndexRows, P, SplitFeature, StatRow } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/motion";
 import Faq from "@/components/home/faq";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/about",
   title: "About the Centre",
   description:
-    "The TETFund Centre of Excellence in Food Security, University of Jos: mandate, vision, mission, strategic focus areas and progress.",
-};
+    "The TETFund Centre of Excellence in Food Security (TCoEFS) at the University of Jos, Nigeria: its mandate, vision, mission, focus areas and progress in research, postgraduate training and enterprise for food security.",
+});
 
 const mandates = [
   "Advancing interdisciplinary research in food security and sustainable agriculture",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { ArrowUpRight, Facebook, Instagram, Linkedin, Play, Youtube } from "lucide-react";
 import { Navbar } from "@/components/navbar";
@@ -10,10 +11,12 @@ import { socials } from "@/lib/site";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Social media",
-  description: "Follow the TETFund Centre of Excellence in Food Security on Facebook, YouTube, LinkedIn and Instagram.",
-};
+export const metadata: Metadata = pageMeta({
+  path: "/social",
+  title: "Social Media",
+  description:
+    "Follow the TETFund Centre of Excellence in Food Security, University of Jos, on Facebook, YouTube, LinkedIn and Instagram.",
+});
 
 const ICONS = { Facebook, YouTube: Youtube, LinkedIn: Linkedin, Instagram } as const;
 const NOTES: Record<string, string> = {

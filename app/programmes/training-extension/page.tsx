@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Gallery from "@/components/home/gallery";
@@ -13,11 +14,12 @@ import {
 import { CtaPanel, P, SplitFeature } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/motion";
 
-export const metadata: Metadata = {
-  title: "Training & Extension",
+export const metadata: Metadata = pageMeta({
+  path: "/programmes/training-extension",
+  title: "Training and Extension",
   description:
-    "Translating research into practical skills, enterprise development, and community impact.",
-};
+    "Practical training and extension for farmers, extension officers, students and agribusinesses from the TETFund Centre of Excellence in Food Security, University of Jos, Plateau State.",
+});
 
 const shortCourses = [
   "Wholesome Animal Products Processing (Meat, Egg, Milk)",

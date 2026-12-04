@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
 import Gallery from "@/components/home/gallery";
 import photos from "@/lib/content/gallery.json";
 
-export const metadata: Metadata = {
-  title: "Photo gallery",
+export const metadata: Metadata = pageMeta({
+  path: "/gallery",
+  title: "Photo Gallery",
   description:
-    "The TETFund Centre of Excellence in Food Security at work: the research farm, livestock programme, laboratories, training, students and partners, 2025 to 2026.",
-};
+    "Photographs of the TETFund Centre of Excellence in Food Security at work: the research farm, sheep and goat programme, laboratories, training, students and partners, 2025 to 2026.",
+});
 
 export default function GalleryPage() {
   return (
