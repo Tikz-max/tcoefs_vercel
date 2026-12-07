@@ -143,9 +143,10 @@ export const builtInEvents: CentreEvent[] = [
     "end": null,
     "kind": "Webinar",
     "title": "Sheep and Goat Nutrition, Production and Grazing Management Training: Africa",
-    "place": "Online (Zoom)",
+    "place": "Online (Zoom), with a group session at the University of Jos",
     "time": "2:00 pm to 3:00 pm WAT",
-    "summary": "An online training from U.S. Livestock Genetics Export (USLGE), shared by the Centre, to strengthen knowledge and practical capacity in small ruminant production, reproductive management and sustainable grazing.",
+    "summary": "An online training from U.S. Livestock Genetics Export (USLGE), shared by the Centre, on small ruminant nutrition, ram and buck management, grazing and preparing rams and bucks for semen collection. Participants at the University of Jos followed it together in one room, alongside others who joined on Zoom.",
+    "details": "The session followed a ewe or doe through the seven phases of her production cycle, and how her nutritional needs change from one phase to the next. It covered managing rams and bucks for health and breeding performance, and using feed and grazing resources to meet a flock's nutritional needs.\n\nThe last topic, training rams and bucks for semen collection, is the groundwork for a semen collection programme. It builds on the Centre's November training in reproductive biotechnology with USLGE and Reproduction Specialty Group, towards laparoscopic insemination and embryo transfer in sheep and goats.\n\nThe slides will be added here once USLGE shares them. The next session in the series, on disease and parasite control, is on 14 December 2026.",
     "topics": [
       "The seven phases of ewe and doe production and their changing nutritional needs",
       "Successful ram and buck management for better breeding performance",
@@ -156,7 +157,15 @@ export const builtInEvents: CentreEvent[] = [
     "contact": { "name": "Prof. Dauda Bawa", "email": "bawadb@unijos.edu.ng" },
     "partners": ["U.S. Livestock Genetics Export"],
     "flyer": "/events/uslge-nutrition-range-management-2026-12-07.webp",
-    "photos": [],
+    "photos": [
+      "/field/gallery/2026-12-07_uslge-nutrition-training_01.webp",
+      "/field/gallery/2026-12-07_uslge-nutrition-training_02.webp",
+      "/field/gallery/2026-12-07_uslge-nutrition-training_03.webp",
+      "/field/gallery/2026-12-07_uslge-nutrition-training_04.webp",
+      "/field/gallery/2026-12-07_uslge-nutrition-training_05.webp",
+      "/field/gallery/2026-12-07_uslge-nutrition-training_06.webp",
+      "/field/gallery/2026-12-07_uslge-nutrition-training_07.webp"
+    ],
     "video": null,
     "registerUrl": "https://zoom.us/meeting/register/3qS4ub3WTUSpk4hubVjO6Q#/registration"
   },
