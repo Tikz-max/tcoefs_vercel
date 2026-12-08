@@ -11,6 +11,8 @@ import Gallery from "@/components/home/gallery";
 import People from "@/components/home/people";
 import FieldNotes from "@/components/home/field-notes";
 import FeaturedEvent from "@/components/home/featured-event";
+import FoodNumbers from "@/components/home/food-numbers";
+import GlobalGoals from "@/components/home/global-goals";
 import { getHeroSlides, getSiteStats } from "@/lib/content/server";
 import { getEvents } from "@/lib/content/events-server";
 import { getStories } from "@/lib/content/stories-server";
@@ -44,9 +46,11 @@ export default async function Home() {
         <FeaturedEvent event={featured} />
         <Statement />
         <Glance />
+        <FoodNumbers />
         <Spotlight spotlights={stories.spotlights} />
         <PartnersField />
-        <Gallery />
+        <GlobalGoals />
+        <Gallery tone="paper" />
         <People stats={stats} />
         <FieldNotes notes={stories.news} />
       </main>

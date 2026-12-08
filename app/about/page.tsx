@@ -20,6 +20,7 @@ import {
 import { IndexRows, P, SplitFeature, StatRow } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/motion";
 import Faq from "@/components/home/faq";
+import GlobalGoals from "@/components/home/global-goals";
 
 export const metadata: Metadata = pageMeta({
   path: "/about",
@@ -228,6 +229,7 @@ export default function AboutPage() {
           <StatRow stats={metrics} className="mt-12" />
         </Section>
 
+        <GlobalGoals />
         <Faq />
       </main>
       <Footer />
