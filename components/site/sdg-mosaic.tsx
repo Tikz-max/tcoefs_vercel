@@ -3,76 +3,76 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 type Goal = {
   n: number;
   name: string;
+  /** Colour sampled from the official icon */
   color: string;
-  /** grid placement on wide screens */
-  area: string;
-  text: string;
-  href: string;
-  cta: string;
-  image: string;
+  /** The goal as worded by the United Nations */
+  official: string;
+  /** The Centre's part, only where the site already states it */
+  centre?: { text: string; href: string; cta: string; image: string };
+  size: "lg" | "md" | "sm";
 };
 
-// Official SDG colours. Each statement uses only what the site already says.
 const GOALS: Goal[] = [
-  {
-    n: 2, name: "Zero hunger", color: "#DDA63A", area: "g2",
-    text: "Our mandate: research, postgraduate training and enterprise for food security in Nigeria and Africa, from seed systems to sheep and goat breeding.",
-    href: "/about", cta: "About the Centre", image: "/field/planting-2026-team.webp",
-  },
-  {
-    n: 1, name: "No poverty", color: "#E5243B", area: "g1",
-    text: "Short courses and extension that help farmers and agribusinesses earn more from what they grow, from post-harvest handling to value addition.",
-    href: "/programmes/training-extension", cta: "Short courses and extension", image: "/field/postharvest-sorting.webp",
-  },
-  {
-    n: 4, name: "Quality education", color: "#C5192D", area: "g4",
-    text: "Master's programmes in food security and sustainable agriculture are running, with PhD programmes awaiting accreditation.",
-    href: "/programmes/postgraduate", cta: "Postgraduate study", image: "/field/postharvest-certificates.webp",
-  },
-  {
-    n: 5, name: "Gender equality", color: "#FF3A21", area: "g5",
-    text: "A postgraduate programme in Gender, Agriculture and Rural Development, and research on gender-responsive, inclusive extension.",
-    href: "/programmes/research-innovation", cta: "Research areas", image: "/field/gallery/2026-11-06_lai-et-training-practical_03.webp",
-  },
-  {
-    n: 8, name: "Decent work and economic growth", color: "#A21942", area: "g8",
-    text: "Poultry and crop enterprises on the demonstration farm earn income for the Centre and show farmers working business models.",
-    href: "/enterprise-demonstration", cta: "Enterprise and demonstration", image: "/field/broilers-worker.webp",
-  },
-  {
-    n: 13, name: "Climate action", color: "#3F7E44", area: "g13",
-    text: "Research on climate-smart agriculture, and a postgraduate programme in Climate Change and Sustainable Food Security.",
-    href: "/programmes/research-innovation", cta: "Research areas", image: "/field/farm-to-greenhouse.webp",
-  },
-  {
-    n: 15, name: "Life on land", color: "#56C02B", area: "g15",
-    text: "Soil health and regenerative practices in our training, and climate-smart, regenerative farming brought into curricula with Sasakawa Africa Association.",
-    href: "/training-capacity-building", cta: "Training and capacity building", image: "/field/farm-tilled.webp",
-  },
-  {
-    n: 17, name: "Partnerships for the goals", color: "#19486A", area: "g17",
-    text: "Working with U.S. Livestock Genetics Export, Reproduction Specialty Group, Kansas State University, Plateau State Government, Sasakawa Africa Association and GIZ.",
-    href: "/partnerships", cta: "Our partners", image: "/field/gallery/2025-10-14_uslge-rsg-vet-hospital_01.webp",
-  },
+  { n: 1, name: "No poverty", color: "#E8202D", size: "md", official: "End poverty in all its forms everywhere.",
+    centre: { text: "Short courses and extension that help farmers and agribusinesses earn more from what they grow, from post-harvest handling to value addition.", href: "/programmes/training-extension", cta: "Short courses and extension", image: "/field/postharvest-sorting.webp" } },
+  { n: 2, name: "Zero hunger", color: "#D19F2E", size: "lg", official: "End hunger, achieve food security and improved nutrition and promote sustainable agriculture.",
+    centre: { text: "Our mandate: research, postgraduate training and enterprise for food security in Nigeria and Africa, from seed systems to sheep and goat breeding.", href: "/about", cta: "About the Centre", image: "/field/planting-2026-team.webp" } },
+  { n: 3, name: "Good health and well-being", color: "#2B9B49", size: "sm", official: "Ensure healthy lives and promote well-being for all at all ages." },
+  { n: 4, name: "Quality education", color: "#C42738", size: "md", official: "Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all.",
+    centre: { text: "Master's programmes in food security and sustainable agriculture are running, with PhD programmes awaiting accreditation.", href: "/programmes/postgraduate", cta: "Postgraduate study", image: "/field/postharvest-certificates.webp" } },
+  { n: 5, name: "Gender equality", color: "#ED432C", size: "md", official: "Achieve gender equality and empower all women and girls.",
+    centre: { text: "A postgraduate programme in Gender, Agriculture and Rural Development, and research on gender-responsive, inclusive extension.", href: "/programmes/research-innovation", cta: "Research areas", image: "/field/gallery/2026-11-06_lai-et-training-practical_03.webp" } },
+  { n: 6, name: "Clean water and sanitation", color: "#00ADD8", size: "sm", official: "Ensure availability and sustainable management of water and sanitation for all." },
+  { n: 7, name: "Affordable and clean energy", color: "#FBB718", size: "sm", official: "Ensure access to affordable, reliable, sustainable and modern energy for all." },
+  { n: 8, name: "Decent work and economic growth", color: "#962E47", size: "md", official: "Promote sustained, inclusive and sustainable economic growth, full and productive employment and decent work for all.",
+    centre: { text: "Poultry and crop enterprises on the demonstration farm earn income for the Centre and show farmers working business models.", href: "/enterprise-demonstration", cta: "Enterprise and demonstration", image: "/field/broilers-worker.webp" } },
+  { n: 9, name: "Industry, innovation and infrastructure", color: "#F16F24", size: "sm", official: "Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation." },
+  { n: 10, name: "Reduced inequalities", color: "#DF1C84", size: "sm", official: "Reduce inequality within and among countries." },
+  { n: 11, name: "Sustainable cities and communities", color: "#F79C27", size: "sm", official: "Make cities and human settlements inclusive, safe, resilient and sustainable." },
+  { n: 12, name: "Responsible consumption and production", color: "#CD8C2E", size: "sm", official: "Ensure sustainable consumption and production patterns." },
+  { n: 13, name: "Climate action", color: "#4E7A47", size: "md", official: "Take urgent action to combat climate change and its impacts.",
+    centre: { text: "Research on climate-smart agriculture, and a postgraduate programme in Climate Change and Sustainable Food Security.", href: "/programmes/research-innovation", cta: "Research areas", image: "/field/farm-to-greenhouse.webp" } },
+  { n: 14, name: "Life below water", color: "#007CBA", size: "sm", official: "Conserve and sustainably use the oceans, seas and marine resources for sustainable development." },
+  { n: 15, name: "Life on land", color: "#3EAE4A", size: "md", official: "Protect, restore and promote sustainable use of terrestrial ecosystems, sustainably manage forests, combat desertification, and halt and reverse land degradation and halt biodiversity loss.",
+    centre: { text: "Soil health and regenerative practices in our training, and climate-smart, regenerative farming brought into curricula with Sasakawa Africa Association.", href: "/training-capacity-building", cta: "Training and capacity building", image: "/field/farm-tilled.webp" } },
+  { n: 16, name: "Peace, justice and strong institutions", color: "#00578C", size: "sm", official: "Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels." },
+  { n: 17, name: "Partnerships for the goals", color: "#27426D", size: "sm", official: "Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development.",
+    centre: { text: "Working with U.S. Livestock Genetics Export, Reproduction Specialty Group, Kansas State University, Plateau State Government, Sasakawa Africa Association and GIZ.", href: "/partnerships", cta: "Our partners", image: "/field/gallery/2025-10-14_uslge-rsg-vet-hospital_01.webp" } },
 ];
 
+/*
+ * Square cells, no gaps. Phones: 5 columns x 10 rows. Tablet and up:
+ * 10 x 5, with the detail panel beside it on large screens (4 more columns
+ * of the same cell size, so every tile stays square).
+ */
+const LAYOUT = `
+.sdg-grid{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(10,1fr);aspect-ratio:1/2;grid-template-areas:
+"g2 g2 g2 g2 g3" "g2 g2 g2 g2 g6" "g2 g2 g2 g2 g7" "g2 g2 g2 g2 g9"
+"g1 g1 g4 g4 g10" "g1 g1 g4 g4 g11" "g5 g5 g8 g8 g12" "g5 g5 g8 g8 g14"
+"g13 g13 g15 g15 g16" "g13 g13 g15 g15 g17"}
+@media(min-width:768px){.sdg-grid{grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(5,1fr);aspect-ratio:2/1;grid-template-areas:
+"g2 g2 g2 g2 g1 g1 g4 g4 g5 g5" "g2 g2 g2 g2 g1 g1 g4 g4 g5 g5"
+"g2 g2 g2 g2 g8 g8 g13 g13 g15 g15" "g2 g2 g2 g2 g8 g8 g13 g13 g15 g15"
+"g3 g6 g7 g9 g10 g11 g12 g14 g16 g17"}}`;
+
 /**
- * The goals the Centre contributes to, as a mosaic of SDG tiles. Pointing at,
- * focusing or tapping a tile fades the others and shows the Centre's part in
- * that goal beside the grid.
+ * The 17 Sustainable Development Goals as a mosaic of their official icons,
+ * after fao.org. Pointing at, focusing or tapping a goal fades the others
+ * and shows, beside the grid, what the Centre does towards it (or, for goals
+ * outside its work, the goal as the United Nations words it).
  */
 export function SdgMosaic() {
-  const [active, setActive] = useState(2);
-  const g = GOALS.find((x) => x.n === active)!;
+  const [active, setActive] = useState<number | null>(null);
+  const g = GOALS.find((x) => x.n === active) ?? null;
   const panel = useRef<HTMLDivElement>(null);
-  // On a phone the panel sits above the tiles: bring it into view after a tap.
+
   const pick = (n: number) => {
-    setActive(n);
+    setActive((cur) => (cur === n ? null : n));
     if (window.matchMedia("(max-width: 1023px)").matches) {
       const r = panel.current?.getBoundingClientRect();
       if (r && r.top < 0) panel.current!.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -80,76 +80,111 @@ export function SdgMosaic() {
   };
 
   return (
-    <div className="grid gap-4 lg:grid-cols-12">
-      {/* Detail panel */}
-      <div
-        ref={panel}
-        className="relative isolate flex min-h-[22rem] scroll-mt-24 flex-col justify-end overflow-hidden rounded-[20px] p-7 text-white lg:col-span-4 lg:min-h-0"
-        aria-live="polite"
-      >
-        {GOALS.map((x) => (
-          <Image
-            key={x.n}
-            src={x.image}
-            alt=""
-            fill
-            sizes="(min-width:1024px) 33vw, 100vw"
-            className={`-z-20 object-cover transition-opacity duration-300 ${x.n === active ? "opacity-100" : "opacity-0"}`}
-          />
-        ))}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-85 mix-blend-multiply transition-colors duration-300" style={{ background: g.color }} />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-        <p className="text-[0.85rem] font-semibold text-white/85">Goal {g.n}</p>
-        <h3 className="mt-1 font-display text-[1.7rem] font-bold leading-tight tracking-[-0.02em]">{g.name}</h3>
-        <p className="mt-3 text-[0.98rem] leading-relaxed text-white/90">{g.text}</p>
-        <Link
-          href={g.href}
-          className="group mt-6 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-[0.9rem] font-semibold text-ink transition-transform duration-150 hover:-translate-y-px active:translate-y-px active:scale-[.985]"
+    <div>
+      <style>{LAYOUT}</style>
+      <div className="grid lg:grid-cols-[4fr_10fr]" onMouseLeave={() => setActive(null)}>
+        {/* Detail panel */}
+        <div
+          ref={panel}
+          aria-live="polite"
+          className="relative isolate flex min-h-[20rem] scroll-mt-32 flex-col justify-end overflow-hidden p-6 text-white transition-colors duration-300 sm:p-8"
+          style={{ background: g ? g.color : "#3d4a43" }}
         >
-          {g.cta}
-          <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-150 group-hover:-translate-y-px group-hover:translate-x-px" />
-        </Link>
-      </div>
-
-      <style>{`.sdg-grid{grid-template-areas:"g2 g2" "g2 g2" "g1 g4" "g5 g8" "g13 g13" "g15 g17"}@media(min-width:640px){.sdg-grid{grid-template-areas:"g2 g2 g1 g4" "g2 g2 g5 g8" "g13 g13 g15 g17"}}`}</style>
-      {/* Tiles */}
-      <div
-        className="sdg-grid grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:col-span-8"
-        role="group"
-        aria-label="Sustainable Development Goals the Centre contributes to"
-      >
-        {GOALS.map((x) => {
-          const on = x.n === active;
-          const big = x.n === 2;
-          return (
-            <button
+          {GOALS.filter((x) => x.centre).map((x) => (
+            <Image
               key={x.n}
-              type="button"
-              aria-pressed={on}
-              onPointerEnter={(e) => e.pointerType === "mouse" && setActive(x.n)}
-              onFocus={() => setActive(x.n)}
-              onClick={() => pick(x.n)}
-              style={{ gridArea: x.area, background: x.color }}
-              className={`relative flex min-h-[7.5rem] flex-col items-start rounded-[10px] p-3.5 text-left text-white transition-[opacity,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:min-h-[8.5rem] ${
-                on ? "opacity-100" : "opacity-70 saturate-[.85] hover:opacity-90"
-              } ${big ? "min-h-[15rem] p-6 sm:min-h-0" : ""}`}
-            >
-              <span className={`font-display font-bold leading-none tracking-[-0.03em] ${big ? "text-[5rem]" : "text-[2.1rem]"}`}>{x.n}</span>
-              <span className={`mt-2 font-display font-bold uppercase leading-[1.05] tracking-[0.01em] ${big ? "text-[1.6rem]" : "text-[0.82rem]"}`}>
-                {x.name}
-              </span>
-              {on && (
-                <span aria-hidden="true" className="absolute bottom-0 right-0 grid size-7 place-items-center rounded-br-[10px] rounded-tl-[10px] bg-white/95 text-[1rem] font-bold" style={{ color: x.color }}>
-                  +
-                </span>
+              src={x.centre!.image}
+              alt=""
+              fill
+              sizes="(min-width:1024px) 33vw, 100vw"
+              className={`-z-20 object-cover transition-opacity duration-300 ${x.n === active ? "opacity-100" : "opacity-0"}`}
+            />
+          ))}
+          {g?.centre && (
+            <>
+              <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-80 mix-blend-multiply" style={{ background: g.color }} />
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+            </>
+          )}
+
+          {g ? (
+            <>
+              <p className="kicker text-white/85">Goal {g.n}</p>
+              <h3 className="mt-1.5 text-[1.5rem] font-light leading-tight">{g.name}</h3>
+              <p className="mt-2 text-[0.8125rem] italic leading-snug text-white/80">{g.official}</p>
+              {g.centre ? (
+                <>
+                  <p className="mt-4 border-t border-white/30 pt-4 text-[0.9375rem] leading-relaxed">{g.centre.text}</p>
+                  <Link
+                    href={g.centre.href}
+                    className="mt-5 inline-flex w-fit items-center gap-2 rounded-[3px] bg-white px-4 py-2.5 text-[0.875rem] font-semibold text-ink transition-colors hover:bg-mist"
+                  >
+                    {g.centre.cta}
+                    <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
+                </>
+              ) : (
+                <a
+                  href={`https://sdgs.un.org/goals/goal${g.n}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-fit items-center gap-1.5 border-b border-white/60 pb-0.5 text-[0.875rem] font-semibold hover:border-white"
+                >
+                  Goal {g.n} at the United Nations
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                </a>
               )}
-            </button>
-          );
-        })}
+            </>
+          ) : (
+            <>
+              <p className="text-[1.375rem] font-light leading-snug">Point at or select a goal to see how the Centre contributes to it.</p>
+              <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/80">
+                Ending hunger sits at the centre of the 2030 Agenda. Our research, training and enterprise work towards Goal 2 and
+                the goals around it.
+              </p>
+            </>
+          )}
+        </div>
+
+        {/* Tiles */}
+        <div className="sdg-grid grid" role="group" aria-label="The 17 Sustainable Development Goals">
+          {GOALS.map((x) => {
+            const on = x.n === active;
+            return (
+              <button
+                key={x.n}
+                type="button"
+                aria-pressed={on}
+                aria-label={`Goal ${x.n}: ${x.name}`}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setActive(x.n)}
+                onFocus={() => setActive(x.n)}
+                onClick={() => pick(x.n)}
+                style={{ gridArea: `g${x.n}`, background: x.color }}
+                className={`relative block overflow-hidden transition-opacity duration-200 focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white ${
+                  active === null || on ? "opacity-100" : "opacity-30"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized icons, kept out of the image optimiser */}
+                <img src={`/sdg/goal-${String(x.n).padStart(2, "0")}.webp`} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full" />
+                {on && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute bottom-0 right-0 grid place-items-end bg-white ${x.size === "sm" ? "size-5" : "size-9"}`}
+                    style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
+                  >
+                    <span className={`font-bold leading-none ${x.size === "sm" ? "p-0.5 text-[0.65rem]" : "p-1 text-[1rem]"}`} style={{ color: x.color }}>
+                      +
+                    </span>
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
-      <p className="text-[0.78rem] text-stone lg:col-span-12">
-        The Sustainable Development Goals are those of the United Nations. Their colours are used here for information and do not
-        imply endorsement by the United Nations.
+      <p className="mt-4 max-w-4xl text-[0.75rem] leading-relaxed text-stone">
+        The content of this website has not been approved by the United Nations and does not reflect the views of the United Nations or
+        its officials or Member States. Sustainable Development Goal icons: United Nations.
       </p>
     </div>
   );

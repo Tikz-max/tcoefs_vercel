@@ -60,12 +60,12 @@ export default function Gallery({
   const current = open !== null ? list[open] : null;
 
   return (
-    <section aria-labelledby={id} className={`${tone === "mist" ? "bg-mist" : "bg-paper"} py-24 sm:py-32`}>
+    <section aria-labelledby={id} className={`${tone === "mist" ? "bg-mist" : "bg-paper"} py-16 sm:py-20`}>
       <div className="shell">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[0.95rem] font-medium text-pine">{kicker ?? `${pool.length} photographs, 2025 to 2026`}</p>
-            <h2 id={id} className="display mt-3 text-[clamp(2.25rem,4.8vw,4.25rem)] text-ink">{title}</h2>
+            <p className="kicker text-stone">{kicker ?? `${pool.length} photographs, 2025 to 2026`}</p>
+            <h2 id={id} className="display mt-3 text-[clamp(1.75rem,2.6vw,2.25rem)] text-ink">{title}</h2>
           </div>
           {filters && options.length > 2 && (
           <div role="tablist" aria-label="Filter photographs" className="flex flex-wrap gap-2">
@@ -78,7 +78,7 @@ export default function Gallery({
                   setTheme(t);
                   setShown(page);
                 }}
-                className={`h-10 rounded-full px-4 text-[0.9rem] font-medium transition-colors ${theme === t ? "bg-forest text-white" : tone === "mist" ? "bg-white text-ink hover:bg-[#e7ebe4]" : "bg-mist text-ink hover:bg-[#e7ebe4]"}`}
+                className={`h-10 rounded-[3px] px-4 text-[0.9rem] font-medium transition-colors ${theme === t ? "bg-forest text-white" : tone === "mist" ? "bg-white text-ink hover:bg-[#e7ebe4]" : "bg-mist text-ink hover:bg-[#e7ebe4]"}`}
               >
                 {t}
               </button>
@@ -102,7 +102,7 @@ export default function Gallery({
                 <button
                   type="button"
                   onClick={() => setOpen(i)}
-                  className="group relative block w-full overflow-hidden rounded-[20px] bg-[#dfe3dc] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+                  className="group relative block w-full overflow-hidden rounded-[2px] bg-[#dfe3dc] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
                   aria-label={`Open photograph: ${p.alt} (${p.event}, ${p.date})`}
                 >
                   <Image
@@ -130,7 +130,7 @@ export default function Gallery({
             <button
               type="button"
               onClick={() => setShown((s) => s + page)}
-              className="inline-flex h-12 items-center rounded-full border border-ink/20 bg-white px-7 text-[0.975rem] font-semibold text-ink hover:border-ink"
+              className="inline-flex h-12 items-center rounded-[3px] border border-ink/20 bg-white px-7 text-[0.975rem] font-semibold text-ink hover:border-ink"
             >
               Show more photographs ({list.length - shown} more)
             </button>
@@ -179,7 +179,7 @@ export default function Gallery({
             )}
             {current && (
               <div className="mx-auto mt-4 max-w-3xl text-center">
-                <p className="font-display text-[1.15rem] font-bold">{current.event}</p>
+                <p className="font-display text-[1.15rem] font-semibold">{current.event}</p>
                 <p className="mt-1 text-[0.95rem] text-white/70">
                   {current.alt} {current.date}.
                 </p>

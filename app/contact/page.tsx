@@ -82,7 +82,7 @@ export default function ContactPage() {
                           j === 0 && lines.length === 1
                             ? "break-words text-[1.125rem] font-semibold leading-snug text-ink"
                             : j === 0
-                              ? "font-display text-[1.15rem] leading-snug tracking-[-0.01em] text-ink"
+                              ? "font-display text-[1.15rem] leading-snug text-ink"
                               : "mt-1 text-[0.9375rem] text-stone"
                         }
                       >
@@ -127,13 +127,13 @@ export default function ContactPage() {
                   <div className="mt-10 space-y-2">
                     <a
                       href={`mailto:${site.email}`}
-                      className="group block font-display text-[1.5rem] tracking-[-0.01em] text-ink"
+                      className="group block font-display text-[1.5rem] text-ink"
                     >
                       <span className="link-draw pb-0.5">{site.email}</span>
                     </a>
                     <a
                       href={site.phoneHref}
-                      className="group block font-display text-[1.5rem] tracking-[-0.01em] text-ink"
+                      className="group block font-display text-[1.5rem] text-ink"
                     >
                       <span className="link-draw pb-0.5">{site.phone}</span>
                     </a>
@@ -142,7 +142,7 @@ export default function ContactPage() {
               </div>
             </div>
             <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-              <div className="rounded-[24px] bg-white p-8 ring-1 ring-ink/10 sm:p-12">
+              <div className="rounded-[2px] bg-white p-8 ring-1 ring-ink/10 sm:p-12">
                 <EnquiryForm
                   id="contact"
                   submitLabel="Send message"
@@ -250,7 +250,7 @@ export default function ContactPage() {
             lede="University of Jos, Naraguta Campus, Plateau State, Nigeria."
           />
           <Reveal className="mt-14">
-            <div className="overflow-hidden rounded-[24px] ring-1 ring-ink/10">
+            <div className="overflow-hidden rounded-[2px] ring-1 ring-ink/10">
               <iframe
                 src="https://maps.google.com/maps?q=9.964017,8.880296&z=16&output=embed&hl=en"
                 className="block h-[26rem] w-full border-0 grayscale-[35%] sm:h-[32rem]"

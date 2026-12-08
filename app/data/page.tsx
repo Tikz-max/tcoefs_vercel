@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
 import { ButtonLink, Section, SectionHeader } from "@/components/site/ui";
 import { CtaPanel } from "@/components/site/blocks";
-import { HeadlineStats } from "@/components/data/headline-stats";
+import { StatTiles } from "@/components/data/stat-tiles";
 import { LineChart } from "@/components/data/line-chart";
 import { AREAS, formatValue, getFoodSecurity, latest, suffix } from "@/lib/data/food-security";
 import { pageMeta } from "@/lib/seo";
@@ -76,26 +76,26 @@ export default async function DataPage() {
             lede={headline}
           />
           <div className="mt-12">
-            <HeadlineStats indicators={indicators} ids={["SN.ITK.DEFC.ZS", "SN.ITK.MSFI.ZS", "NV.AGR.TOTL.ZS", "SL.AGR.EMPL.ZS"]} />
+            <StatTiles indicators={indicators} ids={["SN.ITK.DEFC.ZS", "SN.ITK.MSFI.ZS", "NV.AGR.TOTL.ZS", "SL.AGR.EMPL.ZS"]} />
           </div>
         </Section>
 
         <Section tone="mist">
-          <SectionHeader eyebrow="Over time" index="02" title="Seven measures, *since 2000.*" lede="Hover or tap a chart to read any year, or open its table." />
+          <SectionHeader eyebrow="Over time" index="02" title="Seven measures, *since 2000.*" lede="Point at or tap a chart to read any year, or open its table." />
           <div className="mt-12 grid gap-5 lg:grid-cols-2">
             {indicators.map((ind) => {
               const ng = latest(ind.series.NGA);
               const series = AREAS.filter((a) => ind.series[a.key]?.length).map((a) => ({ ...a, points: ind.series[a.key]! }));
               return (
-                <article key={ind.id} id={ind.id.toLowerCase().replace(/\./g, "-")} className="flex flex-col rounded-[20px] bg-white p-6 sm:p-7">
+                <article key={ind.id} id={ind.id.toLowerCase().replace(/\./g, "-")} className="flex scroll-mt-32 flex-col border border-line bg-white p-6 sm:p-7">
                   <div className="flex items-start justify-between gap-6">
                     <div>
-                      <h3 className="font-display text-[1.35rem] font-bold tracking-[-0.02em] text-ink">{ind.title}</h3>
+                      <h3 className="text-[1.375rem] font-light text-ink">{ind.title}</h3>
                       <p className="mt-1 max-w-[46ch] text-[0.9rem] text-stone">{ind.what}</p>
                     </div>
                     {ng && (
                       <div className="shrink-0 text-right">
-                        <p className="font-display text-[2rem] font-bold leading-none tracking-[-0.03em] text-ink tabular-nums">
+                        <p className="text-[2.25rem] font-light leading-none text-ink tabular-nums">
                           {formatValue(ng[1], ind.format)}
                           <span className="text-[0.6em]">{suffix(ind.format)}</span>
                         </p>

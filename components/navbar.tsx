@@ -11,19 +11,26 @@ import { SiteSearch } from "@/components/site/site-search";
 
 export { Navbar };
 
-function Brand({ light = false }: { light?: boolean }) {
+function Brand() {
   return (
-    <Link href="/" aria-label="TCoEFS, University of Jos: home" className="flex shrink-0 items-center gap-3">
-      <span className="grid size-11 place-items-center rounded-full bg-white p-1 shadow-[0_0_0_1px_rgb(12_31_22_/_0.08)]">
+    <Link href="/" aria-label="TCoEFS, University of Jos: home" className="flex min-w-0 shrink items-center gap-3">
+      <span className="grid size-12 shrink-0 place-items-center">
         <Image src="/brand/tcoefs-logo.png" alt="" width={104} height={90} priority className="h-auto w-full" />
       </span>
-      <span className="flex flex-col leading-[1.15]">
-        <span className={`font-display text-[1.125rem] font-bold tracking-[-0.02em] ${light ? "text-white" : "text-ink"}`}>
-          TCoEFS
+      <span className="flex min-w-0 flex-col leading-[1.2]">
+        <span className="text-[0.95rem] font-semibold text-pine sm:hidden">TCoEFS</span>
+        <span className="hidden text-[0.95rem] font-semibold text-pine sm:block">
+          TETFund Centre of Excellence
+          <br />
+          in Food Security
         </span>
-        <span className={`hidden text-[0.75rem] leading-tight sm:block ${light ? "text-white/75" : "text-stone"}`}>
-          University of Jos
-        </span>
+        <span className="text-[0.75rem] text-stone sm:hidden">University of Jos</span>
+      </span>
+      <span aria-hidden="true" className="ml-1 hidden h-9 w-px bg-line md:block" />
+      <span className="hidden text-[0.8rem] leading-tight text-stone md:block">
+        University of Jos
+        <br />
+        Plateau State, Nigeria
       </span>
     </Link>
   );
@@ -82,20 +89,18 @@ function DesktopNav({ pathname }: { pathname: string }) {
 
   const panel = navItems.find((i) => i.label === shown && i.children);
   const word =
-    "relative flex h-9 items-center gap-1 whitespace-nowrap px-3 text-[0.9375rem] font-medium transition-colors duration-150 " +
-    "before:pointer-events-none before:absolute before:inset-x-3 before:-bottom-0.5 before:h-0.5 before:origin-right before:scale-x-0 before:rounded-full before:bg-current before:transition-transform before:duration-150 before:ease-[cubic-bezier(.2,.8,.2,1)] " +
-    "hover:before:origin-left hover:before:scale-x-100 focus-visible:before:origin-left focus-visible:before:scale-x-100";
+    "relative flex h-full items-center gap-1 whitespace-nowrap px-3 text-[0.9375rem] transition-colors duration-150 " +
+    "before:pointer-events-none before:absolute before:inset-x-3 before:bottom-0 before:h-[3px] before:origin-left before:scale-x-0 before:bg-pine before:transition-transform before:duration-150 " +
+    "hover:before:scale-x-100 focus-visible:before:scale-x-100";
 
   return (
-    <div ref={rootRef} className="hidden h-full xl:flex" onMouseLeave={leave} onKeyDown={(e) => e.key === "Escape" && setOpen(null)}>
-      <nav aria-label="Primary" className="flex h-full items-center">
+    <div ref={rootRef} className="hidden h-full lg:block" onMouseLeave={leave} onKeyDown={(e) => e.key === "Escape" && setOpen(null)}>
+      <nav aria-label="Primary" className="shell flex h-full items-stretch justify-between">
         {navItems.map((item) => {
           const active = isActive(item, pathname);
           const on = open === item.label;
-          const cls = `${word} ${on ? "text-ink before:origin-left before:scale-x-100" : active ? "text-ink" : "text-ink/75 hover:text-ink"}`;
-          const current = active && (
-            <span aria-hidden="true" className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-pine" />
-          );
+          const cls = `${word} ${on ? "bg-white text-ink before:scale-x-100" : active ? "font-semibold text-ink" : "text-ink/80 hover:text-ink"}`;
+          const current = active && <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-[3px] bg-pine" />;
           if (!item.children) {
             return (
               <Link key={item.label} href={item.href!} aria-current={active ? "page" : undefined} className={cls} onMouseEnter={() => intend(null)}>
@@ -133,7 +138,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
         {panel && (
           <div className="shell grid grid-cols-12 gap-10 py-8">
             <div className="col-span-3">
-              <p className="font-display text-[1.375rem] font-medium leading-tight tracking-[-0.02em]">{panel.label}</p>
+              <p className="text-[1.5rem] font-light leading-tight text-ink">{panel.label}</p>
               {panel.intro && <p className="mt-2 line-clamp-3 text-[0.9rem] leading-relaxed text-stone">{panel.intro}</p>}
               {panel.href && (
                 <Link href={panel.href} className="link-draw mt-4 inline-block pb-0.5 text-[0.9rem] font-semibold text-pine">
@@ -170,7 +175,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
             </ul>
             {panel.feature && (
               <Link href={panel.feature.href} className="group col-span-3 block">
-                <span className="relative block aspect-[16/9] overflow-hidden rounded-[14px] bg-mist">
+                <span className="relative block aspect-[16/9] overflow-hidden rounded-[2px] bg-mist">
                   <Image
                     src={panel.feature.image}
                     alt={panel.feature.alt}
@@ -203,7 +208,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
         <button
           type="button"
           aria-label="Open menu"
-          className="grid size-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors duration-150 hover:bg-mist"
+          className="grid size-11 place-items-center rounded-[3px] border border-ink/15 text-ink transition-colors duration-150 hover:bg-mist"
         >
           <Menu className="size-5" />
         </button>
@@ -217,7 +222,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
           <div className="flex h-[4.5rem] shrink-0 items-center justify-between border-b border-line px-[var(--gutter)]">
             <Dialog.Title className="font-display text-[1.0625rem] font-semibold text-ink">TCoEFS</Dialog.Title>
             <Dialog.Close asChild>
-              <button type="button" aria-label="Close menu" className="grid size-11 place-items-center rounded-full border border-ink/15 text-ink">
+              <button type="button" aria-label="Close menu" className="grid size-11 place-items-center rounded-[3px] border border-ink/15 text-ink">
                 <X className="size-5" />
               </button>
             </Dialog.Close>
@@ -233,7 +238,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
                         type="button"
                         aria-expanded={expanded === item.label}
                         onClick={() => setExpanded((v) => (v === item.label ? null : item.label))}
-                        className="flex min-h-14 w-full items-center justify-between text-left font-display text-[1.25rem] font-medium text-ink"
+                        className="flex min-h-14 w-full items-center justify-between text-left text-[1.125rem] text-ink"
                       >
                         {item.label}
                         <Plus className={`size-5 transition-transform ${expanded === item.label ? "rotate-45" : ""}`} />
@@ -264,7 +269,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
                     <Link
                       href={item.href!}
                       onClick={() => setOpen(false)}
-                      className={`flex min-h-14 items-center font-display text-[1.25rem] font-medium ${pathname === item.href ? "text-pine" : "text-ink"}`}
+                      className={`flex min-h-14 items-center text-[1.125rem] ${pathname === item.href ? "text-pine" : "text-ink"}`}
                     >
                       {item.label}
                     </Link>
@@ -275,7 +280,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-6 flex h-12 items-center justify-center rounded-full bg-forest text-[1rem] font-semibold text-white"
+              className="mt-6 flex h-12 items-center justify-center rounded-[3px] bg-pine text-[1rem] font-semibold text-white"
             >
               Contact the Centre
             </Link>
@@ -300,36 +305,32 @@ function MobileMenu({ pathname }: { pathname: string }) {
 
 export default function Navbar() {
   const pathname = usePathname();
-  // The homepage hero runs under the bar, so the bar is fixed there and
-  // sticky elsewhere. Either way it is one opaque bar with a hairline under
-  // it, the same at every scroll depth.
-  const overlay = pathname === "/";
 
   return (
-    <header className={`${overlay ? "fixed inset-x-0" : "sticky"} top-0 z-50 border-b border-line bg-white text-ink`}>
+    <header className="sticky top-0 z-50 border-b border-line bg-white text-ink">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[60] focus:rounded focus:bg-pine focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to main content
       </a>
-      <div className="relative">
-        <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
-          <Brand />
-          <DesktopNav pathname={pathname} />
-          <div className="flex items-center gap-3">
-            <SiteSearch />
-            <Link
-              href="/partnerships"
-              className="hidden h-11 items-center whitespace-nowrap rounded-full bg-forest px-5 text-[0.9375rem] font-semibold text-white transition-[background-color,transform] duration-150 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-px hover:bg-ink active:translate-y-px active:scale-[.985] active:duration-[90ms] sm:inline-flex"
-            >
-              Partner with us
-            </Link>
-            <div className="xl:hidden">
-              <MobileMenu pathname={pathname} />
-            </div>
+      <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
+        <Brand />
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <SiteSearch />
+          <Link
+            href="/partnerships"
+            className="hidden h-10 items-center whitespace-nowrap rounded-[3px] bg-pine px-4 text-[0.9rem] font-semibold text-white transition-colors duration-150 hover:bg-leaf sm:inline-flex"
+          >
+            Partner with us
+          </Link>
+          <div className="lg:hidden">
+            <MobileMenu pathname={pathname} />
           </div>
         </div>
+      </div>
+      <div className="relative hidden h-11 border-t border-line bg-mist lg:block">
+        <DesktopNav pathname={pathname} />
       </div>
     </header>
   );

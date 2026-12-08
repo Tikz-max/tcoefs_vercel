@@ -43,7 +43,7 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="The Centre at work"
-      className="relative isolate h-[100svh] min-h-[38rem] overflow-hidden bg-forest text-white"
+      className="relative isolate h-[clamp(30rem,70svh,40rem)] overflow-hidden bg-forest text-white"
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(1);
         if (e.key === "ArrowLeft") go(-1);
@@ -76,8 +76,8 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
         </div>
       ))}
       <style>{`@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[62%] bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-black/45 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/35 to-black/5" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
 
       {/* Previous / next (large screens: at the sides; phones: swipe or the controls below) */}
       {n > 1 && (
@@ -86,7 +86,7 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
             type="button"
             onClick={() => go(-1)}
             aria-label="Previous photograph"
-            className="absolute left-4 top-1/2 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/20 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-ink lg:grid xl:left-8"
+            className="absolute left-4 top-1/2 hidden size-12 -translate-y-1/2 place-items-center rounded-[3px] border border-white/25 bg-black/20 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-ink lg:grid xl:left-8"
           >
             <ChevronLeft className="size-6" />
           </button>
@@ -94,7 +94,7 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
             type="button"
             onClick={() => go(1)}
             aria-label="Next photograph"
-            className="absolute right-4 top-1/2 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/20 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-ink lg:grid xl:right-8"
+            className="absolute right-4 top-1/2 hidden size-12 -translate-y-1/2 place-items-center rounded-[3px] border border-white/25 bg-black/20 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-ink lg:grid xl:right-8"
           >
             <ChevronRight className="size-6" />
           </button>
@@ -102,7 +102,7 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
       )}
 
       <div
-        className="shell flex h-full flex-col justify-end pb-24"
+        className="shell flex h-full flex-col justify-end pb-12 sm:pb-14"
         onMouseEnter={() => setHolding(true)}
         onMouseLeave={() => setHolding(false)}
         onFocusCapture={() => setHolding(true)}
@@ -110,21 +110,21 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
       >
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="text-[0.875rem] font-medium text-lime">
+            <p className="kicker text-white/85">
               TETFund Centre of Excellence in Food Security, University of Jos
             </p>
             <Kinetic
               text="Where Nigeria's next harvest is researched"
-              className="mt-3 max-w-2xl text-[clamp(2.1rem,4.4vw,4.1rem)] font-bold leading-[1] tracking-[-0.04em] [text-shadow:0_2px_24px_rgb(0_0_0_/_0.35)]"
+              className="mt-3 max-w-2xl text-[clamp(2rem,3.4vw,2.875rem)] font-light leading-[1.18] [text-shadow:0_1px_16px_rgb(0_0_0_/_0.3)]"
             />
             <p className="mt-4 max-w-lg text-[1rem] leading-relaxed text-white/85">
               Research, training and enterprise on the Jos Plateau.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="#our-work" className="inline-flex h-11 items-center rounded-full bg-lime px-6 text-[0.95rem] font-semibold text-ink transition-transform hover:-translate-y-0.5">
+              <Link href="#our-work" className="inline-flex h-11 items-center rounded-[3px] bg-white px-5 text-[0.95rem] font-semibold text-ink transition-colors hover:bg-mist">
                 See our work
               </Link>
-              <Link href="/programmes/postgraduate" className="inline-flex h-11 items-center rounded-full border border-white/40 bg-black/10 px-6 text-[0.95rem] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10">
+              <Link href="/programmes/postgraduate" className="inline-flex h-11 items-center rounded-[3px] border border-white/60 px-5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-white hover:text-ink">
                 Study with us
               </Link>
             </div>
@@ -137,7 +137,7 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
             </p>
             {n > 1 && (
               <div className="mt-3 flex items-center gap-3 lg:justify-end">
-                <span className="font-display text-[0.95rem] font-bold tabular-nums text-white">
+                <span className="font-display text-[0.95rem] font-semibold tabular-nums text-white">
                   {pad(current + 1)} <span className="text-white/45">/ {pad(n)}</span>
                 </span>
                 <span className="flex flex-1 gap-1.5 lg:max-w-[16rem]" role="group" aria-label="Choose a photograph">
@@ -155,7 +155,7 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
                         {i === current && (
                           <span
                             key={`${current}-${running}`}
-                            className="absolute inset-0 origin-left bg-lime"
+                            className="absolute inset-0 origin-left bg-white"
                             style={running ? { animation: `fill ${INTERVAL}ms linear forwards` } : undefined}
                           />
                         )}
@@ -164,17 +164,17 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
                   ))}
                 </span>
                 <span className="flex gap-1.5">
-                  <button type="button" onClick={() => go(-1)} aria-label="Previous photograph" className="grid size-10 place-items-center rounded-full border border-white/25 hover:bg-white/10 lg:hidden">
+                  <button type="button" onClick={() => go(-1)} aria-label="Previous photograph" className="grid size-10 place-items-center rounded-[3px] border border-white/25 hover:bg-white/10 lg:hidden">
                     <ChevronLeft className="size-5" />
                   </button>
-                  <button type="button" onClick={() => go(1)} aria-label="Next photograph" className="grid size-10 place-items-center rounded-full border border-white/25 hover:bg-white/10 lg:hidden">
+                  <button type="button" onClick={() => go(1)} aria-label="Next photograph" className="grid size-10 place-items-center rounded-[3px] border border-white/25 hover:bg-white/10 lg:hidden">
                     <ChevronRight className="size-5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setStopped((v) => !v)}
                     aria-label={stopped ? "Play slideshow" : "Pause slideshow"}
-                    className="grid size-10 place-items-center rounded-full border border-white/25 hover:bg-white/10"
+                    className="grid size-10 place-items-center rounded-[3px] border border-white/25 hover:bg-white/10"
                   >
                     {stopped ? <Play className="ml-0.5 size-4" /> : <Pause className="size-4" />}
                   </button>

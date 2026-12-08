@@ -21,16 +21,16 @@ function CiteBox({ p }: { p: PublicationRecord }) {
     }
   };
   return (
-    <div className="mt-4 rounded-2xl bg-mist p-4">
+    <div className="mt-4 rounded-[2px] bg-mist p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div role="tablist" aria-label="Citation format" className="flex gap-1">
           {(["apa", "bibtex"] as const).map((f) => (
-            <button key={f} role="tab" aria-selected={format === f} onClick={() => setFormat(f)} className={`rounded-full px-3 py-1 text-[0.8rem] font-semibold ${format === f ? "bg-forest text-white" : "text-stone hover:text-ink"}`}>
+            <button key={f} role="tab" aria-selected={format === f} onClick={() => setFormat(f)} className={`rounded-[3px] px-3 py-1 text-[0.8rem] font-semibold ${format === f ? "bg-forest text-white" : "text-stone hover:text-ink"}`}>
               {f === "apa" ? "APA" : "BibTeX"}
             </button>
           ))}
         </div>
-        <button onClick={copy} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[0.8rem] font-semibold text-ink">
+        <button onClick={copy} className="inline-flex items-center gap-1.5 rounded-[3px] bg-white px-3 py-1.5 text-[0.8rem] font-semibold text-ink">
           {copied ? <Check className="size-3.5 text-pine" /> : <Copy className="size-3.5" />} {copied ? "Copied" : "Copy"}
         </button>
       </div>
@@ -70,7 +70,7 @@ export function PublicationList({ items, people, fixedMember, pages = {} }: { it
     return terms.every((t) => hay.includes(t));
   });
 
-  const select = "h-11 rounded-full border border-ink/15 bg-white px-4 text-[0.9rem] text-ink focus:border-pine focus:outline-none";
+  const select = "h-11 rounded-[3px] border border-ink/15 bg-white px-4 text-[0.9rem] text-ink focus:border-pine focus:outline-none";
 
   return (
     <div>
@@ -118,20 +118,20 @@ export function PublicationList({ items, people, fixedMember, pages = {} }: { it
           return (
             <li key={p.id} className="space-y-3">
               {showYear && (
-                <h3 className={`flex items-baseline gap-3 font-display text-[1.6rem] font-bold tracking-[-0.02em] text-ink ${idx === 0 ? "" : "pt-8"}`}>
+                <h3 className={`flex items-baseline gap-3 font-display text-[1.6rem] font-semibold text-ink ${idx === 0 ? "" : "pt-8"}`}>
                   {p.year ?? "Undated"}
                   <span className="text-[0.95rem] font-medium text-stone">
                     {shown.filter((x) => x.year === p.year).length} {shown.filter((x) => x.year === p.year).length === 1 ? "record" : "records"}
                   </span>
                 </h3>
               )}
-            <div className="rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-7">
+            <div className="rounded-[2px] border border-black/[0.06] bg-white p-6 sm:p-7">
               <div className="flex flex-wrap items-center gap-2 text-[0.8rem]">
-                <span className="rounded-full bg-mist px-2.5 py-1 font-semibold text-pine">{p.article_type ?? p.type}</span>
+                <span className="rounded-[3px] bg-mist px-2.5 py-1 font-semibold text-pine">{p.article_type ?? p.type}</span>
                 {p.year && <span className="font-semibold text-stone">{p.year}</span>}
-                {p.pdf_url && <span className="rounded-full bg-lime px-2.5 py-1 font-semibold text-ink">Open access</span>}
+                {p.pdf_url && <span className="rounded-[3px] bg-lime px-2.5 py-1 font-semibold text-ink">Open access</span>}
               </div>
-              <h3 className="mt-3 font-display text-[1.25rem] font-bold leading-snug tracking-[-0.02em] text-ink">
+              <h3 className="mt-3 font-display text-[1.25rem] font-semibold leading-snug text-ink">
                 {page ? (
                   <Link href={`/publications/${page}`} className="hover:text-pine">{p.title}</Link>
                 ) : link ? (
@@ -160,26 +160,26 @@ export function PublicationList({ items, people, fixedMember, pages = {} }: { it
               )}
               <div className="mt-4 flex flex-wrap gap-2">
                 {page && (
-                  <Link href={`/publications/${page}`} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-forest px-3.5 text-[0.85rem] font-semibold text-white">
+                  <Link href={`/publications/${page}`} className="inline-flex h-9 items-center gap-1.5 rounded-[3px] bg-forest px-3.5 text-[0.85rem] font-semibold text-white">
                     {p.abstract ? "Abstract and details" : "Details"} <ArrowRight className="size-3.5" />
                   </Link>
                 )}
                 {p.doi && (
-                  <a href={link!} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
+                  <a href={link!} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
                     DOI {p.doi} <ExternalLink className="size-3.5" />
                   </a>
                 )}
                 {!p.doi && link && (
-                  <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
+                  <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
                     View publication <ExternalLink className="size-3.5" />
                   </a>
                 )}
                 {p.pdf_url && (
-                  <a href={p.pdf_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
+                  <a href={p.pdf_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
                     <FileText className="size-3.5" /> PDF
                   </a>
                 )}
-                <button onClick={() => setCiting((c) => (c === p.id ? null : p.id))} aria-expanded={citing === p.id} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
+                <button onClick={() => setCiting((c) => (c === p.id ? null : p.id))} aria-expanded={citing === p.id} className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
                   <Quote className="size-3.5" /> Cite
                 </button>
               </div>
@@ -189,7 +189,7 @@ export function PublicationList({ items, people, fixedMember, pages = {} }: { it
           );
         })}
       </ol>
-      {shown.length === 0 && <p className="mt-6 rounded-[24px] bg-white p-8 text-center text-stone">No records match. Try fewer words or clear a filter.</p>}
+      {shown.length === 0 && <p className="mt-6 rounded-[2px] bg-white p-8 text-center text-stone">No records match. Try fewer words or clear a filter.</p>}
     </div>
   );
 }

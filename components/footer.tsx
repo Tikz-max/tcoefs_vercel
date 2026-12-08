@@ -17,19 +17,19 @@ export function Footer() {
       {/* Work with us */}
       <div className="border-b border-white/12">
         <div className="shell grid gap-8 py-14 sm:py-16 lg:grid-cols-12 lg:items-end">
-          <h2 className="display text-[clamp(2rem,4vw,3.5rem)] lg:col-span-7">
+          <h2 className="display text-[clamp(1.75rem,2.6vw,2.25rem)] lg:col-span-7">
             Fund research, host a student, or build a programme with us.
           </h2>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             <Link
               href="/partnerships"
-              className="inline-flex h-12 items-center rounded-full bg-lime px-7 text-[0.9375rem] font-semibold text-ink transition-transform hover:-translate-y-0.5"
+              className="inline-flex h-12 items-center rounded-[3px] bg-white px-7 text-[0.9375rem] font-semibold text-ink transition-transform hover:bg-mist"
             >
               Partner with the Centre
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-12 items-center rounded-full border border-white/40 px-7 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex h-12 items-center rounded-[3px] border border-white/40 px-7 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-white/10"
             >
               Contact us
             </Link>
@@ -41,7 +41,7 @@ export function Footer() {
       <div className="border-b border-white/12">
         <div className="shell grid gap-6 py-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-[1.5rem] font-bold tracking-[-0.02em]">Stay in touch</h2>
+            <h2 className="font-display text-[1.5rem] font-semibold">Stay in touch</h2>
             <p className="mt-1 max-w-lg text-white/70">Get the Centre&apos;s newsletter and hear about trainings, webinars and events first.</p>
           </div>
           <div className="lg:col-span-6"><NewsletterSignup source="footer" /></div>

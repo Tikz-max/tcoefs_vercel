@@ -306,10 +306,10 @@ export default function PartnershipsPage() {
             {partners.map((partner) => (
               <article
                 key={partner.name}
-                className="group flex h-full flex-col rounded-[24px] bg-white p-7 ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgb(8_23_15_/_0.35)]"
+                className="group flex h-full flex-col rounded-[2px] bg-white p-7 ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgb(8_23_15_/_0.35)]"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <div className={`relative h-14 w-40 ${needsDarkTile(partner.src) ? "rounded-xl bg-forest" : ""}`}>
+                  <div className={`relative h-14 w-40 ${needsDarkTile(partner.src) ? "rounded-[2px] bg-forest" : ""}`}>
                     <Image
                       src={partner.src}
                       alt={`${partner.name} logo`}
@@ -318,7 +318,7 @@ export default function PartnershipsPage() {
                       className={needsDarkTile(partner.src) ? "object-contain p-2" : "object-contain object-left"}
                     />
                   </div>
-                  <span className="eyebrow shrink-0 rounded-full bg-mist px-3 py-1.5 text-pine">
+                  <span className="eyebrow shrink-0 rounded-[3px] bg-mist px-3 py-1.5 text-pine">
                     {partner.tag}
                   </span>
                 </div>
@@ -443,7 +443,7 @@ export default function PartnershipsPage() {
           </div>
 
           <Reveal className="mt-20">
-            <figure className="rounded-[24px] bg-mist p-9 sm:p-14">
+            <figure className="rounded-[2px] bg-mist p-9 sm:p-14">
               <blockquote className="display display-md max-w-4xl text-ink">
                 &ldquo;Every contribution, whether in equipment, expertise, or
                 funding, directly strengthens a Centre that serves farmers,
@@ -471,7 +471,7 @@ export default function PartnershipsPage() {
             <Reveal>
               <div
                 id="partnership-form"
-                className="h-full scroll-mt-28 rounded-[24px] bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
+                className="h-full scroll-mt-28 rounded-[2px] bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
               >
                 <Eyebrow className="mb-5">Form A</Eyebrow>
                 <h3 className="display display-md text-ink">
@@ -552,7 +552,7 @@ export default function PartnershipsPage() {
             <Reveal delay={0.1}>
               <div
                 id="funding-form"
-                className="h-full scroll-mt-28 rounded-[24px] bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
+                className="h-full scroll-mt-28 rounded-[2px] bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
               >
                 <Eyebrow className="mb-5">Form B</Eyebrow>
                 <h3 className="display display-md text-ink">

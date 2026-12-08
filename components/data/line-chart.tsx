@@ -175,7 +175,7 @@ export function LineChart({
         {hover != null && (
           <div
             role="status"
-            className="pointer-events-none absolute top-1 z-10 min-w-[11rem] rounded-xl border border-line bg-white px-3.5 py-2.5 text-[0.85rem] shadow-[0_12px_30px_-12px_rgba(11,42,28,0.35)]"
+            className="pointer-events-none absolute top-1 z-10 min-w-[11rem] rounded-[2px] border border-line bg-white px-3.5 py-2.5 text-[0.85rem] shadow-[0_12px_30px_-12px_rgba(11,42,28,0.35)]"
             style={hx > w / 2 ? { right: w - hx + 12 } : { left: hx + 12 }}
           >
             <p className="text-[0.78rem] font-semibold text-stone">{hover}</p>

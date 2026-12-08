@@ -3,8 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Hero from "@/components/home/hero";
-import Statement from "@/components/home/statement";
-import Glance from "@/components/home/glance";
+import Highlights from "@/components/home/highlights";
 import Spotlight from "@/components/home/spotlight";
 import PartnersField from "@/components/home/partners-field";
 import Gallery from "@/components/home/gallery";
@@ -44,12 +43,11 @@ export default async function Home() {
       <main id="main">
         <Hero slides={heroSlides} />
         <FeaturedEvent event={featured} />
-        <Statement />
-        <Glance />
+        <Highlights />
         <FoodNumbers />
         <Spotlight spotlights={stories.spotlights} />
-        <PartnersField />
         <GlobalGoals />
+        <PartnersField />
         <Gallery tone="paper" />
         <People stats={stats} />
         <FieldNotes notes={stories.news} />

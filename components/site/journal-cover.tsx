@@ -23,7 +23,7 @@ export function JournalCover({ p, size = "md" }: { p: PublicationRecord; size?: 
   const issue = [p.volume && `Vol. ${p.volume}`, p.issue && `No. ${p.issue}`].filter(Boolean).join(", ");
   return (
     <div aria-hidden="true" className={`flex h-full w-full flex-col justify-end bg-forest text-white ${pad}`}>
-      <p className={`font-display font-bold leading-[1.1] tracking-[-0.02em] ${size === "lg" ? "text-[1.5rem]" : size === "sm" ? "text-[0.95rem]" : "text-[1.2rem]"}`}>{p.venue ?? "TCoEFS"}</p>
+      <p className={`font-display font-semibold leading-[1.1] ${size === "lg" ? "text-[1.5rem]" : size === "sm" ? "text-[0.95rem]" : "text-[1.2rem]"}`}>{p.venue ?? "TCoEFS"}</p>
       <p className={`mt-2 text-lime ${size === "sm" ? "text-[0.72rem]" : "text-[0.82rem]"}`}>{[issue, p.year].filter(Boolean).join(", ")}</p>
     </div>
   );

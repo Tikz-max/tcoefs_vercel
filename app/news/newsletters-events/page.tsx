@@ -30,7 +30,7 @@ import { site } from "@/lib/site";
 
 function FeaturedCard({ newsletter }: { newsletter: Newsletter }) {
   return (
-    <article className="grain relative flex h-full flex-col overflow-hidden rounded-[24px] bg-forest p-8 text-white sm:p-12">
+    <article className="grain relative flex h-full flex-col overflow-hidden rounded-[2px] bg-forest p-8 text-white sm:p-12">
       <Contours
         seed={9}
         className="absolute -right-1/4 -top-1/4 h-[150%] w-[80%] text-white/[0.07]"
@@ -41,7 +41,7 @@ function FeaturedCard({ newsletter }: { newsletter: Newsletter }) {
           <span className="mx-3 opacity-50">/</span>
           {newsletter.date}
         </p>
-        <p className="eyebrow rounded-full border border-white/25 px-3 py-1.5">
+        <p className="eyebrow rounded-[3px] border border-white/25 px-3 py-1.5">
           {newsletter.volume}
           <span className="mx-2 opacity-50">/</span>
           {newsletter.issue}
@@ -62,7 +62,7 @@ function FeaturedCard({ newsletter }: { newsletter: Newsletter }) {
           href={getPublicUrl(newsletter.r2_key)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex h-12 items-center gap-3 rounded-full bg-lime pl-6 pr-5 text-[0.9375rem] font-medium text-ink transition-colors duration-500 hover:bg-white"
+          className="group inline-flex h-12 items-center gap-3 rounded-[3px] bg-white pl-6 pr-5 text-[0.9375rem] font-medium text-ink transition-colors duration-500 hover:bg-white"
         >
           Download PDF
           <ArrowDownToLine className="size-4 transition-transform duration-500 ease-expo group-hover:translate-y-0.5" />
@@ -86,7 +86,7 @@ async function getNextEvent(): Promise<CentreEvent | null> {
 
 function EventCard({ event }: { event: CentreEvent | null }) {
   return (
-    <article className="flex h-full flex-col rounded-[24px] bg-lime p-8 text-ink sm:p-10">
+    <article className="flex h-full flex-col rounded-[2px] bg-lime p-8 text-ink sm:p-10">
       <p className="eyebrow">Upcoming event</p>
       {event ? (
         <>
@@ -112,7 +112,7 @@ function EventCard({ event }: { event: CentreEvent | null }) {
           )}
         </>
       ) : (
-        <p className="mt-16 font-display text-[1.5rem] leading-snug tracking-[-0.01em] sm:mt-24">
+        <p className="mt-16 font-display text-[1.5rem] leading-snug sm:mt-24">
           No upcoming events at this time.
         </p>
       )}
@@ -139,7 +139,7 @@ function ArchiveRow({
           <span className="opacity-40">/</span>
           {newsletter.issue}
           {newsletter.is_latest && (
-            <span className="ml-1 rounded-full bg-lime px-2 py-1 text-ink">
+            <span className="ml-1 rounded-[3px] bg-lime px-2 py-1 text-ink">
               Latest
             </span>
           )}
@@ -217,8 +217,8 @@ export default function NewslettersEventsPage() {
         <Section>
           {loading ? (
             <div className="grid gap-6 lg:grid-cols-12">
-              <div className="h-96 animate-pulse rounded-[24px] bg-mist lg:col-span-8" />
-              <div className="h-96 animate-pulse rounded-[24px] bg-mist lg:col-span-4" />
+              <div className="h-96 animate-pulse rounded-[2px] bg-mist lg:col-span-8" />
+              <div className="h-96 animate-pulse rounded-[2px] bg-mist lg:col-span-4" />
             </div>
           ) : !latestNewsletter && !event ? (
             <p className="display display-md border-y border-line py-16 text-center text-stone">
@@ -230,7 +230,7 @@ export default function NewslettersEventsPage() {
                 {latestNewsletter ? (
                   <FeaturedCard newsletter={latestNewsletter} />
                 ) : (
-                  <div className="grid h-full min-h-64 place-items-center rounded-[24px] bg-mist p-10 text-center font-display text-[1.4rem] text-stone">
+                  <div className="grid h-full min-h-64 place-items-center rounded-[2px] bg-mist p-10 text-center font-display text-[1.4rem] text-stone">
                     No newsletter marked as latest yet.
                   </div>
                 )}

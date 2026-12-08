@@ -83,7 +83,7 @@ export function ClusterAccordion({ clusters }: { clusters: Cluster[] }) {
                     <ul className="grid gap-px pb-10 lg:grid-cols-12 lg:gap-x-10">
                       <li className="hidden lg:col-span-1 lg:block" />
                       <li className="lg:col-span-10">
-                        <ul className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/10">
+                        <ul className="overflow-hidden rounded-[2px] bg-white ring-1 ring-ink/10">
                           {cluster.programmes.map((programme) => (
                             <li
                               key={programme.title}
@@ -96,7 +96,7 @@ export function ClusterAccordion({ clusters }: { clusters: Cluster[] }) {
                                 {programme.degrees.map((degree) => (
                                   <span
                                     key={degree}
-                                    className={`eyebrow rounded-full border px-3 py-1.5 ${
+                                    className={`eyebrow rounded-[3px] border px-3 py-1.5 ${
                                       degreeTone[degree] ?? "border-ink/25 text-ink"
                                     }`}
                                     title={degree === "PhD" ? "PhD: awaiting accreditation" : undefined}

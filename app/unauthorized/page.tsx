@@ -15,7 +15,7 @@ export default function UnauthorizedPage() {
 
   return (
     <main className="grid min-h-screen place-items-center bg-mist px-5 py-12">
-      <div className="w-full max-w-md rounded-[24px] border border-line bg-white p-8 text-center shadow-[0_16px_40px_-20px_rgb(15_23_42_/_0.25)] sm:p-10">
+      <div className="w-full max-w-md rounded-[2px] border border-line bg-white p-8 text-center shadow-[0_16px_40px_-20px_rgb(15_23_42_/_0.25)] sm:p-10">
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-red-50 text-red-700">
           <ShieldAlert className="size-7" />
         </span>

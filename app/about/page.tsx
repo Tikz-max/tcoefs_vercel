@@ -133,7 +133,7 @@ export default function AboutPage() {
 
           <div className="mt-20 grid gap-6 lg:grid-cols-2">
             <Reveal>
-              <article className="grain relative flex h-full flex-col overflow-hidden rounded-[24px] bg-forest p-9 text-white sm:p-12">
+              <article className="grain relative flex h-full flex-col overflow-hidden rounded-[2px] bg-forest p-9 text-white sm:p-12">
                 <Contours
                   seed={3}
                   className="absolute -right-1/3 -top-1/3 h-[170%] w-[90%] text-white/[0.07]"
@@ -147,7 +147,7 @@ export default function AboutPage() {
               </article>
             </Reveal>
             <Reveal delay={0.1}>
-              <article className="flex h-full flex-col rounded-[24px] bg-mist p-9 sm:p-12">
+              <article className="flex h-full flex-col rounded-[2px] bg-mist p-9 sm:p-12">
                 <p className="eyebrow text-pine">Our mission</p>
                 <p className="display display-md mt-20 text-ink sm:mt-28">
                   To enhance access by all people to safe and nutritious food

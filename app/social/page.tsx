@@ -54,13 +54,13 @@ export default async function SocialPage() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex h-full items-center gap-4 rounded-[24px] border border-black/[0.06] bg-white p-5 transition-transform duration-300 hover:-translate-y-1"
+                      className="group flex h-full items-center gap-4 rounded-[2px] border border-black/[0.06] bg-white p-5 transition-transform duration-300 hover:-translate-y-1"
                     >
-                      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-forest text-lime transition-colors group-hover:bg-lime group-hover:text-ink">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-[2px] bg-forest text-lime transition-colors group-hover:bg-lime group-hover:text-ink">
                         <Icon className="size-5" />
                       </span>
                       <span className="min-w-0">
-                        <span className="flex items-center gap-1 font-display text-[1.1rem] font-bold tracking-[-0.02em] text-ink">
+                        <span className="flex items-center gap-1 font-display text-[1.1rem] font-semibold text-ink">
                           {s.label} <ArrowUpRight className="size-4 text-stone transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                         </span>
                         <span className="block truncate text-[0.85rem] text-stone">{NOTES[s.label] ?? s.handle}</span>
@@ -74,7 +74,7 @@ export default async function SocialPage() {
             <div className="mt-12 grid gap-10 lg:grid-cols-12">
               {/* Facebook timeline */}
               <div className="lg:col-span-5">
-                <h2 className="display text-[clamp(1.75rem,3vw,2.5rem)] text-ink">On Facebook</h2>
+                <h2 className="display text-[clamp(1.5rem,2.2vw,1.875rem)] text-ink">On Facebook</h2>
                 <p className="mt-2 text-[0.975rem] text-stone">Our latest posts, updated automatically. Scroll inside the box to see more.</p>
                 <div className="mt-6">
                   <FacebookFeed />
@@ -85,7 +85,7 @@ export default async function SocialPage() {
               <div className="lg:col-span-7">
                 <div className="flex items-end justify-between gap-4">
                   <div>
-                    <h2 className="display text-[clamp(1.75rem,3vw,2.5rem)] text-ink">On YouTube</h2>
+                    <h2 className="display text-[clamp(1.5rem,2.2vw,1.875rem)] text-ink">On YouTube</h2>
                     <p className="mt-2 text-[0.975rem] text-stone">Recent films from our channel.</p>
                   </div>
                   <a href="/videos" className="shrink-0 text-[0.95rem] font-semibold text-pine underline-offset-4 hover:underline">
@@ -99,17 +99,17 @@ export default async function SocialPage() {
                         href={`https://www.youtube.com/watch?v=${v.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group block overflow-hidden rounded-[20px] border border-black/[0.06] bg-white"
+                        className="group block overflow-hidden rounded-[2px] border border-black/[0.06] bg-white"
                       >
                         <span className="relative block aspect-video bg-forest">
                           <Image src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" fill unoptimized sizes="(min-width:1024px) 28vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                          <span className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-lime text-ink transition-transform group-hover:scale-110">
+                          <span className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink transition-transform group-hover:scale-110">
                             <Play className="ml-0.5 size-5" />
                           </span>
                         </span>
                         <span className="block p-4">
                           {v.date && <span className="text-[0.8rem] font-medium text-pine">{v.date}</span>}
-                          <span className="mt-1 line-clamp-2 block font-display text-[1.02rem] font-bold leading-snug tracking-[-0.01em] text-ink">{v.title}</span>
+                          <span className="mt-1 line-clamp-2 block font-display text-[1.02rem] font-semibold leading-snug text-ink">{v.title}</span>
                         </span>
                       </a>
                     </li>
@@ -119,7 +119,7 @@ export default async function SocialPage() {
                   href={socials.find((s) => s.label === "YouTube")?.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf"
+                  className="mt-6 inline-flex h-12 items-center gap-2 rounded-[3px] bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf"
                 >
                   <Youtube className="size-5 text-lime" /> Subscribe on YouTube
                 </a>

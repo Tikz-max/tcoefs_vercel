@@ -77,7 +77,7 @@ export function SiteSearch({ light = false }: { light?: boolean }) {
         <button
           type="button"
           aria-label="Search the site"
-          className={`grid size-11 place-items-center rounded-full border transition-colors duration-150 ${light ? "border-white/30 text-white hover:bg-white/10" : "border-ink/15 text-ink hover:bg-mist"}`}
+          className={`grid size-11 place-items-center rounded-[3px] border transition-colors duration-150 ${light ? "border-white/30 text-white hover:bg-white/10" : "border-ink/15 text-ink hover:bg-mist"}`}
         >
           <Search className="size-[1.125rem]" />
         </button>
@@ -90,7 +90,7 @@ export function SiteSearch({ light = false }: { light?: boolean }) {
             e.preventDefault();
             inputRef.current?.focus();
           }}
-          className="fixed left-1/2 top-[8vh] z-[95] flex max-h-[80vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:zoom-in-95"
+          className="fixed left-1/2 top-[8vh] z-[95] flex max-h-[80vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 flex-col overflow-hidden rounded-[2px] bg-white shadow-2xl data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:zoom-in-95"
         >
           <Dialog.Title className="sr-only">Search the site</Dialog.Title>
           <div className="flex items-center gap-3 border-b border-line px-5">
@@ -121,7 +121,7 @@ export function SiteSearch({ light = false }: { light?: boolean }) {
                 <p className="text-[0.85rem] font-medium text-stone">Try</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {SUGGESTIONS.map((s) => (
-                    <button key={s} onClick={() => setQ(s)} className="rounded-full bg-mist px-3.5 py-1.5 text-[0.9rem] font-medium text-ink hover:bg-[#e7ebe4]">{s}</button>
+                    <button key={s} onClick={() => setQ(s)} className="rounded-[3px] bg-mist px-3.5 py-1.5 text-[0.9rem] font-medium text-ink hover:bg-[#e7ebe4]">{s}</button>
                   ))}
                 </div>
               </div>
@@ -139,9 +139,9 @@ export function SiteSearch({ light = false }: { light?: boolean }) {
                     <button
                       onMouseEnter={() => setActive(i)}
                       onClick={() => go(e)}
-                      className={`flex w-full items-start gap-3 rounded-2xl px-3 py-3 text-left ${i === active ? "bg-mist" : ""}`}
+                      className={`flex w-full items-start gap-3 rounded-[2px] px-3 py-3 text-left ${i === active ? "bg-mist" : ""}`}
                     >
-                      <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-white text-pine ring-1 ring-line"><Icon className="size-4" /></span>
+                      <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-[2px] bg-white text-pine ring-1 ring-line"><Icon className="size-4" /></span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-1.5 font-semibold text-ink">
                           <span className="truncate">{e.title}</span>

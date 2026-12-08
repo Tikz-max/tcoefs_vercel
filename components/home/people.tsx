@@ -13,14 +13,14 @@ export default async function People({ stats }: { stats: StatView[] }) {
   const youtube = socials.find((s) => /youtube/i.test(s.label));
 
   return (
-    <section aria-labelledby="people-title" className="bg-paper py-24 sm:py-32">
+    <section aria-labelledby="people-title" className="bg-paper py-16 sm:py-20">
       <div className="shell grid gap-4 lg:grid-cols-12">
         <FadeUp className="lg:col-span-8">
-          <div className="h-full rounded-[24px] border border-black/[0.06] bg-mist p-7 sm:p-10">
+          <div className="h-full rounded-[2px] border border-black/[0.06] bg-mist p-7 sm:p-10">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-[0.95rem] font-medium text-pine">Our people</p>
-                <h2 id="people-title" className="display mt-3 text-[clamp(2rem,3.8vw,3.25rem)] text-ink">
+                <p className="kicker text-stone">Our people</p>
+                <h2 id="people-title" className="display mt-3 text-[clamp(1.75rem,2.6vw,2.25rem)] text-ink">
                   Scientists, teachers and administrators
                 </h2>
               </div>
@@ -31,7 +31,7 @@ export default async function People({ stats }: { stats: StatView[] }) {
             <ul className="mt-8 grid grid-cols-4 gap-2.5 sm:grid-cols-6 sm:gap-3">
               {faces.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/about/leadership/${p.slug}`} className="group relative block aspect-square overflow-hidden rounded-2xl bg-[#dfe3dc]" title={p.name}>
+                  <Link href={`/about/leadership/${p.slug}`} className="group relative block aspect-square overflow-hidden rounded-[2px] bg-[#dfe3dc]" title={p.name}>
                     <Image
                       src={p.image!}
                       alt={p.name}
@@ -50,7 +50,7 @@ export default async function People({ stats }: { stats: StatView[] }) {
                   {director.image && <Image src={director.image} alt="" fill sizes="64px" className="object-cover" />}
                 </span>
                 <span className="text-[0.975rem] leading-relaxed text-stone">
-                  <span className="font-display font-bold text-ink group-hover:text-pine">{director.name}</span>, Director. Took office in April
+                  <span className="font-display font-semibold text-ink group-hover:text-pine">{director.name}</span>, Director. Took office in April
                   2025 and has led the Centre&apos;s move to enterprise-driven farming, stronger research capacity and new partnerships.
                 </span>
               </Link>
@@ -60,10 +60,10 @@ export default async function People({ stats }: { stats: StatView[] }) {
 
         <div className="flex flex-col gap-4 lg:col-span-4">
           <FadeUp delay={0.06}>
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[24px] bg-forest/10">
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[2px] bg-forest/10">
               {stats.map((s) => (
                 <div key={s.label} className="bg-forest p-5 text-white">
-                  <dd className="font-display text-[2.1rem] font-bold leading-none tracking-[-0.04em] text-lime">
+                  <dd className="text-[2.1rem] font-light leading-none text-white">
                     {s.value.toLocaleString()}
                     {s.suffix}
                   </dd>
@@ -74,13 +74,13 @@ export default async function People({ stats }: { stats: StatView[] }) {
           </FadeUp>
           {youtube && (
             <FadeUp delay={0.12} className="flex-1">
-              <a href={youtube.href} target="_blank" rel="noopener noreferrer" className="group relative flex h-full min-h-[15rem] items-end overflow-hidden rounded-[24px] bg-forest p-7 text-white">
+              <a href={youtube.href} target="_blank" rel="noopener noreferrer" className="group relative flex h-full min-h-[15rem] items-end overflow-hidden rounded-[2px] bg-forest p-7 text-white">
                 <Image src="/field/lai-demo.webp" alt="" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover opacity-55 transition-transform duration-700 group-hover:scale-105" />
-                <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-[70%] place-items-center rounded-full bg-lime text-ink transition-transform group-hover:scale-110">
+                <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-[70%] place-items-center rounded-full bg-white text-ink transition-transform group-hover:scale-110">
                   <Play className="ml-0.5 size-6" />
                 </span>
                 <span className="relative">
-                  <span className="block font-display text-[1.4rem] font-bold leading-tight tracking-[-0.02em]">See the Centre at work</span>
+                  <span className="block font-display text-[1.4rem] font-semibold leading-tight">See the Centre at work</span>
                   <span className="mt-1 block text-[0.9rem] text-white/75">Films on our YouTube channel</span>
                 </span>
               </a>

@@ -21,7 +21,7 @@ export default function Statement() {
   return (
     <section aria-label="Our motto" className="bg-mist">
       <div className="shell py-28 text-center sm:py-36 lg:py-44">
-        <p ref={ref} className="mx-auto max-w-5xl font-display text-[clamp(2.25rem,6vw,5.5rem)] font-bold leading-[1.02] tracking-[-0.045em] text-ink">
+        <p ref={ref} className="mx-auto max-w-5xl font-display text-[clamp(2.25rem,6vw,5.5rem)] font-semibold leading-[1.02] text-ink">
           <span className="sr-only">{text}</span>
           <span aria-hidden="true">
             {words.map((w, k) => (

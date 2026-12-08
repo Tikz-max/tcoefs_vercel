@@ -98,10 +98,10 @@ export default async function EventPage({ params }: Props) {
               <ArrowLeft className="size-4" /> All events
             </Link>
             <div className="mt-6 flex flex-wrap items-center gap-2 text-[0.85rem]">
-              {upcoming && <span className="rounded-full bg-lime px-3 py-1 font-semibold text-ink">Upcoming</span>}
-              <span className="rounded-full bg-white/15 px-3 py-1 font-semibold backdrop-blur">{e.kind}</span>
+              {upcoming && <span className="rounded-[3px] bg-lime px-3 py-1 font-semibold text-ink">Upcoming</span>}
+              <span className="rounded-[3px] bg-white/15 px-3 py-1 font-semibold backdrop-blur">{e.kind}</span>
             </div>
-            <h1 className="display mt-5 max-w-4xl text-[clamp(2.1rem,4.6vw,3.9rem)]">{e.title}</h1>
+            <h1 className="display mt-5 max-w-4xl text-[clamp(1.9rem,3.2vw,2.75rem)]">{e.title}</h1>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1rem] text-white/85">
               <li className="flex items-center gap-2"><CalendarDays className="size-4 text-lime" /> {eventDate(e)}</li>
               {e.time && <li className="flex items-center gap-2"><Clock className="size-4 text-lime" /> {e.time}</li>}
@@ -111,7 +111,7 @@ export default async function EventPage({ params }: Props) {
             {(upcoming && e.registerUrl) || cal ? (
               <div className="mt-8 flex flex-wrap gap-3">
                 {upcoming && e.registerUrl && (
-                  <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-lime px-7 font-semibold text-ink transition-transform hover:-translate-y-0.5">
+                  <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-[3px] bg-white px-7 font-semibold text-ink transition-transform hover:bg-mist">
                     Register <ArrowUpRight className="size-4" />
                   </a>
                 )}
@@ -132,7 +132,7 @@ export default async function EventPage({ params }: Props) {
 
               {e.topics && e.topics.length > 0 && (
                 <div className="mt-10">
-                  <h2 className="font-display text-[1.35rem] font-bold tracking-[-0.02em] text-ink">{upcoming ? "What you will learn" : "What it covered"}</h2>
+                  <h2 className="font-display text-[1.35rem] font-semibold text-ink">{upcoming ? "What you will learn" : "What it covered"}</h2>
                   <ul className="mt-4 space-y-2.5">
                     {e.topics.map((t) => (
                       <li key={t} className="flex items-start gap-3 text-[1rem] text-ink/85"><Check className="mt-1 size-4 shrink-0 text-pine" /> {t}</li>
@@ -149,14 +149,14 @@ export default async function EventPage({ params }: Props) {
                   <div className="flex items-start gap-3"><Mail className="mt-1 size-4 shrink-0 text-pine" /><div><dt className="font-semibold text-ink">Enquiries</dt><dd className="text-stone">{e.contact.name}{e.contact.name && e.contact.email ? ", " : ""}{e.contact.email && <a href={`mailto:${e.contact.email}`} className="font-semibold text-pine underline-offset-4 hover:underline">{e.contact.email}</a>}</dd></div></div>
                 )}
                 {e.partners.length > 0 && (
-                  <div><dt className="font-semibold text-ink">With</dt><dd className="mt-2 flex flex-wrap gap-2">{e.partners.map((p) => <span key={p} className="rounded-full bg-mist px-3 py-1 text-[0.85rem] font-medium text-ink">{p}</span>)}</dd></div>
+                  <div><dt className="font-semibold text-ink">With</dt><dd className="mt-2 flex flex-wrap gap-2">{e.partners.map((p) => <span key={p} className="rounded-[3px] bg-mist px-3 py-1 text-[0.85rem] font-medium text-ink">{p}</span>)}</dd></div>
                 )}
               </dl>
 
               {((upcoming && e.registerUrl) || cal) && (
                 <div className="mt-8 flex flex-wrap gap-3">
                   {upcoming && e.registerUrl && (
-                    <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-forest px-7 font-semibold text-white transition-colors hover:bg-leaf">
+                    <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-[3px] bg-forest px-7 font-semibold text-white transition-colors hover:bg-leaf">
                       Register <ArrowUpRight className="size-4" />
                     </a>
                   )}
@@ -180,7 +180,7 @@ export default async function EventPage({ params }: Props) {
         {(e.photos.length > 0 || e.video) && (
           <section className="bg-mist py-14 sm:py-20">
             <div className="shell">
-              <h2 className="display text-[clamp(1.75rem,3vw,2.5rem)] text-ink">{e.photos.length > 0 ? "Photographs" : "Film"}</h2>
+              <h2 className="display text-[clamp(1.5rem,2.2vw,1.875rem)] text-ink">{e.photos.length > 0 ? "Photographs" : "Film"}</h2>
               <div className="mt-8"><EventMedia photos={e.photos} video={e.video} title={e.title} /></div>
             </div>
           </section>
@@ -190,7 +190,7 @@ export default async function EventPage({ params }: Props) {
           <section className="bg-paper py-14 sm:py-20">
             <div className="shell">
               <div className="flex items-end justify-between gap-4">
-                <h2 className="display text-[clamp(1.75rem,3vw,2.5rem)] text-ink">More events</h2>
+                <h2 className="display text-[clamp(1.5rem,2.2vw,1.875rem)] text-ink">More events</h2>
                 <Link href="/events" className="font-semibold text-pine underline-offset-4 hover:underline">All events</Link>
               </div>
               <ul className="mt-8 grid gap-4 md:grid-cols-3">
@@ -198,20 +198,20 @@ export default async function EventPage({ params }: Props) {
                   const cover = o.photos[0] ?? o.flyer;
                   return (
                     <li key={o.slug}>
-                      <Link href={`/events/${o.slug}`} className="group block h-full overflow-hidden rounded-[24px] border border-black/[0.06] bg-white">
+                      <Link href={`/events/${o.slug}`} className="group block h-full overflow-hidden rounded-[2px] border border-black/[0.06] bg-white">
                         <span className="relative block aspect-[16/10] bg-mist">
                           {cover ? (
                             <Image src={cover} alt="" fill sizes="(min-width:768px) 30vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                           ) : (
                             <span className="absolute inset-0 flex flex-col justify-end bg-forest p-5 text-white">
                               <CalendarDays className="size-6 text-lime" />
-                              <span className="mt-3 font-display text-[1.6rem] font-bold leading-none tracking-[-0.02em]">{eventDate(o)}</span>
+                              <span className="mt-3 font-display text-[1.6rem] font-semibold leading-none">{eventDate(o)}</span>
                             </span>
                           )}
                         </span>
                         <span className="block p-5">
                           <span className="text-[0.82rem] font-semibold text-pine">{o.kind} · {eventDate(o)}</span>
-                          <span className="mt-1.5 block font-display text-[1.1rem] font-bold leading-snug tracking-[-0.015em] text-ink group-hover:text-pine">{o.title}</span>
+                          <span className="mt-1.5 block font-display text-[1.1rem] font-semibold leading-snug text-ink group-hover:text-pine">{o.title}</span>
                         </span>
                       </Link>
                     </li>

@@ -19,7 +19,7 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
   const [video, setVideo] = useState<string | null>(null);
 
   const shown = events.filter((e) => (!year || e.start.startsWith(year)) && (!kind || e.kind === kind));
-  const chip = (on: boolean) => `h-10 rounded-full px-4 text-[0.9rem] font-medium transition-colors ${on ? "bg-forest text-white" : "bg-white text-ink hover:bg-[#e7ebe4]"}`;
+  const chip = (on: boolean) => `h-10 rounded-[3px] px-4 text-[0.9rem] font-medium transition-colors ${on ? "bg-forest text-white" : "bg-white text-ink hover:bg-[#e7ebe4]"}`;
 
   return (
     <div>
@@ -40,16 +40,16 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
         {shown.map((e) => (
           <li key={e.slug} id={e.slug} className="relative scroll-mt-28 pb-12 last:pb-0">
             <span aria-hidden="true" className="absolute -left-[33px] top-1.5 size-4 rounded-full border-4 border-mist bg-lime sm:-left-[49px]" />
-            <div className={`rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-8 ${e.flyer ? "grid gap-8 md:grid-cols-[1fr_15rem]" : ""}`}>
+            <div className={`rounded-[2px] border border-black/[0.06] bg-white p-6 sm:p-8 ${e.flyer ? "grid gap-8 md:grid-cols-[1fr_15rem]" : ""}`}>
               <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-[0.85rem]">
-                {isUpcoming(e) && <span className="rounded-full bg-lime px-3 py-1 font-semibold text-ink">Upcoming</span>}
-                <span className="rounded-full bg-forest px-3 py-1 font-semibold text-white">{e.kind}</span>
+                {isUpcoming(e) && <span className="rounded-[3px] bg-lime px-3 py-1 font-semibold text-ink">Upcoming</span>}
+                <span className="rounded-[3px] bg-forest px-3 py-1 font-semibold text-white">{e.kind}</span>
                 <span className="font-semibold text-pine">{eventDate(e)}</span>
                 {e.time && <span className="inline-flex items-center gap-1 text-stone"><Clock className="size-3.5" /> {e.time}</span>}
                 <span className="inline-flex items-center gap-1 text-stone"><MapPin className="size-3.5" /> {e.place}</span>
               </div>
-              <h3 className="mt-4 font-display text-[clamp(1.35rem,2.2vw,1.75rem)] font-bold leading-tight tracking-[-0.025em] text-ink">
+              <h3 className="mt-4 font-display text-[clamp(1.35rem,2.2vw,1.75rem)] font-semibold leading-tight text-ink">
                 <Link href={`/events/${e.slug}`} className="hover:text-pine">{e.title}</Link>
               </h3>
               <p className="mt-3 max-w-3xl text-[1rem] leading-relaxed text-stone">{e.summary}</p>
@@ -80,11 +80,11 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
               )}
               <div className="mt-6 flex flex-wrap gap-2">
                 {e.registerUrl && isUpcoming(e) && (
-                  <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
+                  <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-[3px] bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
                     Register <ArrowUpRight className="size-4" />
                   </a>
                 )}
-                <Link href={`/events/${e.slug}`} className="inline-flex h-11 items-center gap-2 rounded-full border border-ink/15 px-5 font-semibold text-ink transition-colors hover:border-ink">
+                <Link href={`/events/${e.slug}`} className="inline-flex h-11 items-center gap-2 rounded-[3px] border border-ink/15 px-5 font-semibold text-ink transition-colors hover:border-ink">
                   Event page and sharing
                 </Link>
                 {isUpcoming(e) && eventTimes(e) && (
@@ -93,19 +93,19 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
               </div>
               {e.partners.length > 0 && (
                 <p className="mt-4 flex flex-wrap gap-2">
-                  {e.partners.map((p) => <span key={p} className="rounded-full bg-mist px-3 py-1 text-[0.8rem] font-medium text-ink">{p}</span>)}
+                  {e.partners.map((p) => <span key={p} className="rounded-[3px] bg-mist px-3 py-1 text-[0.8rem] font-medium text-ink">{p}</span>)}
                 </p>
               )}
               {(e.photos.length > 0 || e.video) && (
                 <div className="mt-6 flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none]">
                   {e.video && (
-                    <button onClick={() => setVideo(e.video)} className="group relative grid h-28 w-44 shrink-0 place-items-center overflow-hidden rounded-2xl bg-forest text-white" aria-label={`Watch the film: ${e.title}`}>
+                    <button onClick={() => setVideo(e.video)} className="group relative grid h-28 w-44 shrink-0 place-items-center overflow-hidden rounded-[2px] bg-forest text-white" aria-label={`Watch the film: ${e.title}`}>
                       <Image src={`https://i.ytimg.com/vi/${e.video}/hqdefault.jpg`} alt="" fill sizes="176px" className="object-cover opacity-60" unoptimized />
-                      <span className="relative grid size-11 place-items-center rounded-full bg-lime text-ink transition-transform group-hover:scale-110"><Play className="ml-0.5 size-5" /></span>
+                      <span className="relative grid size-11 place-items-center rounded-full bg-white text-ink transition-transform group-hover:scale-110"><Play className="ml-0.5 size-5" /></span>
                     </button>
                   )}
                   {e.photos.map((src) => (
-                    <button key={src} onClick={() => setPhoto({ src, title: e.title })} className="relative h-28 w-40 shrink-0 overflow-hidden rounded-2xl bg-mist" aria-label={`Open photograph from ${e.title}`}>
+                    <button key={src} onClick={() => setPhoto({ src, title: e.title })} className="relative h-28 w-40 shrink-0 overflow-hidden rounded-[2px] bg-mist" aria-label={`Open photograph from ${e.title}`}>
                       <Image src={src} alt="" fill sizes="160px" className="object-cover transition-transform duration-500 hover:scale-105" />
                     </button>
                   ))}
@@ -116,7 +116,7 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
                 <button
                   type="button"
                   onClick={() => setPhoto({ src: e.flyer!, title: `${e.title}: flyer` })}
-                  className="group relative block aspect-[892/1080] w-full max-w-[15rem] self-start overflow-hidden rounded-2xl bg-mist ring-1 ring-black/[0.06]"
+                  className="group relative block aspect-[892/1080] w-full max-w-[15rem] self-start overflow-hidden rounded-[2px] bg-mist ring-1 ring-black/[0.06]"
                   aria-label={`Open the flyer for ${e.title}`}
                 >
                   <Image src={e.flyer} alt="" fill sizes="240px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
@@ -141,7 +141,7 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
               {photo && <Image src={photo.src} alt="" fill sizes="100vw" className="object-contain" />}
               {video && (
                 <iframe
-                  className="absolute inset-0 m-auto aspect-video max-h-full w-full max-w-6xl rounded-2xl"
+                  className="absolute inset-0 m-auto aspect-video max-h-full w-full max-w-6xl rounded-[2px]"
                   src={`https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0`}
                   title="Film"
                   allow="autoplay; encrypted-media; picture-in-picture"

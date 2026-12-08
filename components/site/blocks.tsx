@@ -144,23 +144,23 @@ export function FeatureGrid({
           <li key={item.title}>
             <Reveal delay={(i % columns) * 0.07} y={16} className="h-full">
               <div
-                className={`group flex h-full flex-col rounded-[24px] p-7 transition-[transform,background-color] duration-500 hover:-translate-y-1 sm:p-8 ${
+                className={`group flex h-full flex-col rounded-[2px] p-7 transition-[transform,background-color] duration-500 hover:-translate-y-1 sm:p-8 ${
                   dark ? "bg-white/[0.06] ring-1 ring-white/10 hover:bg-white/[0.1]" : "border border-black/[0.06] bg-white hover:shadow-[0_24px_48px_-28px_rgb(12_31_22_/_0.35)]"
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
                   {Icon ? (
-                    <span className={`grid size-12 place-items-center rounded-2xl transition-colors duration-500 ${dark ? "bg-lime/15 text-lime" : "bg-mist text-pine group-hover:bg-lime group-hover:text-ink"}`}>
+                    <span className={`grid size-12 place-items-center rounded-[2px] transition-colors duration-500 ${dark ? "bg-lime/15 text-lime" : "bg-mist text-pine group-hover:bg-lime group-hover:text-ink"}`}>
                       <Icon strokeWidth={1.6} className="size-6" />
                     </span>
                   ) : (
                     <span />
                   )}
                   {item.tag && (
-                    <span className={`rounded-full px-3 py-1 text-[0.78rem] font-semibold ${dark ? "bg-white/10 text-white/80" : "bg-mist text-stone"}`}>{item.tag}</span>
+                    <span className={`rounded-[3px] px-3 py-1 text-[0.78rem] font-semibold ${dark ? "bg-white/10 text-white/80" : "bg-mist text-stone"}`}>{item.tag}</span>
                   )}
                 </div>
-                <h3 className={`mt-10 font-display text-[1.375rem] font-bold leading-[1.15] tracking-[-0.025em] ${dark ? "text-white" : "text-ink"}`}>
+                <h3 className={`mt-10 font-display text-[1.375rem] font-semibold leading-[1.15] ${dark ? "text-white" : "text-ink"}`}>
                   {item.title}
                 </h3>
                 {item.description && (
@@ -217,7 +217,7 @@ export function SplitFeature({
           src={image}
           alt={imageAlt}
           sizes="(min-width: 1024px) 46vw, 100vw"
-          className={`${aspect} rounded-[24px] bg-forest`}
+          className={`${aspect} rounded-[2px] bg-forest`}
           imageClassName={imagePosition}
         />
         {secondaryImage && (
@@ -227,7 +227,7 @@ export function SplitFeature({
             sizes="(min-width: 1024px) 18vw, 40vw"
             delay={0.2}
             parallax={10}
-            className={`absolute -bottom-8 hidden aspect-[4/3] w-[42%] rounded-[20px] bg-forest shadow-[0_30px_60px_-20px_rgb(8_23_15_/_0.5)] ring-4 sm:block ${
+            className={`absolute -bottom-8 hidden aspect-[4/3] w-[42%] rounded-[2px] bg-forest shadow-[0_30px_60px_-20px_rgb(8_23_15_/_0.5)] ring-4 sm:block ${
               dark ? "ring-forest" : "ring-paper"
             } ${reverse ? "-left-6" : "-right-6"}`}
           />
@@ -235,7 +235,7 @@ export function SplitFeature({
         {badge && (
           <Reveal
             delay={0.3}
-            className={`absolute top-6 rounded-2xl bg-lime px-5 py-4 text-ink shadow-xl ${reverse ? "right-6" : "left-6"}`}
+            className={`absolute top-6 rounded-[2px] bg-lime px-5 py-4 text-ink shadow-xl ${reverse ? "right-6" : "left-6"}`}
           >
             <p className="display text-[2.25rem] leading-none">{badge.value}</p>
             <p className="mt-2 text-[0.85rem] font-semibold">{badge.label}</p>
@@ -322,7 +322,7 @@ export function CtaPanel({
   return (
     <Reveal>
       <div
-        className={`relative isolate grid gap-x-12 gap-y-8 overflow-hidden rounded-[28px] p-9 sm:p-14 lg:grid-cols-12 lg:items-end lg:p-16 ${
+        className={`relative isolate grid gap-x-12 gap-y-8 overflow-hidden rounded-[2px] p-9 sm:p-14 lg:grid-cols-12 lg:items-end lg:p-16 ${
           dark ? "bg-forest text-white" : "border border-black/[0.06] bg-white text-ink"
         }`}
       >
@@ -335,7 +335,7 @@ export function CtaPanel({
               {eyebrow}
             </Eyebrow>
           )}
-          <h2 className="display text-[clamp(2rem,3.8vw,3.25rem)]">{title.replace(/\*/g, "")}</h2>
+          <h2 className="display text-[clamp(1.75rem,2.6vw,2.25rem)]">{title.replace(/\*/g, "")}</h2>
         </div>
         <div className="relative lg:col-span-5">
           {children && (

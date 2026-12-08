@@ -109,11 +109,11 @@ export default async function ArticlePage({ params }: Props) {
         <article className="shell grid gap-12 py-12 sm:py-16 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="flex flex-wrap items-center gap-2 text-[0.82rem] font-semibold">
-              <span className="rounded-full bg-forest px-3 py-1 text-white">{p.article_type ?? p.type}</span>
+              <span className="rounded-[3px] bg-forest px-3 py-1 text-white">{p.article_type ?? p.type}</span>
               {p.pdf_url && <span className="inline-flex items-center gap-1 rounded-full bg-lime px-3 py-1 text-ink"><LockOpen className="size-3.5" /> Open access</span>}
               {date && <span className="inline-flex items-center gap-1.5 text-stone"><CalendarDays className="size-3.5" /> {date}</span>}
             </div>
-            <h1 className="mt-5 font-display text-[clamp(1.8rem,3.4vw,2.9rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink">{p.title}</h1>
+            <h1 className="mt-5 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-light leading-[1.15] text-ink">{p.title}</h1>
 
             {p.authors.length > 0 && (
               <ul className="mt-6 flex flex-wrap gap-x-1 gap-y-1.5 text-[1.02rem] text-ink">
@@ -154,23 +154,23 @@ export default async function ArticlePage({ params }: Props) {
 
             <div className="mt-8 flex flex-wrap gap-3">
               {p.pdf_url && (
-                <a href={p.pdf_url} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
+                <a href={p.pdf_url} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-2 rounded-[3px] bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
                   <FileText className="size-4" /> Download PDF
                 </a>
               )}
               {link && (
-                <a href={link} target="_blank" rel="noopener noreferrer" className={`inline-flex h-12 items-center gap-2 rounded-full px-6 font-semibold transition-colors ${p.pdf_url ? "border border-ink/20 text-ink hover:border-ink" : "bg-forest text-white hover:bg-leaf"}`}>
+                <a href={link} target="_blank" rel="noopener noreferrer" className={`inline-flex h-12 items-center gap-2 rounded-[3px] px-6 font-semibold transition-colors ${p.pdf_url ? "border border-ink/20 text-ink hover:border-ink" : "bg-forest text-white hover:bg-leaf"}`}>
                   {p.doi ? "Read at the publisher" : "Journal website"} <ArrowUpRight className="size-4" />
                 </a>
               )}
-              <a href="#cite" className="inline-flex h-12 items-center gap-2 rounded-full border border-ink/20 px-6 font-semibold text-ink hover:border-ink">
+              <a href="#cite" className="inline-flex h-12 items-center gap-2 rounded-[3px] border border-ink/20 px-6 font-semibold text-ink hover:border-ink">
                 <Quote className="size-4" /> Cite
               </a>
             </div>
 
             {p.abstract && (
               <section className="mt-12" aria-labelledby="abstract">
-                <h2 id="abstract" className="font-display text-[1.4rem] font-bold tracking-[-0.02em] text-ink">{p.article_type === "Comment" || p.type === "Book chapter" ? "Summary" : "Abstract"}</h2>
+                <h2 id="abstract" className="font-display text-[1.4rem] font-semibold text-ink">{p.article_type === "Comment" || p.type === "Book chapter" ? "Summary" : "Abstract"}</h2>
                 <p className="mt-4 text-[1.06rem] leading-[1.75] text-ink/85">{p.abstract}</p>
               </section>
             )}
@@ -180,7 +180,7 @@ export default async function ArticlePage({ params }: Props) {
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {p.keywords.map((k) => (
                     <li key={k}>
-                      <Link href={`/publications?q=${encodeURIComponent(k)}`} className="inline-block rounded-full bg-mist px-3 py-1 text-[0.85rem] font-medium text-ink hover:bg-lime">{k}</Link>
+                      <Link href={`/publications?q=${encodeURIComponent(k)}`} className="inline-block rounded-[3px] bg-mist px-3 py-1 text-[0.85rem] font-medium text-ink hover:bg-lime">{k}</Link>
                     </li>
                   ))}
                 </ul>
@@ -188,7 +188,7 @@ export default async function ArticlePage({ params }: Props) {
             )}
 
             <section id="cite" className="mt-12 scroll-mt-28">
-              <h2 className="font-display text-[1.4rem] font-bold tracking-[-0.02em] text-ink">How to cite</h2>
+              <h2 className="font-display text-[1.4rem] font-semibold text-ink">How to cite</h2>
               <div className="mt-4"><CiteTools p={p} /></div>
             </section>
 
@@ -201,15 +201,15 @@ export default async function ArticlePage({ params }: Props) {
           <aside className="lg:col-span-4">
             <div className="space-y-5 lg:sticky lg:top-28">
               {p.pdf_url ? (
-                <a href={p.pdf_url} target="_blank" rel="noopener" aria-label="Open the PDF" className="block aspect-[3/4] max-w-[18rem] overflow-hidden rounded-[20px] transition-transform duration-300 hover:-translate-y-1">
+                <a href={p.pdf_url} target="_blank" rel="noopener" aria-label="Open the PDF" className="block aspect-[3/4] max-w-[18rem] overflow-hidden rounded-[2px] transition-transform duration-300 hover:-translate-y-1">
                   <JournalCover p={p} size="lg" />
                 </a>
               ) : (
-                <div className="aspect-[3/4] max-w-[18rem] overflow-hidden rounded-[20px]">
+                <div className="aspect-[3/4] max-w-[18rem] overflow-hidden rounded-[2px]">
                   <JournalCover p={p} size="lg" />
                 </div>
               )}
-              <dl className="space-y-4 rounded-[20px] border border-black/[0.06] bg-white p-6 text-[0.92rem]">
+              <dl className="space-y-4 rounded-[2px] border border-black/[0.06] bg-white p-6 text-[0.92rem]">
                 {p.doi && (
                   <div><dt className="font-semibold text-ink">DOI</dt><dd><a href={doiUrl(p.doi)} target="_blank" rel="noopener noreferrer" className="break-all text-pine underline-offset-4 hover:underline">{p.doi}</a></dd></div>
                 )}
@@ -222,7 +222,7 @@ export default async function ArticlePage({ params }: Props) {
                 </div>
               </dl>
               {!p.pdf_url && (
-                <a href={`mailto:tcoefs@unijos.edu.ng?subject=${encodeURIComponent(`Copy of: ${p.title}`)}`} className="block rounded-[20px] bg-mist p-5 text-[0.92rem] text-ink hover:bg-lime">
+                <a href={`mailto:tcoefs@unijos.edu.ng?subject=${encodeURIComponent(`Copy of: ${p.title}`)}`} className="block rounded-[2px] bg-mist p-5 text-[0.92rem] text-ink hover:bg-lime">
                   <span className="font-semibold">Request a copy</span>
                   <span className="mt-1 block text-stone">Email the Centre and we will put you in touch with the authors.</span>
                 </a>
@@ -235,16 +235,16 @@ export default async function ArticlePage({ params }: Props) {
           <section className="border-t border-line bg-mist py-14 sm:py-20">
             <div className="shell">
               <div className="flex items-end justify-between gap-4">
-                <h2 className="display text-[clamp(1.75rem,3vw,2.5rem)] text-ink">More from the repository</h2>
+                <h2 className="display text-[clamp(1.5rem,2.2vw,1.875rem)] text-ink">More from the repository</h2>
                 <Link href="/publications" className="font-semibold text-pine underline-offset-4 hover:underline">All research</Link>
               </div>
               <ul className="mt-8 grid gap-4 md:grid-cols-3">
                 {related.map((r) => (
                   <li key={r.id}>
-                    <Link href={`/publications/${slugOf(r)}`} className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-black/[0.06] bg-white">
+                    <Link href={`/publications/${slugOf(r)}`} className="group flex h-full flex-col overflow-hidden rounded-[2px] border border-black/[0.06] bg-white">
                       <span className="block h-44"><JournalCover p={r} size="sm" /></span>
                       <span className="block p-5">
-                        <span className="block font-display text-[1.05rem] font-bold leading-snug tracking-[-0.015em] text-ink group-hover:text-pine">{r.title}</span>
+                        <span className="block font-display text-[1.05rem] font-semibold leading-snug text-ink group-hover:text-pine">{r.title}</span>
                         <span className="mt-2 block text-[0.85rem] text-stone">{r.authors.map(displayName).join(", ")}</span>
                       </span>
                     </Link>

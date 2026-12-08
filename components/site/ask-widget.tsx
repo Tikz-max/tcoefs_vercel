@@ -68,11 +68,11 @@ export function AskWidget() {
             transition={{ duration: 0.2 }}
             role="dialog"
             aria-label="Ask TCoEFS"
-            className="mb-3 flex h-[min(34rem,calc(100svh-7rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[24px] bg-white shadow-[0_30px_80px_-20px_rgb(12_31_22_/_0.45)] ring-1 ring-black/5"
+            className="mb-3 flex h-[min(34rem,calc(100svh-7rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[2px] bg-white shadow-[0_30px_80px_-20px_rgb(12_31_22_/_0.45)] ring-1 ring-black/5"
           >
             <div className="flex items-center justify-between bg-forest px-5 py-4 text-white">
               <div>
-                <p className="font-display text-[1.05rem] font-bold">Ask TCoEFS</p>
+                <p className="font-display text-[1.05rem] font-semibold">Ask TCoEFS</p>
                 <p className="text-[0.8rem] text-white/70">Quick answers from the Centre</p>
               </div>
               <button onClick={() => setOpen(false)} aria-label="Close" className="grid size-9 place-items-center rounded-full hover:bg-white/10"><X className="size-4" /></button>
@@ -80,15 +80,15 @@ export function AskWidget() {
             <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-mist p-4" aria-live="polite">
               {msgs.map((m, i) => (
                 <div key={i} className={`flex ${m.from === "you" ? "justify-end" : "justify-start"}`}>
-                  <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.925rem] leading-relaxed ${m.from === "you" ? "rounded-br-md bg-forest text-white" : "rounded-bl-md bg-white text-ink"}`}>
+                  <div className={`max-w-[85%] rounded-[2px] px-4 py-2.5 text-[0.925rem] leading-relaxed ${m.from === "you" ? "rounded-br-md bg-forest text-white" : "rounded-bl-md bg-white text-ink"}`}>
                     {m.text}
                     {m.links && (
                       <span className="mt-2 flex flex-wrap gap-1.5">
                         {m.links.map((l) =>
                           l.external ? (
-                            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="rounded-full bg-lime px-3 py-1 text-[0.8rem] font-semibold text-ink">{l.label}</a>
+                            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="rounded-[3px] bg-lime px-3 py-1 text-[0.8rem] font-semibold text-ink">{l.label}</a>
                           ) : (
-                            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-full bg-lime px-3 py-1 text-[0.8rem] font-semibold text-ink">{l.label}</Link>
+                            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-[3px] bg-lime px-3 py-1 text-[0.8rem] font-semibold text-ink">{l.label}</Link>
                           ),
                         )}
                       </span>
@@ -99,14 +99,14 @@ export function AskWidget() {
               {msgs.length <= 1 && (
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {QUICK_QUESTIONS.map((q) => (
-                    <button key={q} onClick={() => ask(q)} className="rounded-full border border-forest/20 bg-white px-3 py-1.5 text-[0.82rem] font-medium text-ink hover:border-forest">{q}</button>
+                    <button key={q} onClick={() => ask(q)} className="rounded-[3px] border border-forest/20 bg-white px-3 py-1.5 text-[0.82rem] font-medium text-ink hover:border-forest">{q}</button>
                   ))}
                 </div>
               )}
             </div>
             <form onSubmit={(e) => (e.preventDefault(), ask(text))} className="flex items-center gap-2 border-t border-line p-3">
               <label className="sr-only" htmlFor="ask-input">Your question</label>
-              <input id="ask-input" maxLength={300} autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a question" className="h-11 flex-1 rounded-full bg-mist px-4 text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-pine/25" />
+              <input id="ask-input" maxLength={300} autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a question" className="h-11 flex-1 rounded-[3px] bg-mist px-4 text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-pine/25" />
               <button type="submit" aria-label="Send" className="grid size-11 place-items-center rounded-full bg-forest text-white"><Send className="size-4" /></button>
             </form>
           </motion.div>

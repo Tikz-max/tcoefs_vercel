@@ -31,7 +31,7 @@ export default async function VideosPage() {
           imageAlt="A facilitator preparing equipment at an outdoor training demonstration"
           imagePosition="center 40%"
         >
-          <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-12 items-center gap-2 self-start rounded-full bg-lime px-7 text-[0.975rem] font-semibold text-ink">
+          <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-12 items-center gap-2 self-start rounded-[3px] bg-white px-7 text-[0.975rem] font-semibold text-ink">
             Subscribe on YouTube <ArrowUpRight className="size-4" />
           </a>
         </PageHero>

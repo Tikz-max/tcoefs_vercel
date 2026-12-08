@@ -1,18 +1,21 @@
-import { Section, SectionHeader } from "@/components/site/ui";
+import { CenteredTitle } from "@/components/site/centered-title";
 import { SdgMosaic } from "@/components/site/sdg-mosaic";
 
-/** The Sustainable Development Goals the Centre contributes to. */
-export default function GlobalGoals({ tone = "mist" }: { tone?: "mist" | "paper" }) {
+/** The Sustainable Development Goals mosaic, after fao.org's "FAO and the SDGs". */
+export default function GlobalGoals() {
   return (
-    <Section tone={tone}>
-      <SectionHeader
-        eyebrow="Sustainable Development Goals"
-        title="Our work and the *global goals.*"
-        lede="Ending hunger sits at the centre of the 2030 Agenda. Choose a goal to see how the Centre contributes to it."
-      />
-      <div className="mt-12">
-        <SdgMosaic />
+    <section aria-labelledby="sdg-title" className="bg-white py-16 sm:py-20">
+      <div className="shell">
+        <CenteredTitle id="sdg-title" title="Our work and the Sustainable Development Goals">
+          <p>
+            The Centre supports Nigeria&apos;s progress towards the 2030 Agenda through research, postgraduate training and enterprise for
+            food security.
+          </p>
+        </CenteredTitle>
+        <div className="mt-10">
+          <SdgMosaic />
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

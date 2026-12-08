@@ -126,7 +126,7 @@ export default function ProgrammesPage() {
                       <ArrowUpRight className="size-4 transition-transform duration-500 ease-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
                   </div>
-                  <div className="relative aspect-[3/2] overflow-hidden rounded-[24px] bg-forest lg:col-span-3">
+                  <div className="relative aspect-[3/2] overflow-hidden rounded-[2px] bg-forest lg:col-span-3">
                     <Image
                       src={pathway.image}
                       alt={pathway.alt}
