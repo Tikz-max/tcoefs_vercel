@@ -109,7 +109,7 @@ export function SdgMosaic() {
 
           {g ? (
             <>
-              <p className="kicker text-white/85">Goal {g.n}</p>
+              <p className="text-[0.75rem] font-bold uppercase tracking-[0.07em] text-white/85">Goal {g.n}</p>
               <h3 className="mt-1.5 text-[1.5rem] font-light leading-tight">{g.name}</h3>
               <p className="mt-2 text-[0.8125rem] italic leading-snug text-white/80">{g.official}</p>
               {g.centre ? (

@@ -3,15 +3,15 @@ import { pageMeta } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Hero from "@/components/home/hero";
-import Highlights from "@/components/home/highlights";
+import Statement from "@/components/home/statement";
+import Glance from "@/components/home/glance";
 import Spotlight from "@/components/home/spotlight";
+import GlobalGoals from "@/components/home/global-goals";
 import PartnersField from "@/components/home/partners-field";
 import Gallery from "@/components/home/gallery";
 import People from "@/components/home/people";
 import FieldNotes from "@/components/home/field-notes";
 import FeaturedEvent from "@/components/home/featured-event";
-import FoodNumbers from "@/components/home/food-numbers";
-import GlobalGoals from "@/components/home/global-goals";
 import { getHeroSlides, getSiteStats } from "@/lib/content/server";
 import { getEvents } from "@/lib/content/events-server";
 import { getStories } from "@/lib/content/stories-server";
@@ -43,12 +43,12 @@ export default async function Home() {
       <main id="main">
         <Hero slides={heroSlides} />
         <FeaturedEvent event={featured} />
-        <Highlights />
-        <FoodNumbers />
+        <Statement />
+        <Glance />
         <Spotlight spotlights={stories.spotlights} />
         <GlobalGoals />
         <PartnersField />
-        <Gallery tone="paper" />
+        <Gallery />
         <People stats={stats} />
         <FieldNotes notes={stories.news} />
       </main>

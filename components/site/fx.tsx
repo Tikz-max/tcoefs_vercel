@@ -10,12 +10,13 @@ import { needsDarkTile } from "@/lib/partner-logos";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Headline. Wrap a phrase in *...* to give it `accent`. (Static: the institutional design does not animate words.) */
+/** Headline whose words rise in one after another. Wrap a phrase in *...* to give it `accent`. */
 export function Kinetic({
   text,
   className = "",
   accent = "",
   as: Tag = "h1",
+  delay = 0,
 }: {
   text: string;
   className?: string;
@@ -23,10 +24,34 @@ export function Kinetic({
   as?: "h1" | "h2" | "p";
   delay?: number;
 }) {
+  const reduce = useReducedMotion();
   const parts = text.split(/(\*[^*]+\*)/).filter(Boolean);
+  let i = 0;
   return (
-    <Tag className={className}>
-      {parts.map((part, p) => (part.startsWith("*") ? <span key={p} className={accent}>{part.replace(/\*/g, "")}</span> : part))}
+    <Tag className={className} style={{ fontFamily: '"Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif' }}>
+      {parts.map((part, p) => {
+        const isAccent = part.startsWith("*");
+        const words = part.replace(/\*/g, "").split(" ").filter(Boolean);
+        return (
+          <span key={p} className={isAccent ? accent : ""}>
+            {words.map((w) => {
+              const n = i++;
+              return (
+                <span key={`${p}-${n}`} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                  <motion.span
+                    className="inline-block"
+                    initial={reduce ? false : { y: "105%" }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.8, ease: EASE, delay: delay + n * 0.06 }}
+                  >
+                    {w}&nbsp;
+                  </motion.span>
+                </span>
+              );
+            })}
+          </span>
+        );
+      })}
     </Tag>
   );
 }
@@ -36,10 +61,10 @@ export function FadeUp({ children, delay = 0, className = "" }: { children: Reac
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.4, ease: EASE, delay: Math.min(delay, 0.12) }}
+      transition={{ duration: 0.6, ease: EASE, delay }}
     >
       {children}
     </motion.div>
@@ -48,6 +73,7 @@ export function FadeUp({ children, delay = 0, className = "" }: { children: Reac
 
 /** Counts up to `to` once visible. */
 export function CountUp({ to, suffix = "", className = "" }: { to: number; suffix?: string; className?: string }) {
+  const font = { fontFamily: '"Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif' };
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();
@@ -66,7 +92,7 @@ export function CountUp({ to, suffix = "", className = "" }: { to: number; suffi
     return () => cancelAnimationFrame(raf);
   }, [inView, reduce, to]);
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={className} style={font}>
       {n.toLocaleString()}
       {suffix}
     </span>
@@ -94,7 +120,7 @@ export function LogoMarquee({ tone = "light" }: { tone?: "light" | "dark" }) {
         {row.map((p, i) => (
           <div
             key={`${p.alt}-${i}`}
-            className={`flex h-20 w-48 shrink-0 items-center justify-center rounded-[2px] px-6 ${needsDarkTile(p.src) ? "bg-forest" : tone === "dark" ? "bg-white" : "border border-black/[0.06] bg-white"}`}
+            className={`flex h-20 w-48 shrink-0 items-center justify-center rounded-xl px-6 ${needsDarkTile(p.src) ? "bg-forest" : tone === "dark" ? "bg-white" : "border border-black/[0.06] bg-white"}`}
             aria-hidden={i >= partners.length}
           >
             <Image src={p.src} alt={i >= partners.length ? "" : p.alt} width={160} height={56} className="max-h-11 w-auto object-contain" />

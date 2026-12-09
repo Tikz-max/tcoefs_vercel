@@ -31,7 +31,7 @@ const programmes = [
   },
 ];
 
-const tile = "overflow-hidden rounded-[2px]";
+const tile = "overflow-hidden rounded-[24px]";
 
 /** "Our work at a glance": photographs and dated results as tiles, then the programmes. */
 export default function Glance() {
@@ -42,7 +42,7 @@ export default function Glance() {
     <section id="our-work" aria-labelledby="glance-title" className="scroll-mt-20 bg-mist pb-24 sm:pb-32">
       <div className="shell">
         <FadeUp>
-          <h2 id="glance-title" className="display max-w-3xl text-[clamp(1.75rem,2.6vw,2.25rem)] text-ink">
+          <h2 id="glance-title" className="display max-w-3xl text-[clamp(2.25rem,4.8vw,4.25rem)] text-ink">
             Our work at a glance
           </h2>
         </FadeUp>
@@ -53,7 +53,7 @@ export default function Glance() {
               <Image src="/field/planting-2026-rows.webp" alt="The planting team working along ridged rows on the research farm" fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
               <div className="absolute inset-x-6 bottom-6 sm:inset-x-8 sm:bottom-8">
-                <span className="rounded-[3px] bg-white/15 px-3 py-1 text-[0.8rem] backdrop-blur">26 May 2026</span>
+                <span className="rounded-full bg-white/15 px-3 py-1 text-[0.8rem] backdrop-blur">26 May 2026</span>
                 <p className="display mt-3 max-w-lg text-[clamp(1.6rem,2.6vw,2.25rem)]">A research farm of ten plots, planted from certified seed</p>
               </div>
               <ArrowUpRight className="absolute right-6 top-6 size-7 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
@@ -64,7 +64,7 @@ export default function Glance() {
             <div className={`${tile} flex h-full min-h-[11rem] lg:min-h-0 flex-col justify-between bg-lime p-6 text-ink`}>
               <p className="text-[0.85rem] font-semibold">Postgraduate</p>
               <div>
-                <p className="font-display text-[2.6rem] font-semibold leading-none">MSc</p>
+                <p className="font-display text-[2.6rem] font-bold leading-none tracking-[-0.045em]">MSc</p>
                 <p className="mt-2 text-[0.95rem] font-medium">programmes running, with students now in examinations</p>
               </div>
             </div>
@@ -73,7 +73,7 @@ export default function Glance() {
             <div className={`${tile} flex h-full min-h-[11rem] lg:min-h-0 flex-col justify-between bg-forest p-6 text-white`}>
               <p className="text-[0.85rem] text-white/60">Nearly</p>
               <div>
-                <CountUp to={5} suffix=" ha" className="block text-[2.75rem] font-bold leading-none text-lime" />
+                <CountUp to={5} suffix=" ha" className="block text-[2.75rem] font-bold leading-none tracking-[-0.045em] text-lime" />
                 <p className="mt-2 text-[0.9rem] text-white/80">of research and demonstration land, 2026</p>
               </div>
             </div>
@@ -81,14 +81,14 @@ export default function Glance() {
           <FadeUp delay={0.18} className="lg:col-span-3">
             <div className={`${tile} relative h-full min-h-[11rem] lg:min-h-0`}>
               <Image src="/field/sheep-weighing.webp" alt="A ewe being weighed during selection for breed improvement" fill sizes="(min-width:1024px) 25vw, 100vw" className="object-cover" />
-              <span className="absolute bottom-4 left-4 right-4 rounded-[2px] bg-white/90 px-3 py-2 text-[0.82rem] font-medium text-ink backdrop-blur">Ouda, Balami, Red Sokoto and Sahel ewes selected, October 2026</span>
+              <span className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/90 px-3 py-2 text-[0.82rem] font-medium text-ink backdrop-blur">Ouda, Balami, Red Sokoto and Sahel ewes selected, October 2026</span>
             </div>
           </FadeUp>
           <FadeUp delay={0.24} className="lg:col-span-2">
             <div className={`${tile} flex h-full min-h-[11rem] lg:min-h-0 flex-col justify-between border border-black/[0.06] bg-white p-6`}>
               <p className="text-[0.85rem] text-stone">Small ruminant programme</p>
               <div>
-                <p className="font-display text-[2.75rem] font-semibold leading-none text-pine">1 of 5</p>
+                <p className="font-display text-[2.75rem] font-bold leading-none tracking-[-0.045em] text-pine">1 of 5</p>
                 <p className="mt-2 text-[0.9rem] text-stone">states, with Plateau chosen as the pilot</p>
               </div>
             </div>
@@ -99,7 +99,7 @@ export default function Glance() {
         <FadeUp className="mt-4">
           <div className={`${tile} grid border border-black/[0.06] bg-white lg:grid-cols-2`}>
             <div className="flex flex-col p-7 sm:p-10">
-              <h3 className="display text-[clamp(1.5rem,2.2vw,1.875rem)] text-ink">Three ways into the work</h3>
+              <h3 className="display text-[clamp(1.75rem,3vw,2.5rem)] text-ink">Three ways into the work</h3>
               <div role="tablist" aria-label="Programmes" className="mt-7 flex flex-col gap-2">
                 {programmes.map((q, n) => (
                   <button
@@ -108,9 +108,9 @@ export default function Glance() {
                     aria-selected={n === active}
                     onClick={() => setActive(n)}
                     onMouseEnter={() => setActive(n)}
-                    className={`rounded-[2px] px-5 py-4 text-left transition-colors ${n === active ? "bg-forest text-white" : "bg-mist text-ink hover:bg-[#e7ebe4]"}`}
+                    className={`rounded-2xl px-5 py-4 text-left transition-colors ${n === active ? "bg-forest text-white" : "bg-mist text-ink hover:bg-[#e7ebe4]"}`}
                   >
-                    <span className="block font-display text-[1.2rem] font-semibold">{q.title}</span>
+                    <span className="block font-display text-[1.2rem] font-bold tracking-[-0.02em]">{q.title}</span>
                     <AnimatePresence initial={false}>
                       {n === active && (
                         <motion.span

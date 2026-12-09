@@ -263,7 +263,7 @@ export default function ResourcesPage() {
             lede="Select a category to filter the resource library below."
           />
           <ul
-            className="mt-12 grid gap-px overflow-hidden rounded-[2px] bg-ink/15 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-12 grid gap-px overflow-hidden rounded-[24px] bg-ink/15 sm:grid-cols-2 lg:grid-cols-3"
             style={{ boxShadow: "0 0 0 1px rgb(8 23 15 / 0.15)" }}
           >
             {CATEGORIES.map((cat) => {

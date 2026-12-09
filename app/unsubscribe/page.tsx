@@ -36,7 +36,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
     <>
       <Navbar />
       <main id="main" className="bg-paper">
-        <div className="shell max-w-2xl py-16 sm:py-20">
+        <div className="shell max-w-2xl py-24 sm:py-32">
           <h1 className="display text-[clamp(2rem,4vw,3rem)] text-ink">{title}</h1>
           <p className="mt-5 text-[1.1rem] text-stone">
             {done
@@ -48,10 +48,10 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
           {token && !done && !failed ? (
             <form action={confirm} className="mt-8">
               <input type="hidden" name="token" value={token} />
-              <button type="submit" className="inline-flex h-12 items-center rounded-[3px] bg-forest px-7 font-semibold text-white">Unsubscribe</button>
+              <button type="submit" className="inline-flex h-12 items-center rounded-full bg-forest px-7 font-semibold text-white">Unsubscribe</button>
             </form>
           ) : (
-            <Link href="/events" className="mt-8 inline-flex h-12 items-center rounded-[3px] bg-forest px-7 font-semibold text-white">See our events</Link>
+            <Link href="/events" className="mt-8 inline-flex h-12 items-center rounded-full bg-forest px-7 font-semibold text-white">See our events</Link>
           )}
         </div>
       </main>

@@ -1,7 +1,8 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
 import { DEFAULT_SHARE_IMAGE, SAME_AS, SITE_URL } from "@/lib/seo";
-import "@fontsource-variable/open-sans/wght.css";
+import "@fontsource-variable/space-grotesk/wght.css";
+import "@fontsource-variable/dm-sans/wght.css";
 import "./globals.css";
 import { MotionProvider } from "@/components/site/motion";
 import { AskWidget } from "@/components/site/ask-widget";

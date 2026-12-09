@@ -139,7 +139,7 @@ export default function TrainingCapacityBuildingPage() {
 
         <Section>
           <div className="prose-body grid gap-x-12 gap-y-6 text-stone lg:grid-cols-12">
-            <P className="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] leading-snug text-ink lg:col-span-6">
+            <P className="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] leading-snug tracking-[-0.015em] text-ink lg:col-span-6">
               At TCoEFS, we believe that solving Nigeria's food security
               challenge is not just about technology or infrastructure: it is
               about people. We invest heavily in human capital development,
@@ -167,7 +167,7 @@ export default function TrainingCapacityBuildingPage() {
               const Icon = area.icon;
               return (
                 <Reveal as="li" key={area.title} delay={(i % 3) * 0.07}>
-                  <article className="flex h-full flex-col rounded-[2px] bg-paper p-8 ring-1 ring-ink/10">
+                  <article className="flex h-full flex-col rounded-[24px] bg-paper p-8 ring-1 ring-ink/10">
                     <Icon strokeWidth={1.2} className="size-7 text-pine" />
                     <h3 className="display display-sm mt-10 text-ink">
                       {area.title}

@@ -26,7 +26,7 @@ export function TeamCard({
           className="transition-transform duration-700 ease-soft group-hover:scale-[1.025] motion-reduce:transition-none"
         />
       </div>
-      <h3 className="mt-3.5 font-display text-[1.0625rem] font-medium leading-snug text-ink decoration-pine/40 underline-offset-[0.2em] group-hover:underline sm:text-[1.125rem]">
+      <h3 className="mt-3.5 font-display text-[1.0625rem] font-medium leading-snug tracking-[-0.005em] text-ink decoration-pine/40 underline-offset-[0.2em] group-hover:underline sm:text-[1.125rem]">
         {profile.name}
       </h3>
       {showRole && profile.role && (

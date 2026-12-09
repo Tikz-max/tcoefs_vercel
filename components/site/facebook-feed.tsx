@@ -41,7 +41,7 @@ export function FacebookFeed({ height = 900 }: { height?: number }) {
 
   return (
     <div ref={box} className="w-full">
-      <div className="mx-auto overflow-hidden rounded-[2px] bg-white ring-1 ring-black/[0.06]" style={{ maxWidth: 500, height }}>
+      <div className="mx-auto overflow-hidden rounded-[20px] bg-white ring-1 ring-black/[0.06]" style={{ maxWidth: 500, height }}>
         {near && width > 0 ? (
           <iframe
             key={width}

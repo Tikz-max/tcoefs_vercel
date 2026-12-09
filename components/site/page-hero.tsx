@@ -80,7 +80,7 @@ export function PageHero({
 
         <Kinetic
           text={clean}
-          className="mt-5 max-w-5xl text-[clamp(2rem,3.6vw,3rem)] font-light leading-[1.15]"
+          className="mt-5 max-w-5xl text-[clamp(2.5rem,6vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.045em]"
         />
 
         {lede && <p className="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-white/80 sm:text-[1.125rem]">{lede}</p>}
@@ -88,7 +88,7 @@ export function PageHero({
         {meta && (
           <ul className="mt-7 flex flex-wrap gap-2">
             {meta.map((m) => (
-              <li key={m} className="rounded-[3px] border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.85rem] font-medium text-white backdrop-blur">
+              <li key={m} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.85rem] font-medium text-white backdrop-blur">
                 {m}
               </li>
             ))}

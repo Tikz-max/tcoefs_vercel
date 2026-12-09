@@ -91,10 +91,10 @@ export default function TrainingExtensionPage() {
             title="Training *initiatives.*"
           />
           <Reveal className="mt-12">
-            <article className="grid overflow-hidden rounded-[2px] bg-paper ring-1 ring-ink/10 lg:grid-cols-12">
+            <article className="grid overflow-hidden rounded-[24px] bg-paper ring-1 ring-ink/10 lg:grid-cols-12">
               <div className="flex flex-col justify-between gap-12 bg-lime p-9 text-ink sm:p-12 lg:col-span-4">
                 <p className="eyebrow">Short course</p>
-                <p className="display text-[clamp(2rem,3vw,2.5rem)] leading-[1.1]">
+                <p className="display text-[clamp(2.5rem,4.4vw,3.75rem)] leading-[0.98]">
                   16 Feb
                   <span className="block italic opacity-70">to 1 Mar</span>
                   2026

@@ -121,7 +121,7 @@ export default function SheepGoatBreedingPage() {
               <Reveal as="li" key={m.title} delay={i * 0.04} className="grid gap-x-10 gap-y-2 border-b border-line py-7 lg:grid-cols-12">
                 <p className="text-[0.95rem] font-semibold text-pine lg:col-span-3">{m.date}</p>
                 <div className="lg:col-span-8">
-                  <h3 className="font-display text-[1.3rem] font-semibold text-ink">
+                  <h3 className="font-display text-[1.3rem] font-bold tracking-[-0.02em] text-ink">
                     {m.href ? (
                       <Link href={m.href} className="group inline-flex items-center gap-1.5 hover:text-pine">
                         {m.title}

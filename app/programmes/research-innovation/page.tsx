@@ -95,7 +95,7 @@ export default function ResearchInnovationPage() {
         <Section>
           <div className="prose-body grid gap-x-12 gap-y-6 text-stone lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <P className="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] leading-snug text-ink">
+              <P className="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] leading-snug tracking-[-0.015em] text-ink">
                 The TETFund Centre of Excellence in Food Security conducts
                 applied, interdisciplinary research focused on strengthening
                 sustainable agricultural systems, climate resilience, livestock

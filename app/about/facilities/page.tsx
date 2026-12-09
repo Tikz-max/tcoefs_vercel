@@ -156,7 +156,7 @@ export default function FacilitiesPage() {
             className="!absolute inset-0"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/10" />
-          <div className="shell relative grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:py-40">
+          <div className="shell relative grid gap-12 py-24 sm:py-32 lg:grid-cols-12 lg:py-40">
             <div className="lg:col-span-6">
               <SectionHeader
                 tone="dark"

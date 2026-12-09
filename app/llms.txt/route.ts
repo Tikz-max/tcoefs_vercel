@@ -23,7 +23,6 @@ export async function GET() {
     `- [Sheep and goat breeding](${SITE_URL}/programmes/sheep-goat-breeding): artificial insemination, laparoscopic AI and embryo transfer`,
     `- [Research areas](${SITE_URL}/programmes/research-innovation)`,
     `- [Research repository](${SITE_URL}/publications): peer-reviewed papers with abstracts and DOIs`,
-    `- [Food security data](${SITE_URL}/data): Nigeria's undernourishment, food insecurity, food production and farming figures beside Sub-Saharan Africa and the world (FAO and World Bank data)`,
     `- [Postgraduate programmes](${SITE_URL}/programmes/postgraduate)`,
     `- [Training and extension](${SITE_URL}/programmes/training-extension)`,
     `- [Facilities](${SITE_URL}/about/facilities)`,

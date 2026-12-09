@@ -130,18 +130,18 @@ export default function PostgraduateProgrammesPage() {
 
         <section className="bg-paper pb-4">
           <div className="shell grid gap-4 sm:grid-cols-2">
-            <div className="rounded-[2px] bg-forest p-7 text-white sm:p-8">
-              <span className="inline-flex items-center gap-2 rounded-[3px] bg-lime px-3 py-1 text-[0.8rem] font-semibold text-ink">
+            <div className="rounded-[24px] bg-forest p-7 text-white sm:p-8">
+              <span className="inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1 text-[0.8rem] font-semibold text-ink">
                 <span className="size-2 rounded-full bg-forest" /> Running now
               </span>
-              <h3 className="mt-5 font-display text-[1.6rem] font-semibold">Master&apos;s (MSc) programmes</h3>
+              <h3 className="mt-5 font-display text-[1.6rem] font-bold tracking-[-0.025em]">Master&apos;s (MSc) programmes</h3>
               <p className="mt-2 text-white/75">Teaching is under way and students are writing their examinations.</p>
             </div>
-            <div className="rounded-[2px] border border-dashed border-ink/25 bg-white p-7 sm:p-8">
-              <span className="inline-flex items-center gap-2 rounded-[3px] bg-mist px-3 py-1 text-[0.8rem] font-semibold text-stone">
+            <div className="rounded-[24px] border border-dashed border-ink/25 bg-white p-7 sm:p-8">
+              <span className="inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1 text-[0.8rem] font-semibold text-stone">
                 <span className="size-2 rounded-full bg-stone/50" /> Awaiting accreditation
               </span>
-              <h3 className="mt-5 font-display text-[1.6rem] font-semibold text-ink">PhD programmes</h3>
+              <h3 className="mt-5 font-display text-[1.6rem] font-bold tracking-[-0.025em] text-ink">PhD programmes</h3>
               <p className="mt-2 text-stone">Developed and ready; admissions will open once accreditation is granted.</p>
             </div>
           </div>

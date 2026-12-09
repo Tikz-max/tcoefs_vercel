@@ -38,9 +38,9 @@ export default async function EventsPage() {
         />
         <section className="bg-mist py-16 sm:py-24">
           <div className="shell">
-            <div className="mb-12 grid gap-6 rounded-[2px] bg-forest p-7 text-white sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="mb-12 grid gap-6 rounded-[24px] bg-forest p-7 text-white sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <h2 className="font-display text-[1.5rem] font-semibold">Never miss an event</h2>
+                <h2 className="font-display text-[1.5rem] font-bold tracking-[-0.02em]">Never miss an event</h2>
                 <p className="mt-1 max-w-xl text-white/75">
                   Add the Centre&apos;s events calendar to your phone or computer. New events appear in it by themselves. Or read our{" "}
                   <Link href="/news/newsletters-events" className="font-semibold text-lime underline-offset-4 hover:underline">newsletters</Link>.
@@ -54,13 +54,13 @@ export default async function EventsPage() {
             </div>
             {upcoming.length > 0 && (
               <div className="mb-16">
-                <h2 className="display text-[clamp(1.75rem,2.6vw,2.25rem)] text-ink">Upcoming</h2>
+                <h2 className="display text-[clamp(2rem,4vw,3.5rem)] text-ink">Upcoming</h2>
                 <div className="mt-8">
                   <EventArchive events={upcoming} />
                 </div>
               </div>
             )}
-            <h2 className="display text-[clamp(1.75rem,2.6vw,2.25rem)] text-ink">Past events</h2>
+            <h2 className="display text-[clamp(2rem,4vw,3.5rem)] text-ink">Past events</h2>
             <div className="mt-8">
               <EventArchive events={past} />
             </div>

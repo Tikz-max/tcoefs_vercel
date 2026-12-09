@@ -10,7 +10,7 @@ export function ShareEvent({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState(false);
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(title);
-  const btn = "inline-flex h-11 items-center gap-2 rounded-[3px] border border-ink/15 bg-white px-4 text-[0.9rem] font-semibold text-ink transition-colors hover:border-ink";
+  const btn = "inline-flex h-11 items-center gap-2 rounded-full border border-ink/15 bg-white px-4 text-[0.9rem] font-semibold text-ink transition-colors hover:border-ink";
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
@@ -68,14 +68,14 @@ export function EventMedia({ flyer, photos, video, title }: { flyer?: string; ph
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          className="group relative mb-4 block aspect-video w-full overflow-hidden rounded-[2px] bg-forest text-white"
+          className="group relative mb-4 block aspect-video w-full overflow-hidden rounded-[24px] bg-forest text-white"
           aria-label={`Watch the film: ${title}`}
         >
           <Image src={`https://i.ytimg.com/vi/${video}/hqdefault.jpg`} alt="" fill unoptimized sizes="(min-width:1024px) 60vw, 100vw" className="object-cover opacity-70 transition-transform duration-700 group-hover:scale-[1.03]" />
-          <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink transition-transform group-hover:scale-110">
+          <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-lime text-ink transition-transform group-hover:scale-110">
             <Play className="ml-1 size-7" />
           </span>
-          <span className="absolute bottom-5 left-6 font-display text-[1.1rem] font-semibold">Watch the film</span>
+          <span className="absolute bottom-5 left-6 font-display text-[1.1rem] font-bold">Watch the film</span>
         </button>
       )}
       {photos.length > 0 && (
@@ -85,7 +85,7 @@ export function EventMedia({ flyer, photos, video, title }: { flyer?: string; ph
               <button
                 type="button"
                 onClick={() => setOpen(i + (flyer ? 1 : 0))}
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-mist"
+                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-mist"
                 aria-label={`Open photograph ${i + 1} from ${title}`}
               >
                 <Image src={src} alt="" fill sizes="(min-width:1024px) 20vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -115,7 +115,7 @@ export function EventMedia({ flyer, photos, video, title }: { flyer?: string; ph
             <div className="relative mt-4 flex flex-1 items-center justify-center">
               {playing && video && (
                 <iframe
-                  className="aspect-video max-h-full w-full max-w-6xl rounded-[2px]"
+                  className="aspect-video max-h-full w-full max-w-6xl rounded-2xl"
                   src={`https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0`}
                   title={title}
                   allow="autoplay; encrypted-media; picture-in-picture"
@@ -146,7 +146,7 @@ export function FlyerButton({ src, title }: { src: string; title: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="group relative block w-full overflow-hidden rounded-[2px] bg-mist ring-1 ring-black/[0.06]" aria-label={`Open the flyer for ${title}`}>
+      <button type="button" onClick={() => setOpen(true)} className="group relative block w-full overflow-hidden rounded-[20px] bg-mist ring-1 ring-black/[0.06]" aria-label={`Open the flyer for ${title}`}>
         <Image src={src} alt={`Flyer: ${title}`} width={900} height={1100} sizes="(min-width:1024px) 30vw, 100vw" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]" />
       </button>
       <Dialog.Root open={open} onOpenChange={setOpen}>

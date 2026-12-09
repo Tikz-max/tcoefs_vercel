@@ -203,7 +203,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               )}
             </div>
             <div className="lg:col-span-4 lg:col-start-9">
-              <div className="relative aspect-[4/5] max-w-[13rem] overflow-hidden rounded-[2px] bg-forest sm:max-w-xs lg:max-w-none">
+              <div className="relative aspect-[4/5] max-w-[13rem] overflow-hidden rounded-[24px] bg-forest sm:max-w-xs lg:max-w-none">
                 <Portrait
                   profile={profile}
                   priority
@@ -334,7 +334,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
                     {profile.qualifications.map((qualification) => (
                       <li
                         key={qualification}
-                        className="border-b border-line py-3.5 font-display text-[1.2rem] text-ink first:pt-0 last:border-b-0"
+                        className="border-b border-line py-3.5 font-display text-[1.2rem] tracking-[-0.01em] text-ink first:pt-0 last:border-b-0"
                       >
                         {qualification}
                       </li>
@@ -352,7 +352,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
                     {profile.researchInterests.map((interest) => (
                       <li
                         key={interest}
-                        className="rounded-[3px] border border-ink/20 px-4 py-2 text-[0.9rem] text-ink"
+                        className="rounded-full border border-ink/20 px-4 py-2 text-[0.9rem] text-ink"
                       >
                         {interest}
                       </li>
