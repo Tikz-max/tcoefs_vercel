@@ -9,7 +9,7 @@ export default function GlobalGoals() {
         <SectionHeader
           eyebrow="The Global Goals"
           title="Our work and the Sustainable Development Goals"
-          lede="The Centre supports Nigeria's progress towards the 2030 Agenda through research, postgraduate training and enterprise for food security."
+          lede="Our research, postgraduate training and enterprise contribute to eight of the 17 Global Goals, led by Goal 2, Zero Hunger."
         />
         <div className="mt-12">
           <SdgMosaic />

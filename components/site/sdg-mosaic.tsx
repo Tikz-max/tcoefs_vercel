@@ -50,21 +50,23 @@ const GOALS: Goal[] = [
  * 10 x 5, with the detail panel beside it on large screens (4 more columns
  * of the same cell size, so every tile stays square).
  */
+const CORE = GOALS.filter((x) => x.centre).length;
+
 const LAYOUT = `
 .sdg-grid{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(10,1fr);aspect-ratio:1/2;grid-template-areas:
-"g2 g2 g2 g2 g3" "g2 g2 g2 g2 g6" "g2 g2 g2 g2 g7" "g2 g2 g2 g2 g9"
-"g1 g1 g4 g4 g10" "g1 g1 g4 g4 g11" "g5 g5 g8 g8 g12" "g5 g5 g8 g8 g14"
-"g13 g13 g15 g15 g16" "g13 g13 g15 g15 g17"}
+"g2 g2 g2 g2 g17" "g2 g2 g2 g2 g3" "g2 g2 g2 g2 g6" "g2 g2 g2 g2 g7"
+"g1 g1 g4 g4 g9" "g1 g1 g4 g4 g10" "g5 g5 g8 g8 g11" "g5 g5 g8 g8 g12"
+"g13 g13 g15 g15 g14" "g13 g13 g15 g15 g16"}
 @media(min-width:768px){.sdg-grid{grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(5,1fr);aspect-ratio:2/1;grid-template-areas:
 "g2 g2 g2 g2 g1 g1 g4 g4 g5 g5" "g2 g2 g2 g2 g1 g1 g4 g4 g5 g5"
 "g2 g2 g2 g2 g8 g8 g13 g13 g15 g15" "g2 g2 g2 g2 g8 g8 g13 g13 g15 g15"
-"g3 g6 g7 g9 g10 g11 g12 g14 g16 g17"}}`;
+"g17 g3 g6 g7 g9 g10 g11 g12 g14 g16"}}`;
 
 /**
  * The 17 Sustainable Development Goals as a mosaic of their official icons,
- * after fao.org. Pointing at, focusing or tapping a goal fades the others
- * and shows, beside the grid, what the Centre does towards it (or, for goals
- * outside its work, the goal as the United Nations words it).
+ * after fao.org. The eight goals the Centre works towards are in colour and
+ * can be pointed at, focused or tapped to show, beside the grid, what the
+ * Centre does towards each. The other nine stay grey, for context only.
  */
 export function SdgMosaic() {
   const [active, setActive] = useState<number | null>(null);
@@ -137,19 +139,34 @@ export function SdgMosaic() {
             </>
           ) : (
             <>
-              <p className="text-[1.375rem] font-light leading-snug">Point at or select a goal to see how the Centre contributes to it.</p>
+              <p className="text-[0.75rem] font-bold uppercase tracking-[0.07em] text-white/70">{CORE} of 17 goals</p>
+              <p className="mt-2 text-[1.375rem] font-light leading-snug">Our work contributes to the goals shown in colour.</p>
               <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/80">
-                Ending hunger sits at the centre of the 2030 Agenda. Our research, training and enterprise work towards Goal 2 and
-                the goals around it.
+                Zero Hunger is our mandate. Point at or select a coloured goal to see what the Centre does towards it.
               </p>
             </>
           )}
         </div>
 
         {/* Tiles */}
-        <div className="sdg-grid grid" role="group" aria-label="The 17 Sustainable Development Goals">
+        <div className="sdg-grid grid" role="group" aria-label={`The 17 Sustainable Development Goals; the ${CORE} in colour are those the Centre works towards`}>
           {GOALS.map((x) => {
             const on = x.n === active;
+            const icon = `/sdg/goal-${String(x.n).padStart(2, "0")}.webp`;
+            if (!x.centre)
+              return (
+                <div
+                  key={x.n}
+                  role="img"
+                  aria-label={`Goal ${x.n}: ${x.name}, not a focus of the Centre's work`}
+                  title={`Goal ${x.n}: ${x.name}`}
+                  style={{ gridArea: `g${x.n}` }}
+                  className="relative overflow-hidden bg-[#d5dad6]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized icons, kept out of the image optimiser */}
+                  <img src={icon} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full opacity-90" />
+                </div>
+              );
             return (
               <button
                 key={x.n}
@@ -165,7 +182,7 @@ export function SdgMosaic() {
                 }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- small pre-sized icons, kept out of the image optimiser */}
-                <img src={`/sdg/goal-${String(x.n).padStart(2, "0")}.webp`} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full" />
+                <img src={icon} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full" />
                 {on && (
                   <span
                     aria-hidden="true"
@@ -182,7 +199,19 @@ export function SdgMosaic() {
           })}
         </div>
       </div>
-      <p className="mt-4 max-w-4xl text-[0.75rem] leading-relaxed text-stone">
+      <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-[0.875rem] text-ink">
+        <li className="flex items-center gap-2.5">
+          <span aria-hidden="true" className="grid size-4 grid-cols-2 overflow-hidden">
+            <span style={{ background: "#D19F2E" }} /><span style={{ background: "#C42738" }} /><span style={{ background: "#4E7A47" }} /><span style={{ background: "#27426D" }} />
+          </span>
+          Goals the Centre works towards
+        </li>
+        <li className="flex items-center gap-2.5 text-stone">
+          <span aria-hidden="true" className="size-4 bg-[#d5dad6]" />
+          Other goals of the 2030 Agenda
+        </li>
+      </ul>
+      <p className="mt-3 max-w-4xl text-[0.75rem] leading-relaxed text-stone">
         The content of this website has not been approved by the United Nations and does not reflect the views of the United Nations or
         its officials or Member States. Sustainable Development Goal icons: United Nations.
       </p>
