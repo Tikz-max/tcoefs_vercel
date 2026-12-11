@@ -52,13 +52,25 @@ export function SpotlightRail() {
         <div className="mt-2">
           <Rail label="stories">
             {fieldNotes.map((n) => (
-              <article key={n.title} className="group relative h-[24rem] w-[18.5rem] shrink-0 snap-start overflow-hidden rounded-[8px] text-white sm:w-[21rem]">
+              <article key={n.title} className="group relative h-[24rem] w-[18.5rem] shrink-0 snap-start overflow-hidden rounded-[8px] text-white transition-transform duration-300 has-[a:hover]:-translate-y-0.5 has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-pine sm:w-[21rem]">
+                {n.href && (
+                  <a href={n.href} {...(/^https?:/.test(n.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="absolute inset-0 z-10 outline-none">
+                    <span className="sr-only">{n.title}</span>
+                  </a>
+                )}
                 <Image src={n.image} alt={n.alt} fill sizes="336px" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                 <div className="absolute inset-x-5 bottom-5">
                   <span className="rounded-full bg-lime px-2.5 py-1 text-[0.75rem] font-semibold text-ink">{n.date}</span>
-                  <h3 className="mt-3 font-display text-[1.25rem] font-bold leading-snug tracking-[-0.02em]">{n.title}</h3>
+                  <h3 className="mt-3 font-display text-[1.25rem] font-bold leading-snug tracking-[-0.02em]">
+                    {n.title}
+                  </h3>
                   <p className="mt-1.5 line-clamp-3 text-[0.875rem] leading-relaxed text-white/80">{n.body}</p>
+                  {n.href && (
+                    <span aria-hidden className="mt-2 inline-flex items-center gap-1 text-[0.875rem] font-semibold text-lime underline-offset-4 group-hover:underline">
+                      Read the story <ArrowUpRight className="size-4" />
+                    </span>
+                  )}
                 </div>
               </article>
             ))}
