@@ -4,9 +4,8 @@ import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
 import { ButtonLink, Section, SectionHeader } from "@/components/site/ui";
 import { CtaPanel } from "@/components/site/blocks";
-import { IndicatorTable } from "@/components/data/indicator-table";
-import { IndicatorPanel } from "@/components/data/indicator-panel";
-import { anchor, formatValue, getFoodSecurity, latest, longDate } from "@/lib/data/food-security";
+import { IndicatorExplorer } from "@/components/data/indicator-explorer";
+import { formatValue, getFoodSecurity, latest, longDate } from "@/lib/data/food-security";
 import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 86400;
@@ -24,6 +23,7 @@ export default async function DataPage() {
   const indicators = await getFoodSecurity();
   const years = indicators.map((i) => latest(i.series.NGA)?.[0]).filter((y): y is number => !!y);
   const newest = Math.max(...years);
+  const oldest = Math.min(...indicators.flatMap((i) => (i.series.NGA ?? []).map((p) => p[0])));
   const v = (id: string, area: "NGA" | "WLD" = "NGA") => {
     const ind = indicators.find((i) => i.id === id);
     const pt = latest(ind?.series[area]);
@@ -44,12 +44,12 @@ export default async function DataPage() {
     "@type": "Dataset",
     name: "Food security indicators for Nigeria, Sub-Saharan Africa and the world",
     description:
-      "Undernourishment, food insecurity, food production, cereal yield, agriculture's share of GDP and agricultural employment, 2000 to the latest year, compiled from World Bank open data (FAO, ILO and national accounts).",
+      `Undernourishment, food insecurity, food production, cereal yield, agriculture's share of GDP and agricultural employment, from ${oldest} where available to the latest year, compiled from World Bank open data (FAO, ILO and national accounts).`,
     url: "https://www.tcoefs-unijos.org/data",
     creator: { "@id": "https://www.tcoefs-unijos.org/#organization" },
     isBasedOn: "https://data.worldbank.org",
     spatialCoverage: ["Nigeria", "Sub-Saharan Africa", "World"],
-    temporalCoverage: `2000/${newest}`,
+    temporalCoverage: `${oldest}/${newest}`,
     license: "https://creativecommons.org/licenses/by/4.0/",
     variableMeasured: indicators.map((i) => i.title),
   };
@@ -69,26 +69,14 @@ export default async function DataPage() {
           imagePosition="center 60%"
         />
 
-        <Section>
-          <SectionHeader
-            eyebrow="The headline"
-            index="01"
-            title="Where Nigeria *stands.*"
-            lede={headline}
-          />
-          <div className="mt-12">
-            <IndicatorTable indicators={indicators} caption="Seven food security indicators for Nigeria, Sub-Saharan Africa and the world" />
-          </div>
-        </Section>
-
         <Section tone="mist">
-          <SectionHeader eyebrow="Indicators" index="02" title="Each measure, *since 2000.*" lede="Point at or tap a chart to read any year, switch to the table, or download the figures as CSV." />
-          <div className="mt-12 space-y-5">
-            {indicators.map((ind) => (
-              <article key={ind.id} id={anchor(ind.id)} className="scroll-mt-32 rounded-[14px] border border-[#dfe3e0] bg-white p-5 sm:p-8">
-                <IndicatorPanel ind={ind} />
-              </article>
-            ))}
+          <SectionHeader eyebrow="The headline" index="01" title="Where Nigeria *stands.*" lede={headline} />
+          <p className="mt-6 max-w-2xl text-[0.9375rem] leading-relaxed text-stone">
+            Select an indicator to see its full series. Compare Nigeria with Sub-Saharan Africa and the world, set the years,
+            switch to bars, a map of every country or a table, and download the figures.
+          </p>
+          <div className="mt-10">
+            <IndicatorExplorer indicators={indicators} />
           </div>
           {updated && <p className="mt-6 text-[0.8125rem] text-stone">World Bank data last updated {longDate(updated)}.</p>}
         </Section>
@@ -96,7 +84,7 @@ export default async function DataPage() {
         <Section>
           <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <SectionHeader eyebrow="About these figures" index="03" title="Where the numbers *come from.*" className="lg:!grid-cols-1" />
+              <SectionHeader eyebrow="About these figures" index="02" title="Where the numbers *come from.*" className="lg:!grid-cols-1" />
             </div>
             <div className="prose-body space-y-5 text-stone lg:col-span-6 lg:col-start-7">
               <p>

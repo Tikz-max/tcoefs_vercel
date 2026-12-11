@@ -2,118 +2,106 @@
 
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ChevronRight, X } from "lucide-react";
-import { IndicatorPanel } from "@/components/data/indicator-panel";
-import { formatValue, latest, suffix, type Indicator, type Point } from "@/lib/data/food-format";
+import { Info, X } from "lucide-react";
+import { Trend, makeFmt } from "@/components/data/charts";
+import { Details, IndicatorPanel } from "@/components/data/indicator-panel";
+import { clip, latest, type Indicator, type Point } from "@/lib/data/food-format";
 
-/** A small grey trend line with the latest point marked, as on the World Bank's country pages. */
-function Spark({ pts }: { pts: Point[] }) {
-  const W = 120;
-  const H = 32;
-  const xs = pts.map((p) => p[0]);
-  const vs = pts.map((p) => p[1]);
-  const [x0, x1, lo, hi] = [Math.min(...xs), Math.max(...xs), Math.min(...vs), Math.max(...vs)];
-  const sx = (v: number) => 2 + ((v - x0) / Math.max(1, x1 - x0)) * (W - 6);
-  const sy = (v: number) => H - 3 - ((v - lo) / (hi - lo || 1)) * (H - 6);
-  const d = pts.map((p, i) => `${i ? "L" : "M"}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join("");
-  const end = pts[pts.length - 1];
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true" className="block">
-      <path d={d} fill="none" stroke="#8b949c" strokeWidth={1.5} strokeLinejoin="round" />
-      <circle cx={sx(end[0])} cy={sy(end[1])} r={2.5} fill="#1a5fa8" />
-    </svg>
-  );
-}
+const TREND_FROM = 2000;
 
-function Value({ pt, ind, strong }: { pt?: Point; ind: Indicator; strong?: boolean }) {
-  if (!pt) return <span className="text-[#6b737b]">–</span>;
+function Compare({ label, pt, ind }: { label: string; pt?: Point; ind: Indicator }) {
   return (
-    <span className="tabular-nums">
-      <span className={strong ? "font-semibold text-ink" : "text-[#374047]"}>
-        {formatValue(pt[1], ind.format)}
-        {suffix(ind.format)}
+    <p className="flex items-baseline justify-between gap-3 text-[0.8125rem]">
+      <span className="text-[#6b737b]">{label}</span>
+      <span className="tabular-nums text-[#2b3238]">
+        {pt ? makeFmt(ind.format)(pt[1]) : "–"}
+        {pt && <span className="ml-1 text-[0.75rem] text-[#8a9298]">({pt[0]})</span>}
       </span>
-      <span className="ml-1 text-[0.75rem] text-[#6b737b]">({pt[0]})</span>
-    </span>
+    </p>
   );
 }
 
 /**
- * Indicators as rows, after the World Bank's country pages: the indicator's
- * official name, its trend since 2000, and the most recent value for Nigeria,
- * Sub-Saharan Africa and the world. A row opens the indicator in full.
+ * Indicators as rows, after the country pages on data.worldbank.org:
+ * the indicator, Nigeria's most recent value, and its trend since 2000 with
+ * the lowest and highest values marked. A row opens the indicator in full;
+ * on the data page `onSelect` shows it in the explorer instead.
  */
-export function IndicatorTable({ indicators, ids, caption }: { indicators: Indicator[]; ids?: string[]; caption: string }) {
+export function IndicatorTable({
+  indicators,
+  ids,
+  caption,
+  onSelect,
+  selected,
+}: {
+  indicators: Indicator[];
+  ids?: string[];
+  caption: string;
+  onSelect?: (id: string) => void;
+  selected?: string;
+}) {
   const items = (ids ? ids.map((id) => indicators.find((i) => i.id === id)) : indicators).filter(
     (i): i is Indicator => !!i && !!latest(i.series.NGA),
   );
   const [open, setOpen] = useState<string | null>(null);
   const cur = items.find((i) => i.id === open);
-  const first = items.flatMap((i) => i.series.NGA!.map((p) => p[0]));
-  const from = first.length ? Math.min(...first) : 2000;
+  const pick = (id: string) => (onSelect ? onSelect(id) : setOpen(id));
 
   return (
     <Dialog.Root open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
-      <div className="overflow-hidden rounded-[14px] border border-[#dfe3e0] bg-white">
-        <table className="block w-full border-collapse text-left md:table">
+      <div className="overflow-hidden rounded-[6px] border border-[#dde1e4] bg-white">
+        <table className="block w-full border-collapse text-left md:table md:table-fixed">
           <caption className="sr-only">{caption}</caption>
-          <thead className="hidden border-b border-[#e1e4e7] bg-[#f6f7f6] text-[0.75rem] font-semibold uppercase tracking-[0.04em] text-[#5c656d] md:table-header-group">
+          <thead className="hidden border-b border-[#dde1e4] text-[0.8125rem] font-semibold text-[#3b434a] md:table-header-group">
             <tr>
-              <th scope="col" className="px-6 py-3">Indicator</th>
-              <th scope="col" className="px-4 py-3">Trend, {from} to latest</th>
-              <th scope="col" className="px-4 py-3 text-right">Nigeria</th>
-              <th scope="col" className="hidden px-4 py-3 text-right lg:table-cell">Sub-Saharan Africa</th>
-              <th scope="col" className="px-6 py-3 text-right">World</th>
+              <th scope="col" className="px-6 py-3.5 md:w-[40%] lg:w-[34%]">Indicator</th>
+              <th scope="col" className="px-4 py-3.5 md:w-[24%] lg:w-[18%]">Most recent value</th>
+              <th scope="col" className="px-4 py-3.5">Trend</th>
+              <th scope="col" className="hidden px-6 py-3.5 lg:table-cell lg:w-[24%]">Compared with</th>
             </tr>
           </thead>
           <tbody className="block md:table-row-group">
             {items.map((ind) => {
-              const ng = latest(ind.series.NGA);
+              const ng = latest(ind.series.NGA)!;
+              const fmt = makeFmt(ind.format);
+              const on = selected === ind.id;
               return (
                 <tr
                   key={ind.id}
-                  onClick={() => setOpen(ind.id)}
-                  className="group block cursor-pointer border-t border-[#eceef0] align-middle md:table-row transition-colors first:border-t-0 hover:bg-[#f6f8fb] md:first:border-t-0"
+                  onClick={() => pick(ind.id)}
+                  className={`group block cursor-pointer border-t border-[#eceef0] align-middle transition-colors first:border-t-0 md:table-row ${on ? "bg-[#eef4fb]" : "hover:bg-[#f6f8fa]"}`}
                 >
-                  <th scope="row" className="block px-5 pt-4 font-normal md:table-cell md:px-6 md:py-4">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setOpen(ind.id);
-                      }}
-                      className="text-left text-[0.9375rem] font-semibold leading-snug text-[#1a5fa8] underline-offset-2 group-hover:underline focus-visible:underline"
-                    >
-                      {ind.name}
-                    </button>
-                    <span className="mt-0.5 block text-[0.75rem] text-[#6b737b]">{ind.source}</span>
+                  <th scope="row" className="block px-5 pt-4 font-normal md:table-cell md:px-6 md:py-5">
+                    <span className="flex items-start gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          pick(ind.id);
+                        }}
+                        aria-current={on || undefined}
+                        className="text-left text-[0.9375rem] font-semibold leading-snug text-[#1a5fa8] underline-offset-2 group-hover:underline focus-visible:underline"
+                      >
+                        {ind.name}
+                      </button>
+                      <span onClick={(e) => e.stopPropagation()} className="contents">
+                        <Details ind={ind} className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[#8a9298] hover:bg-[#e6ebf0] hover:text-[#1a5fa8]">
+                          <Info aria-hidden="true" className="size-3.5" />
+                        </Details>
+                      </span>
+                    </span>
+                    <span className="mt-1 block text-[0.75rem] text-[#6b737b]">{ind.source}</span>
                   </th>
-                  <td className="hidden px-4 py-4 md:table-cell">
-                    <Spark pts={ind.series.NGA!} />
+                  <td className="block px-5 pt-3 md:table-cell md:px-4 md:py-5 md:align-middle">
+                    <span className="text-[1.75rem] font-semibold leading-none text-ink tabular-nums">{fmt(ng[1])}</span>
+                    <span className="ml-2 text-[0.8125rem] text-[#6b737b] tabular-nums md:ml-0 md:mt-1.5 md:block">({ng[0]})</span>
                   </td>
-                  <td className="block px-5 pb-4 pt-2 md:table-cell md:px-4 md:py-4 md:text-right">
-                    <span className="flex items-end justify-between gap-4 md:block">
-                      <span className="text-[0.9375rem]">
-                        <span className="mr-2 text-[0.75rem] text-[#6b737b] md:hidden">Nigeria</span>
-                        <Value pt={ng} ind={ind} strong />
-                      </span>
-                      <span className="md:hidden">
-                        <Spark pts={ind.series.NGA!} />
-                      </span>
-                    </span>
-                    <span className="mt-1 block text-[0.8125rem] md:hidden">
-                      <span className="mr-2 text-[0.75rem] text-[#6b737b]">World</span>
-                      <Value pt={latest(ind.series.WLD)} ind={ind} />
-                    </span>
+                  <td className="block px-5 pb-1 pt-4 md:table-cell md:px-4 md:py-4">
+                    <Trend points={clip(ind.series.NGA, TREND_FROM, 9999)} format={ind.format} label={`${ind.name}, Nigeria`} />
                   </td>
-                  <td className="hidden px-4 py-4 text-right text-[0.875rem] lg:table-cell">
-                    <Value pt={latest(ind.series.SSF)} ind={ind} />
-                  </td>
-                  <td className="hidden px-6 py-4 text-right text-[0.875rem] md:table-cell">
-                    <span className="inline-flex items-center gap-2">
-                      <Value pt={latest(ind.series.WLD)} ind={ind} />
-                      <ChevronRight aria-hidden="true" className="size-4 text-[#9aa1a8] transition-colors group-hover:text-[#1a5fa8]" />
-                    </span>
+                  <td className="block space-y-1 px-5 pb-4 pt-2 md:hidden lg:table-cell lg:px-6 lg:py-5">
+                    <Compare label="Sub-Saharan Africa" pt={latest(ind.series.SSF)} ind={ind} />
+                    <Compare label="World" pt={latest(ind.series.WLD)} ind={ind} />
                   </td>
                 </tr>
               );
@@ -123,9 +111,9 @@ export function IndicatorTable({ indicators, ids, caption }: { indicators: Indic
       </div>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[80] bg-[#0d1512]/50 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-[80] bg-[#0d1512]/50" />
         <Dialog.Content
-          className="fixed left-1/2 top-1/2 z-[90] max-h-[92svh] w-[min(52rem,calc(100vw-1.5rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[10px] bg-white outline-none shadow-[0_24px_60px_-20px_rgb(0_0_0_/_0.4)] data-[state=open]:animate-in data-[state=open]:fade-in-0"
+          className="fixed left-1/2 top-1/2 z-[90] max-h-[92svh] w-[min(56rem,calc(100vw-1.5rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[6px] bg-white outline-none shadow-[0_24px_60px_-20px_rgb(0_0_0_/_0.4)]"
           aria-describedby={undefined}
           tabIndex={-1}
           onOpenAutoFocus={(e) => {
@@ -135,9 +123,9 @@ export function IndicatorTable({ indicators, ids, caption }: { indicators: Indic
         >
           {cur && (
             <>
-              <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#e1e4e7] bg-white px-5 py-3 sm:px-7">
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-[#e1e4e7] bg-white px-5 py-2.5 sm:px-7">
                 <p className="text-[0.8125rem] text-[#5c656d]">Food security data · Nigeria</p>
-                <Dialog.Close className="grid size-9 place-items-center rounded-[6px] text-ink hover:bg-[#f1f3f4]" aria-label="Close">
+                <Dialog.Close className="grid size-9 place-items-center rounded-[4px] text-ink hover:bg-[#f1f3f4]" aria-label="Close">
                   <X className="size-5" />
                 </Dialog.Close>
               </div>

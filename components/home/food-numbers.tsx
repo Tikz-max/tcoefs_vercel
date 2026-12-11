@@ -15,7 +15,7 @@ export default async function FoodNumbers() {
         <SectionHeader
           eyebrow="Food security in numbers"
           title="Why the work matters"
-          lede="Nigeria beside Sub-Saharan Africa and the world, from the World Bank's World Development Indicators. Select an indicator to see its full series."
+          lede="Nigeria's latest figures and their trend since 2000, from the World Bank's World Development Indicators. Select an indicator for the full series, a map of every country and the data."
         />
         <div className="mt-12">
           <IndicatorTable
@@ -31,7 +31,7 @@ export default async function FoodNumbers() {
           </p>
           <div className="flex shrink-0 flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] font-semibold">
             <Link href="/data" className="inline-flex items-center gap-1.5 text-pine underline-offset-4 hover:underline">
-              All seven indicators <ArrowRight aria-hidden="true" className="size-4" />
+              Explore all seven indicators <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
             <a
               href="https://data.worldbank.org/country/nigeria"

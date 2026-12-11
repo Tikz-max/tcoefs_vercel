@@ -38,7 +38,23 @@ export type Indicator = IndicatorDef & {
   updated: string;
   series: Partial<Record<AreaKey, Point[]>>;
   live: boolean;
+  /** The World Bank's metadata: definition, aggregation method and so on */
+  meta: IndicatorMeta;
 };
+
+export type IndicatorMeta = {
+  definition: string;
+  aggregation: string;
+  relevance: string;
+  limitations: string;
+  periodicity: string;
+};
+
+/** Latest value for each country: [ISO3 code, year, value] */
+export type MapData = { updated: string; v: [string, number, number][] };
+
+/** Every year from `from` to `to` inclusive */
+export const clip = (pts: Point[] | undefined, from: number, to: number) => (pts ?? []).filter((p) => p[0] >= from && p[0] <= to);
 
 export const latest = (pts?: Point[]) => (pts && pts.length ? pts[pts.length - 1] : undefined);
 
@@ -52,6 +68,9 @@ export const suffix = (f: Format) => (f === "pct" ? "%" : "");
 export const anchor = (id: string) => id.toLowerCase().replace(/\./g, "-");
 
 export const wbUrl = (id: string) => `https://data.worldbank.org/indicator/${id}?locations=NG-ZG-1W`;
+
+/** The full Nigeria series as the World Bank's own download */
+export const wbDownload = (id: string, kind: "csv" | "excel") => `https://api.worldbank.org/v2/en/country/NGA/indicator/${id}?downloadformat=${kind}`;
 
 export function longDate(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`);

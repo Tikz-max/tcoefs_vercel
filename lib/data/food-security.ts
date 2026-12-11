@@ -1,4 +1,5 @@
 import snapshot from "./food-security-snapshot.json";
+import metadata from "./food-security-meta.json";
 
 /**
  * Food security indicators for Nigeria, Sub-Saharan Africa and the world,
@@ -8,7 +9,8 @@ import snapshot from "./food-security-snapshot.json";
  * so it never renders empty.
  */
 
-import type { AreaKey, IndicatorDef, Indicator, Point } from "./food-format";
+import type { AreaKey, IndicatorDef, Indicator, IndicatorMeta, MapData, Point } from "./food-format";
+import mapSnapshot from "./food-security-map.json";
 export * from "./food-format";
 
 export const INDICATORS: IndicatorDef[] = [
@@ -72,6 +74,9 @@ export const INDICATORS: IndicatorDef[] = [
 
 type SnapshotEntry = { name: string; source: string; lastUpdated: string; series: Partial<Record<AreaKey, Point[]>> };
 const SNAP = snapshot as unknown as Record<string, SnapshotEntry>;
+const META = metadata as Record<string, IndicatorMeta>;
+const MAP = mapSnapshot as unknown as Record<string, MapData>;
+const EMPTY_META: IndicatorMeta = { definition: "", aggregation: "", relevance: "", limitations: "", periodicity: "" };
 
 /** Source organisation as the World Bank credits it. */
 function sourceOrg(id: string, raw: string): string {
@@ -91,7 +96,7 @@ function sourceName(id: string, raw: string): string {
 
 async function fetchSeries(id: string): Promise<{ series: Partial<Record<AreaKey, Point[]>>; updated?: string } | null> {
   const year = new Date().getFullYear();
-  const url = `https://api.worldbank.org/v2/country/NGA;SSF;WLD/indicator/${id}?format=json&date=2000:${year}&per_page=500`;
+  const url = `https://api.worldbank.org/v2/country/NGA;SSF;WLD/indicator/${id}?format=json&date=1960:${year}&per_page=1000`;
   try {
     const res = await fetch(url, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(8000) });
     if (!res.ok) return null;
@@ -124,7 +129,33 @@ export async function getFoodSecurity(): Promise<Indicator[]> {
         updated: live?.updated ?? snap?.lastUpdated ?? "",
         series: live?.series ?? snap?.series ?? {},
         live: !!live,
+        meta: META[def.id] ?? EMPTY_META,
       };
     }),
   );
+}
+
+/**
+ * The most recent value for every country, for the map. Regional and income
+ * aggregates come back too; the map simply has no shape for them. Falls back
+ * to the saved copy.
+ */
+export async function getFoodMap(id: string): Promise<MapData | null> {
+  if (!INDICATORS.some((d) => d.id === id)) return null;
+  try {
+    const res = await fetch(`https://api.worldbank.org/v2/country/all/indicator/${id}?format=json&mrnev=1&per_page=400`, {
+      next: { revalidate: 86400 },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    const json = (await res.json()) as [{ lastupdated?: string } | undefined, { countryiso3code: string; date: string; value: number | null }[] | null];
+    const rows = json?.[1];
+    if (!Array.isArray(rows) || rows.length < 50) throw new Error("empty");
+    return {
+      updated: json?.[0]?.lastupdated ?? MAP[id]?.updated ?? "",
+      v: rows.filter((r) => r.value != null && r.countryiso3code).map((r) => [r.countryiso3code, Number(r.date), Math.round(r.value! * 100) / 100]),
+    };
+  } catch {
+    return MAP[id] ?? null;
+  }
 }
