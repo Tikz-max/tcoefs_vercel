@@ -68,7 +68,7 @@ export function AskWidget() {
             transition={{ duration: 0.2 }}
             role="dialog"
             aria-label="Ask TCoEFS"
-            className="mb-3 flex h-[min(34rem,calc(100svh-7rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[24px] bg-white shadow-[0_30px_80px_-20px_rgb(12_31_22_/_0.45)] ring-1 ring-black/5"
+            className="mb-3 flex h-[min(34rem,calc(100svh-7rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[8px] bg-white shadow-[0_30px_80px_-20px_rgb(12_31_22_/_0.45)] ring-1 ring-black/5"
           >
             <div className="flex items-center justify-between bg-forest px-5 py-4 text-white">
               <div>
@@ -80,7 +80,7 @@ export function AskWidget() {
             <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-mist p-4" aria-live="polite">
               {msgs.map((m, i) => (
                 <div key={i} className={`flex ${m.from === "you" ? "justify-end" : "justify-start"}`}>
-                  <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.925rem] leading-relaxed ${m.from === "you" ? "rounded-br-md bg-forest text-white" : "rounded-bl-md bg-white text-ink"}`}>
+                  <div className={`max-w-[85%] rounded-[8px] px-4 py-2.5 text-[0.925rem] leading-relaxed ${m.from === "you" ? "rounded-br-md bg-forest text-white" : "rounded-bl-md bg-white text-ink"}`}>
                     {m.text}
                     {m.links && (
                       <span className="mt-2 flex flex-wrap gap-1.5">

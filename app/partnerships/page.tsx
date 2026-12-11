@@ -300,13 +300,13 @@ export default function PartnershipsPage() {
           />
           <Stagger
             gap={0.05}
-            className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+            className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2 lg:grid-cols-3"
             itemClassName="h-full"
           >
             {partners.map((partner) => (
               <article
                 key={partner.name}
-                className="group flex h-full flex-col rounded-[24px] bg-white p-7 ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgb(8_23_15_/_0.35)]"
+                className="group flex h-full min-w-0 flex-col break-words rounded-[8px] bg-white p-6 sm:p-7 ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgb(8_23_15_/_0.35)]"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className={`relative h-14 w-40 ${needsDarkTile(partner.src) ? "rounded-xl bg-forest" : ""}`}>
@@ -443,7 +443,7 @@ export default function PartnershipsPage() {
           </div>
 
           <Reveal className="mt-20">
-            <figure className="rounded-[24px] bg-mist p-9 sm:p-14">
+            <figure className="rounded-[8px] bg-mist p-9 sm:p-14">
               <blockquote className="display display-md max-w-4xl text-ink">
                 &ldquo;Every contribution, whether in equipment, expertise, or
                 funding, directly strengthens a Centre that serves farmers,
@@ -471,7 +471,7 @@ export default function PartnershipsPage() {
             <Reveal>
               <div
                 id="partnership-form"
-                className="h-full scroll-mt-28 rounded-[24px] bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
+                className="h-full scroll-mt-28 rounded-[8px] bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
               >
                 <Eyebrow className="mb-5">Form A</Eyebrow>
                 <h3 className="display display-md text-ink">
@@ -552,7 +552,7 @@ export default function PartnershipsPage() {
             <Reveal delay={0.1}>
               <div
                 id="funding-form"
-                className="h-full scroll-mt-28 rounded-[24px] bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
+                className="h-full scroll-mt-28 rounded-[8px] bg-paper p-8 ring-1 ring-ink/10 sm:p-12"
               >
                 <Eyebrow className="mb-5">Form B</Eyebrow>
                 <h3 className="display display-md text-ink">

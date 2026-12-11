@@ -8,9 +8,9 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 type Crumb = { label: string; href?: string };
 
 /**
- * Opening band for every inner page: a full-width photograph with the
- * breadcrumb, title and summary over it. Without a photograph it falls back
- * to the deep green ground.
+ * Opening of every inner page, after worldbank.org: the breadcrumb, then a
+ * photograph in a card inside the page margins with the title and summary
+ * over a deep green fade. Without a photograph the card is deep green.
  */
 export function PageHero({
   crumbs,
@@ -33,44 +33,26 @@ export function PageHero({
 }) {
   const clean = title.replace(/\*/g, "").replace(/\.$/, "");
   return (
-    <section className="relative isolate overflow-hidden bg-forest text-white">
+    <section className="bg-white pt-4 sm:pt-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs)) }}
       />
-      {image && (
-        <>
-          <Image
-            src={image}
-            alt={imageAlt}
-            fill
-            priority
-            sizes="100vw"
-            className="-z-10 animate-[settle_9s_ease-out_forwards] object-cover motion-reduce:animate-none"
-            style={{ objectPosition: imagePosition }}
-          />
-          <style>{`@keyframes settle{from{transform:scale(1.1)}to{transform:scale(1)}}`}</style>
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/45 to-black/25" />
-        </>
-      )}
-      {!image && (
-        <div aria-hidden="true" className="pointer-events-none absolute -right-1/4 -top-1/2 -z-10 h-[160%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(200,245,106,0.16),transparent)]" />
-      )}
-
-      <div className={`shell flex flex-col justify-end ${image ? "min-h-[min(36rem,72svh)] pb-14 pt-28 sm:pb-16" : "pb-14 pt-16 sm:pb-16 sm:pt-20"}`}>
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.875rem] text-white/75">
-          <Link href="/" className="hover:text-white">
+      <div className="shell">
+        {/* Breadcrumb above the card, as on worldbank.org's inner pages */}
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 pb-4 text-[0.875rem] text-stone">
+          <Link href="/" className="hover:text-leaf hover:underline">
             Home
           </Link>
           {crumbs.map((c) => (
             <span key={c.label} className="flex items-center gap-1.5">
               <ChevronRight aria-hidden="true" className="size-3.5 opacity-60" />
               {c.href ? (
-                <Link href={c.href} className="hover:text-white">
+                <Link href={c.href} className="hover:text-leaf hover:underline">
                   {c.label}
                 </Link>
               ) : (
-                <span aria-current="page" className="font-medium text-lime">
+                <span aria-current="page" className="font-semibold text-forest">
                   {c.label}
                 </span>
               )}
@@ -78,23 +60,45 @@ export function PageHero({
           ))}
         </nav>
 
-        <Kinetic
-          text={clean}
-          className="mt-5 max-w-5xl text-[clamp(2.5rem,6vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.045em]"
-        />
+        {/* The photograph sits in a card inside the page margins, with the
+            title over a deep green fade at its foot. */}
+        <div className="relative isolate overflow-hidden rounded-[8px] bg-forest text-white">
+          {image && (
+            <>
+              <Image
+                src={image}
+                alt={imageAlt}
+                fill
+                priority
+                sizes="(min-width: 1344px) 1248px, 100vw"
+                className="-z-10 animate-[settle_9s_ease-out_forwards] object-cover motion-reduce:animate-none"
+                style={{ objectPosition: imagePosition }}
+              />
+              <style>{`@keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}`}</style>
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06170e]/95 via-[#06170e]/55 to-[#06170e]/5" />
+            </>
+          )}
 
-        {lede && <p className="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-white/80 sm:text-[1.125rem]">{lede}</p>}
+          <div className={`flex flex-col justify-end px-6 sm:px-10 lg:px-14 ${image ? "min-h-[min(30rem,64svh)] pb-10 pt-24 sm:pb-12" : "pb-12 pt-12 sm:pb-14 sm:pt-16"}`}>
+            <Kinetic
+              text={clean}
+              className="max-w-4xl text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.15] tracking-[-0.01em] text-white/95"
+            />
 
-        {meta && (
-          <ul className="mt-7 flex flex-wrap gap-2">
-            {meta.map((m) => (
-              <li key={m} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.85rem] font-medium text-white backdrop-blur">
-                {m}
-              </li>
-            ))}
-          </ul>
-        )}
-        {children}
+            {lede && <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-white/85 sm:text-[1.25rem] sm:leading-[1.5]">{lede}</p>}
+
+            {meta && (
+              <ul className="mt-7 flex flex-wrap gap-2 border-t border-white/20 pt-6">
+                {meta.map((m) => (
+                  <li key={m} className="rounded-full border-2 border-white/70 px-4 py-1.5 text-[0.8125rem] font-bold text-white">
+                    {m}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {children}
+          </div>
+        </div>
       </div>
     </section>
   );

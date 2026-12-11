@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { needsDarkTile } from "@/lib/partner-logos";
+import { chosenLanguage } from "@/components/site/language-menu";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -25,10 +26,25 @@ export function Kinetic({
   delay?: number;
 }) {
   const reduce = useReducedMotion();
+  // While the page is machine-translated, whole sentences translate far
+  // better than words in separate boxes, so the headline is plain text.
+  const [plain, setPlain] = useState(false);
+  useEffect(() => setPlain(chosenLanguage() !== "en"), []);
   const parts = text.split(/(\*[^*]+\*)/).filter(Boolean);
   let i = 0;
+  if (plain) {
+    return (
+      <Tag className={className} style={{ fontFamily: "var(--font-display)" }}>
+        {parts.map((part, p) => (
+          <span key={p} className={part.startsWith("*") ? accent : ""}>
+            {part.replace(/\*/g, "")}
+          </span>
+        ))}
+      </Tag>
+    );
+  }
   return (
-    <Tag className={className} style={{ fontFamily: '"Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif' }}>
+    <Tag className={className} style={{ fontFamily: "var(--font-display)" }}>
       {parts.map((part, p) => {
         const isAccent = part.startsWith("*");
         const words = part.replace(/\*/g, "").split(" ").filter(Boolean);
@@ -73,7 +89,7 @@ export function FadeUp({ children, delay = 0, className = "" }: { children: Reac
 
 /** Counts up to `to` once visible. */
 export function CountUp({ to, suffix = "", className = "" }: { to: number; suffix?: string; className?: string }) {
-  const font = { fontFamily: '"Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif' };
+  const font = { fontFamily: "var(--font-display)" };
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();

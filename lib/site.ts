@@ -66,6 +66,7 @@ export const navItems: NavItem[] = [
       { label: "Research areas", href: "/programmes/research-innovation", description: "Six themes and the projects under them" },
       { label: "Sheep and goat breeding", href: "/programmes/sheep-goat-breeding", description: "Artificial insemination and embryo transfer with USLGE and RSG" },
       { label: "How we do research", href: "/research-innovation", description: "From evidence to adoption on the farm" },
+      { label: "Food security data", href: "/data", description: "Nigeria's hunger and farming figures beside Africa's and the world's" },
       { label: "Research repository", href: "/publications", description: "Papers by our scientists, with abstracts and open-access PDFs" },
     ],
   },

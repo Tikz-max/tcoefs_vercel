@@ -203,7 +203,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               )}
             </div>
             <div className="lg:col-span-4 lg:col-start-9">
-              <div className="relative aspect-[4/5] max-w-[13rem] overflow-hidden rounded-[24px] bg-forest sm:max-w-xs lg:max-w-none">
+              <div className="relative aspect-[4/5] max-w-[13rem] overflow-hidden rounded-[8px] bg-forest sm:max-w-xs lg:max-w-none">
                 <Portrait
                   profile={profile}
                   priority

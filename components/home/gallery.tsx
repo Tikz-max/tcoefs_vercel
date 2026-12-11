@@ -6,6 +6,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import photos from "@/lib/content/gallery.json";
+import { CapsTitle } from "@/components/site/ui";
 
 type Photo = (typeof photos)[number];
 
@@ -64,8 +65,8 @@ export default function Gallery({
       <div className="shell">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[0.95rem] font-medium text-pine">{kicker ?? `${pool.length} photographs, 2025 to 2026`}</p>
-            <h2 id={id} className="display mt-3 text-[clamp(2.25rem,4.8vw,4.25rem)] text-ink">{title}</h2>
+            <p className="eyebrow text-pine">{kicker ?? `${pool.length} photographs, 2025 to 2026`}</p>
+            <h2 id={id} className="display title-caps display-lg mt-3 text-forest"><CapsTitle text={title} /></h2>
           </div>
           {filters && options.length > 2 && (
           <div role="tablist" aria-label="Filter photographs" className="flex flex-wrap gap-2">
@@ -102,7 +103,7 @@ export default function Gallery({
                 <button
                   type="button"
                   onClick={() => setOpen(i)}
-                  className="group relative block w-full overflow-hidden rounded-[20px] bg-[#dfe3dc] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+                  className="group relative block w-full overflow-hidden rounded-[6px] bg-[#dfe3dc] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
                   aria-label={`Open photograph: ${p.alt} (${p.event}, ${p.date})`}
                 >
                   <Image

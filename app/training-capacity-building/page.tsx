@@ -167,7 +167,7 @@ export default function TrainingCapacityBuildingPage() {
               const Icon = area.icon;
               return (
                 <Reveal as="li" key={area.title} delay={(i % 3) * 0.07}>
-                  <article className="flex h-full flex-col rounded-[24px] bg-paper p-8 ring-1 ring-ink/10">
+                  <article className="flex h-full flex-col rounded-[8px] bg-paper p-8 ring-1 ring-ink/10">
                     <Icon strokeWidth={1.2} className="size-7 text-pine" />
                     <h3 className="display display-sm mt-10 text-ink">
                       {area.title}

@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import Hero from "@/components/home/hero";
-import Statement from "@/components/home/statement";
-import Glance from "@/components/home/glance";
+import Hero, { type HeroLink } from "@/components/home/hero";
+import OurWork from "@/components/home/our-work";
 import Spotlight from "@/components/home/spotlight";
+import FoodNumbers from "@/components/home/food-numbers";
+import Research from "@/components/home/research";
 import GlobalGoals from "@/components/home/global-goals";
-import PartnersField from "@/components/home/partners-field";
-import Gallery from "@/components/home/gallery";
-import People from "@/components/home/people";
-import FieldNotes from "@/components/home/field-notes";
-import FeaturedEvent from "@/components/home/featured-event";
+import Events from "@/components/home/events";
+import Partners from "@/components/home/partners";
 import { getHeroSlides, getSiteStats } from "@/lib/content/server";
 import { getEvents } from "@/lib/content/events-server";
 import { getStories } from "@/lib/content/stories-server";
-import { isUpcoming } from "@/lib/content/events";
+import { getPublications, hasPage } from "@/lib/content/publications";
+import { coverOf, isUpcoming } from "@/lib/content/events";
+import { slugOf } from "@/lib/publications/shared";
 
 export const metadata: Metadata = {
   ...pageMeta({
@@ -34,23 +34,39 @@ metadata.twitter = { ...metadata.twitter, title: homeTitle };
 export const revalidate = 300;
 
 export default async function Home() {
-  const [heroSlides, stats, events, stories] = await Promise.all([getHeroSlides(), getSiteStats(), getEvents(), getStories()]);
-  const featured = events.filter((e) => e.featured && isUpcoming(e)).sort((a, b) => a.start.localeCompare(b.start))[0] ?? null;
+  const [heroSlides, stats, events, stories, publications] = await Promise.all([
+    getHeroSlides(),
+    getSiteStats(),
+    getEvents(),
+    getStories(),
+    getPublications(),
+  ]);
+
+  // Three pointers along the foot of the hero: the next event (or the latest
+  // news), the newest paper and the first initiative in the Spotlight.
+  const upcoming = events.filter((e) => isUpcoming(e)).sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || a.start.localeCompare(b.start));
+  const event = upcoming[0];
+  const paper = publications.find((p) => hasPage(p) && p.abstract);
+  const news = stories.news[0];
+  const initiative = stories.spotlights[0];
+  const more: HeroLink[] = [];
+  if (event) more.push({ kicker: "Event", title: event.title, href: `/events/${event.slug}`, image: event.photos[0] ?? coverOf(event) ?? "/field/lai-training-group.webp" });
+  else if (news) more.push({ kicker: "News", title: news.title, href: "/news/newsletters-events", image: news.image });
+  if (paper) more.push({ kicker: "Research", title: paper.title, href: `/publications/${slugOf(paper)}`, image: paper.cover_image ?? "/field/lab-microscope.webp" });
+  if (initiative) more.push({ kicker: initiative.label, title: initiative.title, href: initiative.href, image: initiative.image });
 
   return (
     <>
       <Navbar />
       <main id="main">
-        <Hero slides={heroSlides} />
-        <FeaturedEvent event={featured} />
-        <Statement />
-        <Glance />
+        <Hero slides={heroSlides} more={more} />
+        <OurWork stats={stats} />
         <Spotlight spotlights={stories.spotlights} />
+        <FoodNumbers />
+        <Research />
+        <Events events={events} />
         <GlobalGoals />
-        <PartnersField />
-        <Gallery />
-        <People stats={stats} />
-        <FieldNotes notes={stories.news} />
+        <Partners />
       </main>
       <Footer />
     </>

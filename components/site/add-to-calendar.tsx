@@ -32,7 +32,7 @@ export function AddToCalendar({ links, tone = "light", compact = false }: { link
         <CalendarPlus className="size-4" /> Add to calendar <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div role="menu" className="absolute left-0 z-30 mt-2 w-64 rounded-2xl border border-black/[0.06] bg-white p-1.5 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.35)]">
+        <div role="menu" className="absolute left-0 z-30 mt-2 w-64 rounded-[8px] border border-black/[0.06] bg-white p-1.5 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.35)]">
           <a role="menuitem" className={item} href={links.google} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
             <span className="grid size-7 place-items-center rounded-lg bg-[#e8f0fe] text-[0.8rem] font-bold text-[#1a73e8]">G</span> Google Calendar
           </a>

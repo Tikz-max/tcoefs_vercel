@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { DrawRule, Reveal, SplitText } from "@/components/site/motion";
+import { DrawRule, Reveal } from "@/components/site/motion";
 
 type Tone = "light" | "dark";
 
@@ -41,14 +41,16 @@ function SmartLink({
   );
 }
 
+// Pill buttons in the manner of worldbank.org: a deep fill, bold label, and
+// white on dark or photographic grounds.
 const buttonVariants = {
-  wheat: "bg-lime text-ink hover:-translate-y-0.5",
-  ink: "bg-forest text-white hover:bg-leaf",
-  pine: "bg-forest text-white hover:bg-leaf",
+  wheat: "bg-white text-leaf hover:bg-mist",
+  ink: "bg-leaf text-white hover:bg-forest",
+  pine: "bg-leaf text-white hover:bg-forest",
   "outline-light":
-    "border border-white/40 text-white hover:bg-white/10",
+    "border-2 border-white/80 text-white hover:bg-white hover:text-leaf",
   "outline-dark":
-    "border border-ink/15 bg-white text-ink hover:border-ink",
+    "border-2 border-leaf bg-white text-leaf hover:bg-leaf hover:text-white",
 } as const;
 
 export type ButtonVariant = keyof typeof buttonVariants;
@@ -65,16 +67,18 @@ function ButtonInner({
   return (
     <>
       <span>{children}</span>
-      <Icon
-        aria-hidden="true"
-        className="size-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
-      />
+      {icon && (
+        <Icon
+          aria-hidden="true"
+          className="size-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+        />
+      )}
     </>
   );
 }
 
 export const buttonClass = (variant: ButtonVariant, className = "") =>
-  `group/btn inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-[0.9375rem] font-semibold leading-none transition-[color,background-color,transform] duration-200 disabled:opacity-60 ${buttonVariants[variant]} ${className}`;
+  `group/btn inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-[0.9375rem] font-bold leading-none transition-[color,background-color,border-color,transform] duration-200 active:scale-[.985] disabled:opacity-60 ${buttonVariants[variant]} ${className}`;
 
 /** Primary call-to-action button. */
 export function ButtonLink({
@@ -127,12 +131,12 @@ export function SubmitButton({
   );
 }
 
-/** Inline text link with a drawn underline. */
+/** Bold text link with a standing underline ("Learn more"). */
 export function TextLink({
   href,
   children,
   className = "",
-  icon = "right",
+  icon = "none",
 }: {
   href: string;
   children: ReactNode;
@@ -143,9 +147,9 @@ export function TextLink({
   return (
     <SmartLink
       href={href}
-      className={`group inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold ${className}`}
+      className={`group inline-flex items-center gap-1.5 text-[0.9375rem] font-bold ${className}`}
     >
-      <span className="link-draw pb-0.5">{children}</span>
+      <span className="link-rule decoration-current/40 group-hover:decoration-current">{children}</span>
       {icon !== "none" && (
         <Icon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
       )}
@@ -207,11 +211,9 @@ export function SectionHeader({
             </Eyebrow>
           </Reveal>
         )}
-        <SplitText
-          as="h2"
-          text={title}
-          className={`display ${sizeClass} block ${tone === "dark" ? "text-white" : "text-ink"}`}
-        />
+        <h2 className={`display title-caps ${sizeClass} block ${tone === "dark" ? "text-white" : "text-forest"}`}>
+          <CapsTitle text={title} />
+        </h2>
       </div>
       {(lede || aside) && (
         <Reveal delay={0.15} className="lg:col-span-5 lg:pb-2">
@@ -226,6 +228,23 @@ export function SectionHeader({
         </Reveal>
       )}
     </div>
+  );
+}
+
+/**
+ * Title text with the words between asterisks in bold and the rest light,
+ * as in "OUR PRIORITIES" on worldbank.org (the case comes from CSS). A title
+ * with no marked words is set bold throughout. A closing full stop is dropped.
+ */
+export function CapsTitle({ text }: { text: string }) {
+  const t = text.trim().replace(/\.(\*?)$/, "$1");
+  if (!t.includes("*")) return <strong>{t}</strong>;
+  return (
+    <>
+      {t.split(/(\*[^*]+\*)/).filter(Boolean).map((part, i) =>
+        part.startsWith("*") ? <strong key={i}>{part.slice(1, -1).replace(/\.$/, "")}</strong> : <span key={i}>{part}</span>,
+      )}
+    </>
   );
 }
 

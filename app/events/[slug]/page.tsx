@@ -198,7 +198,7 @@ export default async function EventPage({ params }: Props) {
                   const cover = o.photos[0] ?? o.flyer;
                   return (
                     <li key={o.slug}>
-                      <Link href={`/events/${o.slug}`} className="group block h-full overflow-hidden rounded-[24px] border border-black/[0.06] bg-white">
+                      <Link href={`/events/${o.slug}`} className="group block h-full overflow-hidden rounded-[8px] border border-black/[0.06] bg-white">
                         <span className="relative block aspect-[16/10] bg-mist">
                           {cover ? (
                             <Image src={cover} alt="" fill sizes="(min-width:768px) 30vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />

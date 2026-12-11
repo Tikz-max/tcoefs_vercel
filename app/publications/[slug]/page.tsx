@@ -201,15 +201,15 @@ export default async function ArticlePage({ params }: Props) {
           <aside className="lg:col-span-4">
             <div className="space-y-5 lg:sticky lg:top-28">
               {p.pdf_url ? (
-                <a href={p.pdf_url} target="_blank" rel="noopener" aria-label="Open the PDF" className="block aspect-[3/4] max-w-[18rem] overflow-hidden rounded-[20px] transition-transform duration-300 hover:-translate-y-1">
+                <a href={p.pdf_url} target="_blank" rel="noopener" aria-label="Open the PDF" className="block aspect-[3/4] max-w-[18rem] overflow-hidden rounded-[6px] transition-transform duration-300 hover:-translate-y-1">
                   <JournalCover p={p} size="lg" />
                 </a>
               ) : (
-                <div className="aspect-[3/4] max-w-[18rem] overflow-hidden rounded-[20px]">
+                <div className="aspect-[3/4] max-w-[18rem] overflow-hidden rounded-[6px]">
                   <JournalCover p={p} size="lg" />
                 </div>
               )}
-              <dl className="space-y-4 rounded-[20px] border border-black/[0.06] bg-white p-6 text-[0.92rem]">
+              <dl className="space-y-4 rounded-[6px] border border-black/[0.06] bg-white p-6 text-[0.92rem]">
                 {p.doi && (
                   <div><dt className="font-semibold text-ink">DOI</dt><dd><a href={doiUrl(p.doi)} target="_blank" rel="noopener noreferrer" className="break-all text-pine underline-offset-4 hover:underline">{p.doi}</a></dd></div>
                 )}
@@ -222,7 +222,7 @@ export default async function ArticlePage({ params }: Props) {
                 </div>
               </dl>
               {!p.pdf_url && (
-                <a href={`mailto:tcoefs@unijos.edu.ng?subject=${encodeURIComponent(`Copy of: ${p.title}`)}`} className="block rounded-[20px] bg-mist p-5 text-[0.92rem] text-ink hover:bg-lime">
+                <a href={`mailto:tcoefs@unijos.edu.ng?subject=${encodeURIComponent(`Copy of: ${p.title}`)}`} className="block rounded-[6px] bg-mist p-5 text-[0.92rem] text-ink hover:bg-lime">
                   <span className="font-semibold">Request a copy</span>
                   <span className="mt-1 block text-stone">Email the Centre and we will put you in touch with the authors.</span>
                 </a>
@@ -241,7 +241,7 @@ export default async function ArticlePage({ params }: Props) {
               <ul className="mt-8 grid gap-4 md:grid-cols-3">
                 {related.map((r) => (
                   <li key={r.id}>
-                    <Link href={`/publications/${slugOf(r)}`} className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-black/[0.06] bg-white">
+                    <Link href={`/publications/${slugOf(r)}`} className="group flex h-full flex-col overflow-hidden rounded-[8px] border border-black/[0.06] bg-white">
                       <span className="block h-44"><JournalCover p={r} size="sm" /></span>
                       <span className="block p-5">
                         <span className="block font-display text-[1.05rem] font-bold leading-snug tracking-[-0.015em] text-ink group-hover:text-pine">{r.title}</span>

@@ -54,9 +54,9 @@ export default async function SocialPage() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex h-full items-center gap-4 rounded-[24px] border border-black/[0.06] bg-white p-5 transition-transform duration-300 hover:-translate-y-1"
+                      className="group flex h-full items-center gap-4 rounded-[8px] border border-black/[0.06] bg-white p-5 transition-transform duration-300 hover:-translate-y-1"
                     >
-                      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-forest text-lime transition-colors group-hover:bg-lime group-hover:text-ink">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-[8px] bg-forest text-lime transition-colors group-hover:bg-lime group-hover:text-ink">
                         <Icon className="size-5" />
                       </span>
                       <span className="min-w-0">
@@ -99,7 +99,7 @@ export default async function SocialPage() {
                         href={`https://www.youtube.com/watch?v=${v.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group block overflow-hidden rounded-[20px] border border-black/[0.06] bg-white"
+                        className="group block overflow-hidden rounded-[6px] border border-black/[0.06] bg-white"
                       >
                         <span className="relative block aspect-video bg-forest">
                           <Image src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" fill unoptimized sizes="(min-width:1024px) 28vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />

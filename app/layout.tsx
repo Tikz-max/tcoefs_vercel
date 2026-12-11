@@ -1,13 +1,12 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
 import { DEFAULT_SHARE_IMAGE, SAME_AS, SITE_URL } from "@/lib/seo";
-import "@fontsource-variable/space-grotesk/wght.css";
-import "@fontsource-variable/dm-sans/wght.css";
+import "@fontsource-variable/open-sans/wght.css";
 import "./globals.css";
 import { MotionProvider } from "@/components/site/motion";
 import { AskWidget } from "@/components/site/ask-widget";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { CookieConsent } from "@/components/site/consent";
+import { Translator } from "@/components/site/language-menu";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.tcoefs-unijos.org"),
@@ -144,8 +143,8 @@ export default function RootLayout({
         <MotionProvider>
           {children}
           <AskWidget />
-          <Analytics />
-          <SpeedInsights />
+          <CookieConsent />
+          <Translator />
         </MotionProvider>
       </body>
     </html>

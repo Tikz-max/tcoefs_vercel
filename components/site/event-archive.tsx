@@ -40,7 +40,7 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
         {shown.map((e) => (
           <li key={e.slug} id={e.slug} className="relative scroll-mt-28 pb-12 last:pb-0">
             <span aria-hidden="true" className="absolute -left-[33px] top-1.5 size-4 rounded-full border-4 border-mist bg-lime sm:-left-[49px]" />
-            <div className={`rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-8 ${e.flyer ? "grid gap-8 md:grid-cols-[1fr_15rem]" : ""}`}>
+            <div className={`rounded-[8px] border border-black/[0.06] bg-white p-6 sm:p-8 ${e.flyer ? "grid gap-8 md:grid-cols-[1fr_15rem]" : ""}`}>
               <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-[0.85rem]">
                 {isUpcoming(e) && <span className="rounded-full bg-lime px-3 py-1 font-semibold text-ink">Upcoming</span>}
@@ -99,13 +99,13 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
               {(e.photos.length > 0 || e.video) && (
                 <div className="mt-6 flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none]">
                   {e.video && (
-                    <button onClick={() => setVideo(e.video)} className="group relative grid h-28 w-44 shrink-0 place-items-center overflow-hidden rounded-2xl bg-forest text-white" aria-label={`Watch the film: ${e.title}`}>
+                    <button onClick={() => setVideo(e.video)} className="group relative grid h-28 w-44 shrink-0 place-items-center overflow-hidden rounded-[8px] bg-forest text-white" aria-label={`Watch the film: ${e.title}`}>
                       <Image src={`https://i.ytimg.com/vi/${e.video}/hqdefault.jpg`} alt="" fill sizes="176px" className="object-cover opacity-60" unoptimized />
                       <span className="relative grid size-11 place-items-center rounded-full bg-lime text-ink transition-transform group-hover:scale-110"><Play className="ml-0.5 size-5" /></span>
                     </button>
                   )}
                   {e.photos.map((src) => (
-                    <button key={src} onClick={() => setPhoto({ src, title: e.title })} className="relative h-28 w-40 shrink-0 overflow-hidden rounded-2xl bg-mist" aria-label={`Open photograph from ${e.title}`}>
+                    <button key={src} onClick={() => setPhoto({ src, title: e.title })} className="relative h-28 w-40 shrink-0 overflow-hidden rounded-[8px] bg-mist" aria-label={`Open photograph from ${e.title}`}>
                       <Image src={src} alt="" fill sizes="160px" className="object-cover transition-transform duration-500 hover:scale-105" />
                     </button>
                   ))}
@@ -116,7 +116,7 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
                 <button
                   type="button"
                   onClick={() => setPhoto({ src: e.flyer!, title: `${e.title}: flyer` })}
-                  className="group relative block aspect-[892/1080] w-full max-w-[15rem] self-start overflow-hidden rounded-2xl bg-mist ring-1 ring-black/[0.06]"
+                  className="group relative block aspect-[892/1080] w-full max-w-[15rem] self-start overflow-hidden rounded-[8px] bg-mist ring-1 ring-black/[0.06]"
                   aria-label={`Open the flyer for ${e.title}`}
                 >
                   <Image src={e.flyer} alt="" fill sizes="240px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
@@ -141,7 +141,7 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
               {photo && <Image src={photo.src} alt="" fill sizes="100vw" className="object-contain" />}
               {video && (
                 <iframe
-                  className="absolute inset-0 m-auto aspect-video max-h-full w-full max-w-6xl rounded-2xl"
+                  className="absolute inset-0 m-auto aspect-video max-h-full w-full max-w-6xl rounded-[8px]"
                   src={`https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0`}
                   title="Film"
                   allow="autoplay; encrypted-media; picture-in-picture"
