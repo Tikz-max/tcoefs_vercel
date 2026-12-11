@@ -27,7 +27,6 @@ const routes = [
   "/videos",
   "/social",
   "/publications",
-  "/data",
   "/contact",
 ];
 
