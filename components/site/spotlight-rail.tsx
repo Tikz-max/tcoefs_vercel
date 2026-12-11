@@ -34,7 +34,7 @@ export function SpotlightRail() {
       <div className="shell">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[0.95rem] font-medium text-pine">Spotlight</p>
+            <p className="eyebrow text-pine">Spotlight</p>
             <h2 id="spotlight-rail" className="display mt-2 text-[clamp(2rem,3.8vw,3.25rem)] text-ink">
               Latest from the Centre
             </h2>
@@ -51,7 +51,7 @@ export function SpotlightRail() {
         <div className="mt-2">
           <Rail label="stories">
             {fieldNotes.map((n) => (
-              <article key={n.title} className="group relative h-[24rem] w-[18.5rem] shrink-0 snap-start overflow-hidden rounded-[24px] text-white sm:w-[21rem]">
+              <article key={n.title} className="group relative h-[24rem] w-[18.5rem] shrink-0 snap-start overflow-hidden rounded-[8px] text-white sm:w-[21rem]">
                 <Image src={n.image} alt={n.alt} fill sizes="336px" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                 <div className="absolute inset-x-5 bottom-5">

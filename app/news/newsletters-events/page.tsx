@@ -30,7 +30,7 @@ import { site } from "@/lib/site";
 
 function FeaturedCard({ newsletter }: { newsletter: Newsletter }) {
   return (
-    <article className="grain relative flex h-full flex-col overflow-hidden rounded-[24px] bg-forest p-8 text-white sm:p-12">
+    <article className="grain relative flex h-full flex-col overflow-hidden rounded-[8px] bg-forest p-8 text-white sm:p-12">
       <Contours
         seed={9}
         className="absolute -right-1/4 -top-1/4 h-[150%] w-[80%] text-white/[0.07]"
@@ -86,7 +86,7 @@ async function getNextEvent(): Promise<CentreEvent | null> {
 
 function EventCard({ event }: { event: CentreEvent | null }) {
   return (
-    <article className="flex h-full flex-col rounded-[24px] bg-lime p-8 text-ink sm:p-10">
+    <article className="flex h-full flex-col rounded-[8px] bg-lime p-8 text-ink sm:p-10">
       <p className="eyebrow">Upcoming event</p>
       {event ? (
         <>
@@ -217,8 +217,8 @@ export default function NewslettersEventsPage() {
         <Section>
           {loading ? (
             <div className="grid gap-6 lg:grid-cols-12">
-              <div className="h-96 animate-pulse rounded-[24px] bg-mist lg:col-span-8" />
-              <div className="h-96 animate-pulse rounded-[24px] bg-mist lg:col-span-4" />
+              <div className="h-96 animate-pulse rounded-[8px] bg-mist lg:col-span-8" />
+              <div className="h-96 animate-pulse rounded-[8px] bg-mist lg:col-span-4" />
             </div>
           ) : !latestNewsletter && !event ? (
             <p className="display display-md border-y border-line py-16 text-center text-stone">
@@ -230,7 +230,7 @@ export default function NewslettersEventsPage() {
                 {latestNewsletter ? (
                   <FeaturedCard newsletter={latestNewsletter} />
                 ) : (
-                  <div className="grid h-full min-h-64 place-items-center rounded-[24px] bg-mist p-10 text-center font-display text-[1.4rem] text-stone">
+                  <div className="grid h-full min-h-64 place-items-center rounded-[8px] bg-mist p-10 text-center font-display text-[1.4rem] text-stone">
                     No newsletter marked as latest yet.
                   </div>
                 )}

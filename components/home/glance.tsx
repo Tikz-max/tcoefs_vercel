@@ -6,6 +6,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { CountUp, FadeUp } from "@/components/site/fx";
+import { CapsTitle } from "@/components/site/ui";
 
 const programmes = [
   {
@@ -31,7 +32,7 @@ const programmes = [
   },
 ];
 
-const tile = "overflow-hidden rounded-[24px]";
+const tile = "overflow-hidden rounded-[8px]";
 
 /** "Our work at a glance": photographs and dated results as tiles, then the programmes. */
 export default function Glance() {
@@ -42,8 +43,8 @@ export default function Glance() {
     <section id="our-work" aria-labelledby="glance-title" className="scroll-mt-20 bg-mist pb-24 sm:pb-32">
       <div className="shell">
         <FadeUp>
-          <h2 id="glance-title" className="display max-w-3xl text-[clamp(2.25rem,4.8vw,4.25rem)] text-ink">
-            Our work at a glance
+          <h2 id="glance-title" className="display title-caps display-lg max-w-3xl text-forest">
+            <CapsTitle text="Our work *at a glance*" />
           </h2>
         </FadeUp>
 
@@ -81,7 +82,7 @@ export default function Glance() {
           <FadeUp delay={0.18} className="lg:col-span-3">
             <div className={`${tile} relative h-full min-h-[11rem] lg:min-h-0`}>
               <Image src="/field/sheep-weighing.webp" alt="A ewe being weighed during selection for breed improvement" fill sizes="(min-width:1024px) 25vw, 100vw" className="object-cover" />
-              <span className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/90 px-3 py-2 text-[0.82rem] font-medium text-ink backdrop-blur">Ouda, Balami, Red Sokoto and Sahel ewes selected, October 2026</span>
+              <span className="absolute bottom-4 left-4 right-4 rounded-[8px] bg-white/90 px-3 py-2 text-[0.82rem] font-medium text-ink backdrop-blur">Ouda, Balami, Red Sokoto and Sahel ewes selected, October 2026</span>
             </div>
           </FadeUp>
           <FadeUp delay={0.24} className="lg:col-span-2">
@@ -108,7 +109,7 @@ export default function Glance() {
                     aria-selected={n === active}
                     onClick={() => setActive(n)}
                     onMouseEnter={() => setActive(n)}
-                    className={`rounded-2xl px-5 py-4 text-left transition-colors ${n === active ? "bg-forest text-white" : "bg-mist text-ink hover:bg-[#e7ebe4]"}`}
+                    className={`rounded-[8px] px-5 py-4 text-left transition-colors ${n === active ? "bg-forest text-white" : "bg-mist text-ink hover:bg-[#e7ebe4]"}`}
                   >
                     <span className="block font-display text-[1.2rem] font-bold tracking-[-0.02em]">{q.title}</span>
                     <AnimatePresence initial={false}>

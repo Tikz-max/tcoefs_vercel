@@ -82,7 +82,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
 
   const panel = navItems.find((i) => i.label === shown && i.children);
   const word =
-    "relative flex h-9 items-center gap-1 whitespace-nowrap px-3 text-[0.9375rem] font-medium transition-colors duration-150 " +
+    "relative flex h-9 items-center gap-1 whitespace-nowrap px-3 text-[1rem] font-semibold transition-colors duration-150 " +
     "before:pointer-events-none before:absolute before:inset-x-3 before:-bottom-0.5 before:h-0.5 before:origin-right before:scale-x-0 before:rounded-full before:bg-current before:transition-transform before:duration-150 before:ease-[cubic-bezier(.2,.8,.2,1)] " +
     "hover:before:origin-left hover:before:scale-x-100 focus-visible:before:origin-left focus-visible:before:scale-x-100";
 
@@ -92,7 +92,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
         {navItems.map((item) => {
           const active = isActive(item, pathname);
           const on = open === item.label;
-          const cls = `${word} ${on ? "text-ink before:origin-left before:scale-x-100" : active ? "text-ink" : "text-ink/75 hover:text-ink"}`;
+          const cls = `${word} ${on ? "text-forest before:origin-left before:scale-x-100" : active ? "text-forest" : "text-leaf hover:text-forest"}`;
           const current = active && (
             <span aria-hidden="true" className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-pine" />
           );
@@ -170,7 +170,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
             </ul>
             {panel.feature && (
               <Link href={panel.feature.href} className="group col-span-3 block">
-                <span className="relative block aspect-[16/9] overflow-hidden rounded-[14px] bg-mist">
+                <span className="relative block aspect-[16/9] overflow-hidden rounded-[6px] bg-mist">
                   <Image
                     src={panel.feature.image}
                     alt={panel.feature.alt}
@@ -300,31 +300,43 @@ function MobileMenu({ pathname }: { pathname: string }) {
 
 export default function Navbar() {
   const pathname = usePathname();
-  // The homepage hero runs under the bar, so the bar is fixed there and
-  // sticky elsewhere. Either way it is one opaque bar with a hairline under
-  // it, the same at every scroll depth.
-  const overlay = pathname === "/";
-
+  // As on worldbank.org: a slim deep-green utility bar that scrolls away,
+  // then the white bar with the logo on the left and the main sections on
+  // the right, which stays at the top of the window.
+  const utility = "inline-flex items-center gap-1 text-white/85 transition-colors hover:text-white hover:underline underline-offset-4";
   return (
-    <header className={`${overlay ? "fixed inset-x-0" : "sticky"} top-0 z-50 border-b border-line bg-white text-ink`}>
+    <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[60] focus:rounded focus:bg-pine focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60] focus:rounded focus:bg-pine focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to main content
       </a>
+      <div className="hidden bg-forest text-[0.8125rem] md:block">
+        <div className="shell flex h-10 items-center justify-end gap-6">
+          <a href="https://www.unijos.edu.ng" target="_blank" rel="noopener noreferrer" className={utility}>
+            University of Jos <ArrowUpRight aria-hidden="true" className="size-3" />
+          </a>
+          <Link href="/data" className={utility}>Food security data</Link>
+          <a href={site.blogUrl} target="_blank" rel="noopener noreferrer" className={utility}>
+            Blog <ArrowUpRight aria-hidden="true" className="size-3" />
+          </a>
+          <Link href="/contact" className={utility}>Contact</Link>
+          <Link
+            href="/partnerships"
+            className="inline-flex h-7 items-center rounded-full bg-pine px-3.5 font-semibold text-white transition-colors hover:bg-[#0c7d48]"
+          >
+            Partner with us
+          </Link>
+        </div>
+      </div>
+    <header className="sticky top-0 z-50 border-b border-line bg-white text-ink">
       <div className="relative">
-        <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
+        <div className="shell flex h-[4.75rem] items-center justify-between gap-6">
           <Brand />
-          <DesktopNav pathname={pathname} />
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 xl:gap-5">
+            <DesktopNav pathname={pathname} />
             <SiteSearch />
-            <Link
-              href="/partnerships"
-              className="hidden h-11 items-center whitespace-nowrap rounded-full bg-forest px-5 text-[0.9375rem] font-semibold text-white transition-[background-color,transform] duration-150 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-px hover:bg-ink active:translate-y-px active:scale-[.985] active:duration-[90ms] sm:inline-flex"
-            >
-              Partner with us
-            </Link>
             <div className="xl:hidden">
               <MobileMenu pathname={pathname} />
             </div>
@@ -332,5 +344,6 @@ export default function Navbar() {
         </div>
       </div>
     </header>
+    </>
   );
 }

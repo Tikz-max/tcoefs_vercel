@@ -26,7 +26,7 @@ export function CiteTools({ p }: { p: PublicationRecord }) {
     URL.revokeObjectURL(a.href);
   };
   return (
-    <div className="rounded-[20px] bg-mist p-5">
+    <div className="rounded-[6px] bg-mist p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div role="tablist" aria-label="Citation format" className="flex gap-1">
           {(["apa", "bibtex"] as const).map((f) => (

@@ -10,7 +10,8 @@ import type { HeroSlideView } from "@/lib/content/defaults";
 const INTERVAL = 7000;
 
 /**
- * Full-screen opening slideshow. The photographs are managed in
+ * Opening slideshow in a photo card inside the page margins, as on
+ * worldbank.org. The photographs are managed in
  * Admin > Homepage Pictures. Slides advance on their own, with arrows,
  * swipe, keyboard and a pause button; motion stops while the visitor
  * hovers, focuses inside, or prefers reduced motion.
@@ -40,10 +41,11 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
   const pad = (v: number) => String(v).padStart(2, "0");
 
   return (
+    <div className="bg-white pt-4 sm:pt-6">
     <section
       aria-roledescription="carousel"
       aria-label="The Centre at work"
-      className="relative isolate h-[100svh] min-h-[38rem] overflow-hidden bg-forest text-white"
+      className="relative isolate mx-auto h-[min(46rem,calc(100svh-8.5rem))] min-h-[32rem] w-[calc(100%-2*var(--gutter))] max-w-[calc(84rem-2*var(--gutter))] overflow-hidden rounded-[8px] bg-forest text-white"
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(1);
         if (e.key === "ArrowLeft") go(-1);
@@ -76,8 +78,7 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
         </div>
       ))}
       <style>{`@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[62%] bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-black/45 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[70%] bg-gradient-to-t from-[#06170e]/95 via-[#06170e]/50 to-transparent" />
 
       {/* Previous / next (large screens: at the sides; phones: swipe or the controls below) */}
       {n > 1 && (
@@ -102,7 +103,7 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
       )}
 
       <div
-        className="shell flex h-full flex-col justify-end pb-24"
+        className="flex h-full flex-col justify-end px-6 pb-8 sm:px-10 sm:pb-10 lg:px-14"
         onMouseEnter={() => setHolding(true)}
         onMouseLeave={() => setHolding(false)}
         onFocusCapture={() => setHolding(true)}
@@ -110,21 +111,21 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
       >
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="text-[0.875rem] font-medium text-lime">
+            <p className="eyebrow text-white/80">
               TETFund Centre of Excellence in Food Security, University of Jos
             </p>
             <Kinetic
               text="Where Nigeria's next harvest is researched"
-              className="mt-3 max-w-2xl text-[clamp(2.1rem,4.4vw,4.1rem)] font-bold leading-[1] tracking-[-0.04em] [text-shadow:0_2px_24px_rgb(0_0_0_/_0.35)]"
+              className="mt-3 max-w-2xl text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.15] tracking-[-0.01em] text-white/95"
             />
-            <p className="mt-4 max-w-lg text-[1rem] leading-relaxed text-white/85">
+            <p className="mt-4 max-w-lg text-[1.0625rem] leading-relaxed text-white/85 sm:text-[1.25rem]">
               Research, training and enterprise on the Jos Plateau.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="#our-work" className="inline-flex h-11 items-center rounded-full bg-lime px-6 text-[0.95rem] font-semibold text-ink transition-transform hover:-translate-y-0.5">
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="#our-work" className="inline-flex h-12 items-center rounded-full bg-white px-8 text-[0.9375rem] font-bold text-leaf transition-colors hover:bg-mist active:scale-[.985]">
                 See our work
               </Link>
-              <Link href="/programmes/postgraduate" className="inline-flex h-11 items-center rounded-full border border-white/40 bg-black/10 px-6 text-[0.95rem] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10">
+              <Link href="/programmes/postgraduate" className="inline-flex h-12 items-center rounded-full border-2 border-white/80 px-8 text-[0.9375rem] font-bold text-white transition-colors hover:bg-white hover:text-leaf active:scale-[.985]">
                 Study with us
               </Link>
             </div>
@@ -155,7 +156,7 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
                         {i === current && (
                           <span
                             key={`${current}-${running}`}
-                            className="absolute inset-0 origin-left bg-lime"
+                            className="absolute inset-0 origin-left bg-white"
                             style={running ? { animation: `fill ${INTERVAL}ms linear forwards` } : undefined}
                           />
                         )}
@@ -185,5 +186,6 @@ export default function Hero({ slides }: { slides: HeroSlideView[] }) {
         </div>
       </div>
     </section>
+    </div>
   );
 }

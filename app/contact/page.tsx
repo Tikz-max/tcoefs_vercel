@@ -142,7 +142,7 @@ export default function ContactPage() {
               </div>
             </div>
             <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-              <div className="rounded-[24px] bg-white p-8 ring-1 ring-ink/10 sm:p-12">
+              <div className="rounded-[8px] bg-white p-8 ring-1 ring-ink/10 sm:p-12">
                 <EnquiryForm
                   id="contact"
                   submitLabel="Send message"
@@ -250,7 +250,7 @@ export default function ContactPage() {
             lede="University of Jos, Naraguta Campus, Plateau State, Nigeria."
           />
           <Reveal className="mt-14">
-            <div className="overflow-hidden rounded-[24px] ring-1 ring-ink/10">
+            <div className="overflow-hidden rounded-[8px] ring-1 ring-ink/10">
               <iframe
                 src="https://maps.google.com/maps?q=9.964017,8.880296&z=16&output=embed&hl=en"
                 className="block h-[26rem] w-full border-0 grayscale-[35%] sm:h-[32rem]"

@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
+import { CapsTitle } from "@/components/site/ui";
+
+const SOCIAL_ICON = { LinkedIn: Linkedin, Facebook, Instagram, YouTube: Youtube } as Record<string, typeof Facebook>;
 import { navItems, site, socials } from "@/lib/site";
 import { SpotlightRail } from "@/components/site/spotlight-rail";
 import { NewsletterSignup } from "@/components/site/newsletter-signup";
@@ -17,19 +20,19 @@ export function Footer() {
       {/* Work with us */}
       <div className="border-b border-white/12">
         <div className="shell grid gap-8 py-14 sm:py-16 lg:grid-cols-12 lg:items-end">
-          <h2 className="display text-[clamp(2rem,4vw,3.5rem)] lg:col-span-7">
-            Fund research, host a student, or build a programme with us.
+          <h2 className="display title-caps text-[clamp(1.75rem,2.9vw,2.5rem)] lg:col-span-7">
+            <CapsTitle text="*Fund research, host a student,* or build a programme with us." />
           </h2>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             <Link
               href="/partnerships"
-              className="inline-flex h-12 items-center rounded-full bg-lime px-7 text-[0.9375rem] font-semibold text-ink transition-transform hover:-translate-y-0.5"
+              className="inline-flex h-12 items-center rounded-full bg-white px-8 text-[0.9375rem] font-bold text-leaf transition-colors hover:bg-mist active:scale-[.985]"
             >
               Partner with the Centre
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-12 items-center rounded-full border border-white/40 px-7 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex h-12 items-center rounded-full border-2 border-white/80 px-8 text-[0.9375rem] font-bold text-white transition-colors hover:bg-white hover:text-leaf active:scale-[.985]"
             >
               Contact us
             </Link>
@@ -41,7 +44,7 @@ export function Footer() {
       <div className="border-b border-white/12">
         <div className="shell grid gap-6 py-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-[1.5rem] font-bold tracking-[-0.02em]">Stay in touch</h2>
+            <h2 className="display title-caps text-[1.5rem]"><CapsTitle text="Stay in *touch*" /></h2>
             <p className="mt-1 max-w-lg text-white/70">Get the Centre&apos;s newsletter and hear about trainings, webinars and events first.</p>
           </div>
           <div className="lg:col-span-6"><NewsletterSignup source="footer" /></div>
@@ -68,18 +71,29 @@ export function Footer() {
             <a href={`mailto:${site.email}`} className="mt-3 block text-white hover:underline">{site.email}</a>
             <a href={site.phoneHref} className="block text-white/75 hover:text-white">{site.phone}</a>
           </address>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-[0.9375rem] text-white/70 underline-offset-4 hover:text-white hover:underline">{s.label}</a>
-              </li>
-            ))}
+          <ul className="mt-6 flex flex-wrap gap-2.5">
+            {socials.map((s) => {
+              const Icon = SOCIAL_ICON[s.label];
+              return (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`TCoEFS on ${s.label}`}
+                    className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white hover:text-forest"
+                  >
+                    {Icon ? <Icon aria-hidden="true" className="size-[1.125rem]" /> : <span className="text-[0.75rem] font-bold">{s.label.slice(0, 2)}</span>}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
         {columns.map((col) => (
           <nav key={col.label} aria-label={col.label} className="lg:col-span-2">
-            <h3 className="text-[0.9375rem] font-semibold text-white">{col === columns[columns.length - 1] ? "News and more" : col.label}</h3>
+            <h3 className="eyebrow text-white">{col === columns[columns.length - 1] ? "News and more" : col.label}</h3>
             <ul className="mt-4 space-y-2.5">
               {col.children!.map((c) => (
                 <li key={c.label}>

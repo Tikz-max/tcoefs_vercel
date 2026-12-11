@@ -26,7 +26,7 @@ export default function FeaturedEvent({ event }: { event: CentreEvent | null }) 
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
           {event.registerUrl && (
-            <a href={event.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-lime px-6 font-semibold text-ink transition-transform hover:-translate-y-0.5">
+            <a href={event.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 font-bold text-leaf transition-transform hover:-translate-y-0.5">
               Register <ArrowUpRight className="size-4" />
             </a>
           )}

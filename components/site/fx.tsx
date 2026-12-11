@@ -28,7 +28,7 @@ export function Kinetic({
   const parts = text.split(/(\*[^*]+\*)/).filter(Boolean);
   let i = 0;
   return (
-    <Tag className={className} style={{ fontFamily: '"Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif' }}>
+    <Tag className={className} style={{ fontFamily: "var(--font-display)" }}>
       {parts.map((part, p) => {
         const isAccent = part.startsWith("*");
         const words = part.replace(/\*/g, "").split(" ").filter(Boolean);
@@ -73,7 +73,7 @@ export function FadeUp({ children, delay = 0, className = "" }: { children: Reac
 
 /** Counts up to `to` once visible. */
 export function CountUp({ to, suffix = "", className = "" }: { to: number; suffix?: string; className?: string }) {
-  const font = { fontFamily: '"Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif' };
+  const font = { fontFamily: "var(--font-display)" };
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();

@@ -48,10 +48,10 @@ export default async function PublicationsPage() {
         {lead && (
           <section className="bg-paper py-16 sm:py-24" aria-labelledby="latest">
             <div className="shell">
-              <p className="text-[0.95rem] font-medium text-pine">Latest research</p>
+              <p className="eyebrow text-pine">Latest research</p>
               <h2 id="latest" className="display mt-2 text-[clamp(2rem,3.8vw,3.25rem)] text-ink">New from the Centre</h2>
               <div className="mt-10 grid gap-5 lg:grid-cols-12">
-                <Link href={`/publications/${slugOf(lead)}`} className="group grid overflow-hidden rounded-[28px] border border-black/[0.06] bg-white sm:grid-cols-5 lg:col-span-7">
+                <Link href={`/publications/${slugOf(lead)}`} className="group grid overflow-hidden rounded-[8px] border border-black/[0.06] bg-white sm:grid-cols-5 lg:col-span-7">
                   <span className="block min-h-[14rem] sm:col-span-2"><JournalCover p={lead} size="lg" /></span>
                   <span className="flex flex-col p-7 sm:col-span-3">
                     <span className="flex flex-wrap gap-2 text-[0.8rem] font-semibold">
@@ -66,7 +66,7 @@ export default async function PublicationsPage() {
                 </Link>
                 <div className="grid gap-5 lg:col-span-5">
                   {side.map((p) => (
-                    <Link key={p.id} href={`/publications/${slugOf(p)}`} className="group flex overflow-hidden rounded-[24px] border border-black/[0.06] bg-white">
+                    <Link key={p.id} href={`/publications/${slugOf(p)}`} className="group flex overflow-hidden rounded-[8px] border border-black/[0.06] bg-white">
                       <span className="block w-28 shrink-0 sm:w-36"><JournalCover p={p} size="sm" /></span>
                       <span className="block p-5">
                         <span className="text-[0.8rem] font-semibold text-pine">{p.article_type ?? p.type} · {p.year}</span>
@@ -83,11 +83,11 @@ export default async function PublicationsPage() {
 
         <section className="bg-mist py-16 sm:py-24" aria-labelledby="archive">
           <div className="shell">
-            <p className="text-[0.95rem] font-medium text-pine">Archive</p>
+            <p className="eyebrow text-pine">Archive</p>
             <h2 id="archive" className="display mt-2 mb-8 text-[clamp(2rem,3.8vw,3.25rem)] text-ink">All research, by year</h2>
             <PublicationList items={items} people={people} pages={pages} />
             <div className="mt-12 grid gap-4 md:grid-cols-2">
-              <div className="rounded-[24px] border border-black/[0.06] bg-white p-7 sm:p-9">
+              <div className="rounded-[8px] border border-black/[0.06] bg-white p-7 sm:p-9">
                 <h2 className="font-display text-[1.4rem] font-bold tracking-[-0.02em] text-ink">Are you a TCoEFS researcher?</h2>
                 <p className="mt-2 text-[0.975rem] leading-relaxed text-stone">
                   Send the DOI and PDF of any paper that carries the Centre&apos;s affiliation to{" "}
@@ -95,7 +95,7 @@ export default async function PublicationsPage() {
                   your profile.
                 </p>
               </div>
-              <div className="rounded-[24px] border border-black/[0.06] bg-white p-7 sm:p-9">
+              <div className="rounded-[8px] border border-black/[0.06] bg-white p-7 sm:p-9">
                 <h2 className="font-display text-[1.4rem] font-bold tracking-[-0.02em] text-ink">Using this research</h2>
                 <p className="mt-2 text-[0.975rem] leading-relaxed text-stone">
                   Open-access papers are free to read and share with credit to the authors. Every record has a citation in APA, BibTeX and RIS. Reports, proposals and

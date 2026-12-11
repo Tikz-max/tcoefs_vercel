@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Spotlight as SpotlightItem } from "@/lib/content/field";
+import { CapsTitle } from "@/components/site/ui";
 
 /**
  * Spotlight: the Centre's current initiatives as a carousel. Arrow buttons
@@ -64,9 +65,9 @@ export default function Spotlight({ spotlights }: { spotlights: SpotlightItem[] 
     <section aria-labelledby="spotlight" className="overflow-hidden bg-forest pb-20 pt-24 text-white sm:pb-24 sm:pt-28">
       <div className="shell flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-[0.95rem] font-medium text-lime">Spotlight</p>
-          <h2 id="spotlight" className="display mt-3 max-w-3xl text-[clamp(2.25rem,4.8vw,4.25rem)]">
-            What we are working on
+          <p className="eyebrow text-lime">Spotlight</p>
+          <h2 id="spotlight" className="display title-caps display-lg mt-3 max-w-3xl text-white">
+            <CapsTitle text="What we are *working on*" />
           </h2>
           <p className="mt-4 max-w-md text-[1.0625rem] leading-relaxed text-white/70">
             Initiatives from the farm, the laboratory and the classroom.
@@ -105,7 +106,7 @@ export default function Spotlight({ spotlights }: { spotlights: SpotlightItem[] 
             aria-label={`${i + 1} of ${n}: ${s.title}`}
             className="w-[86%] shrink-0 snap-start sm:w-[70%] lg:w-[min(64rem,78%)]"
           >
-            <article className="group grid h-full overflow-hidden rounded-[24px] bg-white/[0.04] ring-1 ring-white/10 lg:grid-cols-12">
+            <article className="group grid h-full overflow-hidden rounded-[8px] bg-white/[0.04] ring-1 ring-white/10 lg:grid-cols-12">
               <div className="relative aspect-[16/10] overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[28rem]">
                 <Image
                   src={s.image}
@@ -125,7 +126,7 @@ export default function Spotlight({ spotlights }: { spotlights: SpotlightItem[] 
                   <p className="mt-4 text-[1rem] leading-relaxed text-white/75">{s.body}</p>
                   <Link
                     href={s.href}
-                    className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-lime px-6 font-semibold text-ink transition-transform hover:-translate-y-0.5"
+                    className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 font-bold text-leaf transition-colors hover:bg-mist"
                   >
                     {s.cta} <ArrowUpRight aria-hidden="true" className="size-4" />
                   </Link>

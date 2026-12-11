@@ -14,7 +14,7 @@ export function VideoGrid({ videos }: { videos: Video[] }) {
   const Tile = ({ v, big = false }: { v: Video; big?: boolean }) => (
     <button
       onClick={() => setPlaying(v)}
-      className={`group relative block w-full overflow-hidden rounded-[24px] bg-forest text-left text-white ${big ? "aspect-[16/9]" : "aspect-video"}`}
+      className={`group relative block w-full overflow-hidden rounded-[8px] bg-forest text-left text-white ${big ? "aspect-[16/9]" : "aspect-video"}`}
       aria-label={`Play: ${v.title}`}
     >
       <Image src={`https://i.ytimg.com/vi/${v.id}/${big ? "maxresdefault" : "hqdefault"}.jpg`} alt="" fill sizes={big ? "(min-width:1024px) 66vw, 100vw" : "(min-width:1024px) 33vw, 100vw"} unoptimized className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -50,7 +50,7 @@ export function VideoGrid({ videos }: { videos: Video[] }) {
             {playing && (
               <div className="relative mt-4 flex flex-1 items-center justify-center">
                 <iframe
-                  className="aspect-video max-h-full w-full max-w-6xl rounded-2xl"
+                  className="aspect-video max-h-full w-full max-w-6xl rounded-[8px]"
                   src={`https://www.youtube-nocookie.com/embed/${playing.id}?autoplay=1&rel=0`}
                   title={playing.title}
                   allow="autoplay; encrypted-media; picture-in-picture"

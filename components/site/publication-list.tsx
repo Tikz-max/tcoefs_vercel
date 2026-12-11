@@ -21,7 +21,7 @@ function CiteBox({ p }: { p: PublicationRecord }) {
     }
   };
   return (
-    <div className="mt-4 rounded-2xl bg-mist p-4">
+    <div className="mt-4 rounded-[8px] bg-mist p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div role="tablist" aria-label="Citation format" className="flex gap-1">
           {(["apa", "bibtex"] as const).map((f) => (
@@ -125,7 +125,7 @@ export function PublicationList({ items, people, fixedMember, pages = {} }: { it
                   </span>
                 </h3>
               )}
-            <div className="rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-7">
+            <div className="rounded-[8px] border border-black/[0.06] bg-white p-6 sm:p-7">
               <div className="flex flex-wrap items-center gap-2 text-[0.8rem]">
                 <span className="rounded-full bg-mist px-2.5 py-1 font-semibold text-pine">{p.article_type ?? p.type}</span>
                 {p.year && <span className="font-semibold text-stone">{p.year}</span>}
@@ -189,7 +189,7 @@ export function PublicationList({ items, people, fixedMember, pages = {} }: { it
           );
         })}
       </ol>
-      {shown.length === 0 && <p className="mt-6 rounded-[24px] bg-white p-8 text-center text-stone">No records match. Try fewer words or clear a filter.</p>}
+      {shown.length === 0 && <p className="mt-6 rounded-[8px] bg-white p-8 text-center text-stone">No records match. Try fewer words or clear a filter.</p>}
     </div>
   );
 }
