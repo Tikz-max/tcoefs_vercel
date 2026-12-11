@@ -33,7 +33,7 @@ function Editor({ row, kind, nextOrder, onClose, onSaved, updatedBy }: { row: St
     if (!s.title.trim()) return setError("Please enter a title.");
     if (!s.image) return setError("Please upload a photograph.");
     if (!s.alt.trim()) return setError("Please describe the photograph (for people who cannot see it).");
-    if (spot && s.href && !/^(\/|https?:\/\/)/.test(s.href)) return setError("The link should start with / (a page on this site) or https://");
+    if (s.href && !/^(\/|https?:\/\/)/.test(s.href)) return setError("The link should start with / (a page on this site) or https://");
     const payload = { ...s, updated_by: updatedBy ?? null };
     setSaving(true);
     const { error: err } = row ? await db.from("stories").update(payload).eq("id", row.id) : await db.from("stories").insert([payload]);
@@ -87,6 +87,13 @@ function Editor({ row, kind, nextOrder, onClose, onSaved, updatedBy }: { row: St
                 <label className={label}>Button link</label>
                 <input className={input} value={s.href ?? ""} onChange={(e) => set("href", e.target.value)} placeholder="/events/... or https://..." />
               </div>
+            </div>
+          )}
+          {!spot && (
+            <div>
+              <label className={label}>Link to the full story</label>
+              <input className={input} value={s.href ?? ""} onChange={(e) => set("href", e.target.value)} placeholder="https://blog.tcoefs-unijos.org/news/..." />
+              <p className="mt-1 text-sm text-gray-600">Paste the blog post's address so the card opens it. Leave empty for a card without a link.</p>
             </div>
           )}
           <label className="flex items-start gap-3 rounded-lg border border-gray-200 p-4">

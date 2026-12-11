@@ -67,7 +67,11 @@ export type FieldNote = {
   body: string;
   image: string;
   alt: string;
+  /** The full story, usually on the blog. */
+  href?: string;
 };
+
+const BLOG = "https://blog.tcoefs-unijos.org/news";
 
 /** Recent activity, newest first. */
 export const fieldNotes: FieldNote[] = [
@@ -77,6 +81,7 @@ export const fieldNotes: FieldNote[] = [
     body: "Veterinarians, technicians and final-year veterinary students began training towards laparoscopic insemination and embryo transfer in sheep and goats.",
     image: "/field/lai-training-group.webp",
     alt: "Participants and facilitators of the training outside the training building",
+    href: `${BLOG}/centre-lai-et-training-2026`,
   },
   {
     date: "October 2026",
@@ -84,6 +89,7 @@ export const fieldNotes: FieldNote[] = [
     body: "Two staff and six students from the Faculties of Agriculture and Veterinary Medicine spent three days at Arla Dano's Dairy Village in Kaduna State.",
     image: "/field/dairy-visit.webp",
     alt: "Students from the Faculties of Agriculture and Veterinary Medicine, affiliated with the Centre, in the Arla Dano milking parlour",
+    href: `${BLOG}/centre-arla-dano-study-visit-2026`,
   },
   {
     date: "October 2026",
@@ -91,6 +97,7 @@ export const fieldNotes: FieldNote[] = [
     body: "Each animal was weighed, blood-sampled and health-checked before quarantine, following research and animal-welfare ethics.",
     image: "/field/sheep-flock.webp",
     alt: "Sheep of several coat colours in a pen at the Centre",
+    href: `${BLOG}/centre-ewe-selection-commissioner-2026`,
   },
   {
     date: "September 2026",
@@ -98,6 +105,7 @@ export const fieldNotes: FieldNote[] = [
     body: "The evaluation moved from the meeting room to the crops, as evidence that the Centre's indicators translate into results.",
     image: "/field/farm-evaluation-plants.webp",
     alt: "The evaluation team examining plants on the research farm",
+    href: `${BLOG}/centre-tetfund-me-visit-2026`,
   },
   {
     date: "April 2026",
@@ -105,6 +113,7 @@ export const fieldNotes: FieldNote[] = [
     body: "Deputy Director Prof. Uchele Okpanachi showed waste-based feeds with up to 16% more protein than millet, maize or guinea corn.",
     image: "/field/inaugural-lecture.webp",
     alt: "Academics in gowns on stage at the inaugural lecture",
+    href: `${BLOG}/news14`,
   },
   {
     date: "October 2025",
@@ -112,5 +121,6 @@ export const fieldNotes: FieldNote[] = [
     body: "The Director delivered the keynote at the State celebration, covered by Channels Television.",
     image: "/field/world-food-day.webp",
     alt: "Guests and officials before the Plateau State World Food Day 2025 banner",
+    href: `${BLOG}/centre-world-food-day-2025`,
   },
 ];

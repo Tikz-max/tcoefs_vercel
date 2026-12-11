@@ -51,7 +51,7 @@ export default async function Home() {
   const initiative = stories.spotlights[0];
   const more: HeroLink[] = [];
   if (event) more.push({ kicker: "Event", title: event.title, href: `/events/${event.slug}`, image: event.photos[0] ?? coverOf(event) ?? "/field/lai-training-group.webp" });
-  else if (news) more.push({ kicker: "News", title: news.title, href: "/news/newsletters-events", image: news.image });
+  else if (news) more.push({ kicker: "News", title: news.title, href: news.href ?? "/news/newsletters-events", image: news.image, external: /^https?:/.test(news.href ?? "") });
   if (paper) more.push({ kicker: "Research", title: paper.title, href: `/publications/${slugOf(paper)}`, image: paper.cover_image ?? "/field/lab-microscope.webp" });
   if (initiative) more.push({ kicker: initiative.label, title: initiative.title, href: initiative.href, image: initiative.image });
 
