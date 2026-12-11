@@ -7,6 +7,7 @@ import Statement from "@/components/home/statement";
 import Glance from "@/components/home/glance";
 import Spotlight from "@/components/home/spotlight";
 import GlobalGoals from "@/components/home/global-goals";
+import FoodNumbers from "@/components/home/food-numbers";
 import PartnersField from "@/components/home/partners-field";
 import Gallery from "@/components/home/gallery";
 import People from "@/components/home/people";
@@ -46,6 +47,7 @@ export default async function Home() {
         <Statement />
         <Glance />
         <Spotlight spotlights={stories.spotlights} />
+        <FoodNumbers />
         <GlobalGoals />
         <PartnersField />
         <Gallery />
