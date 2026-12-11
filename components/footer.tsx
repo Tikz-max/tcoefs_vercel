@@ -7,6 +7,7 @@ const SOCIAL_ICON = { LinkedIn: Linkedin, Facebook, Instagram, YouTube: Youtube 
 import { navItems, site, socials } from "@/lib/site";
 import { SpotlightRail } from "@/components/site/spotlight-rail";
 import { NewsletterSignup } from "@/components/site/newsletter-signup";
+import { CookieSettingsButton } from "@/components/site/consent";
 
 /** Footer: a call to work together, then the full sitemap, built from the navigation. */
 export function Footer() {
@@ -135,9 +136,13 @@ export function Footer() {
               <Image src="/partners/color/university-of-jos.png" alt="University of Jos" width={140} height={36} className="h-7 w-auto" />
             </span>
           </div>
-          <p className="text-[0.8125rem] text-white/55">
-            © {new Date().getFullYear()} TETFund Centre of Excellence in Food Security, University of Jos.
-          </p>
+          <div className="flex flex-col gap-2 text-[0.8125rem] text-white/55 md:items-end">
+            <p className="flex flex-wrap gap-x-5 gap-y-1">
+              <Link href="/cookies" className="hover:text-white hover:underline">Cookie notice</Link>
+              <CookieSettingsButton className="hover:text-white hover:underline" />
+            </p>
+            <p>© {new Date().getFullYear()} TETFund Centre of Excellence in Food Security, University of Jos.</p>
+          </div>
         </div>
       </div>
     </footer>

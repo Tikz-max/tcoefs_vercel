@@ -5,8 +5,7 @@ import "@fontsource-variable/open-sans/wght.css";
 import "./globals.css";
 import { MotionProvider } from "@/components/site/motion";
 import { AskWidget } from "@/components/site/ask-widget";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { CookieConsent } from "@/components/site/consent";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.tcoefs-unijos.org"),
@@ -143,8 +142,7 @@ export default function RootLayout({
         <MotionProvider>
           {children}
           <AskWidget />
-          <Analytics />
-          <SpeedInsights />
+          <CookieConsent />
         </MotionProvider>
       </body>
     </html>

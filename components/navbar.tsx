@@ -8,6 +8,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, ChevronDown, Menu, Plus, X } from "lucide-react";
 import { navItems, site, socials, type NavItem } from "@/lib/site";
 import { SiteSearch } from "@/components/site/site-search";
+import { LanguageMenu } from "@/components/site/language-menu";
 
 export { Navbar };
 
@@ -282,6 +283,13 @@ function MobileMenu({ pathname }: { pathname: string }) {
           </nav>
 
           <div className="shrink-0 border-t border-line bg-mist px-[var(--gutter)] py-6 text-[0.9375rem] text-stone">
+            <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <LanguageMenu tone="light" />
+              <Link href="/data" onClick={() => setOpen(false)} className="font-semibold text-leaf">Food security data</Link>
+              <a href="https://www.unijos.edu.ng" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-leaf">
+                University of Jos <ArrowUpRight aria-hidden="true" className="size-3.5" />
+              </a>
+            </div>
             <a href={`mailto:${site.email}`} className="block font-medium text-ink">{site.email}</a>
             <a href={site.phoneHref} className="mt-1 block">{site.phone}</a>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
@@ -322,6 +330,8 @@ export default function Navbar() {
             Blog <ArrowUpRight aria-hidden="true" className="size-3" />
           </a>
           <Link href="/contact" className={utility}>Contact</Link>
+          <span aria-hidden="true" className="h-4 w-px bg-white/25" />
+          <LanguageMenu />
           <Link
             href="/partnerships"
             className="inline-flex h-7 items-center rounded-full bg-pine px-3.5 font-semibold text-white transition-colors hover:bg-[#0c7d48]"

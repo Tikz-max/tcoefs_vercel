@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { FACEBOOK_PAGE_URL } from "@/lib/site";
+import { MediaGate } from "@/components/site/consent";
 
 /**
  * The Centre's Facebook timeline (Facebook's official Page plugin). It loads
@@ -42,6 +43,7 @@ export function FacebookFeed({ height = 900 }: { height?: number }) {
   return (
     <div ref={box} className="w-full">
       <div className="mx-auto overflow-hidden rounded-[6px] bg-white ring-1 ring-black/[0.06]" style={{ maxWidth: 500, height }}>
+        <MediaGate service="Facebook" link={FACEBOOK_PAGE_URL} linkLabel="Open on Facebook" className="h-full">
         {near && width > 0 ? (
           <iframe
             key={width}
@@ -57,6 +59,7 @@ export function FacebookFeed({ height = 900 }: { height?: number }) {
         ) : (
           <div className="grid h-full place-items-center text-[0.95rem] text-stone">Loading Facebook posts…</div>
         )}
+        </MediaGate>
       </div>
       <a
         href={FACEBOOK_PAGE_URL}

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Rail } from "@/components/site/fx";
+import { CapsTitle } from "@/components/site/ui";
 import { fieldNotes as builtIn, type FieldNote } from "@/lib/content/field";
 
 /**
@@ -34,9 +35,9 @@ export function SpotlightRail() {
       <div className="shell">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow text-pine">Spotlight</p>
-            <h2 id="spotlight-rail" className="display mt-2 text-[clamp(2rem,3.8vw,3.25rem)] text-ink">
-              Latest from the Centre
+            <p className="eyebrow text-pine">News</p>
+            <h2 id="spotlight-rail" className="display title-caps display-lg mt-2 text-forest">
+              <CapsTitle text="*Latest* from the Centre" />
             </h2>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.975rem] font-semibold">

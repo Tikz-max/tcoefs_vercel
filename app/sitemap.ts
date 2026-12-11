@@ -28,6 +28,7 @@ const routes = [
   "/social",
   "/publications",
   "/data",
+  "/cookies",
   "/contact",
 ];
 

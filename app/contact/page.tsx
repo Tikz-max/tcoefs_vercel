@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MediaGate } from "@/components/site/consent";
 import { pageMeta } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/navbar";
@@ -251,6 +252,7 @@ export default function ContactPage() {
           />
           <Reveal className="mt-14">
             <div className="overflow-hidden rounded-[8px] ring-1 ring-ink/10">
+              <MediaGate service="Google Maps" link={site.mapUrl} linkLabel="Open in Google Maps" className="h-[26rem] sm:h-[32rem]">
               <iframe
                 src="https://maps.google.com/maps?q=9.964017,8.880296&z=16&output=embed&hl=en"
                 className="block h-[26rem] w-full border-0 grayscale-[35%] sm:h-[32rem]"
@@ -259,6 +261,7 @@ export default function ContactPage() {
                 referrerPolicy="no-referrer-when-downgrade"
                 title="TCoEFS location: University of Jos Naraguta Campus"
               />
+              </MediaGate>
             </div>
             <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <p className="max-w-xl text-[0.9375rem] text-stone">
