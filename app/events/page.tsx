@@ -38,7 +38,7 @@ export default async function EventsPage() {
         />
         <section className="bg-mist py-16 sm:py-24">
           <div className="shell">
-            <div className="mb-12 grid gap-6 rounded-[24px] bg-forest p-7 text-white sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="mb-12 grid grid-cols-[minmax(0,1fr)] gap-6 rounded-[24px] bg-forest p-6 text-white sm:p-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div>
                 <h2 className="font-display text-[1.5rem] font-bold tracking-[-0.02em]">Never miss an event</h2>
                 <p className="mt-1 max-w-xl text-white/75">
