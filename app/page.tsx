@@ -8,6 +8,8 @@ import Spotlight from "@/components/home/spotlight";
 import FoodNumbers from "@/components/home/food-numbers";
 import Research from "@/components/home/research";
 import GlobalGoals from "@/components/home/global-goals";
+import Events from "@/components/home/events";
+import Partners from "@/components/home/partners";
 import { getHeroSlides, getSiteStats } from "@/lib/content/server";
 import { getEvents } from "@/lib/content/events-server";
 import { getStories } from "@/lib/content/stories-server";
@@ -48,7 +50,7 @@ export default async function Home() {
   const news = stories.news[0];
   const initiative = stories.spotlights[0];
   const more: HeroLink[] = [];
-  if (event) more.push({ kicker: "Event", title: event.title, href: `/events/${event.slug}`, image: coverOf(event) ?? "/field/lai-training-group.webp" });
+  if (event) more.push({ kicker: "Event", title: event.title, href: `/events/${event.slug}`, image: event.photos[0] ?? coverOf(event) ?? "/field/lai-training-group.webp" });
   else if (news) more.push({ kicker: "News", title: news.title, href: "/news/newsletters-events", image: news.image });
   if (paper) more.push({ kicker: "Research", title: paper.title, href: `/publications/${slugOf(paper)}`, image: paper.cover_image ?? "/field/lab-microscope.webp" });
   if (initiative) more.push({ kicker: initiative.label, title: initiative.title, href: initiative.href, image: initiative.image });
@@ -62,7 +64,9 @@ export default async function Home() {
         <Spotlight spotlights={stories.spotlights} />
         <FoodNumbers />
         <Research />
+        <Events events={events} />
         <GlobalGoals />
+        <Partners />
       </main>
       <Footer />
     </>

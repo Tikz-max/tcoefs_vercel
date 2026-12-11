@@ -6,6 +6,7 @@ import "./globals.css";
 import { MotionProvider } from "@/components/site/motion";
 import { AskWidget } from "@/components/site/ask-widget";
 import { CookieConsent } from "@/components/site/consent";
+import { Translator } from "@/components/site/language-menu";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.tcoefs-unijos.org"),
@@ -143,6 +144,7 @@ export default function RootLayout({
           {children}
           <AskWidget />
           <CookieConsent />
+          <Translator />
         </MotionProvider>
       </body>
     </html>

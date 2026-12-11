@@ -18,7 +18,7 @@ function Brand({ light = false }: { light?: boolean }) {
       <span className="grid size-11 place-items-center rounded-full bg-white p-1 shadow-[0_0_0_1px_rgb(12_31_22_/_0.08)]">
         <Image src="/brand/tcoefs-logo.png" alt="" width={104} height={90} priority className="h-auto w-full" />
       </span>
-      <span className="flex flex-col leading-[1.15]">
+      <span translate="no" className="notranslate flex flex-col leading-[1.15]">
         <span className={`font-display text-[1.125rem] font-bold tracking-[-0.02em] ${light ? "text-white" : "text-ink"}`}>
           TCoEFS
         </span>

@@ -22,6 +22,13 @@ const rows = [
     keep: "Until you clear it or change your choice",
   },
   {
+    name: "Language choice (googtrans)",
+    kind: "Functional",
+    who: "This site, for Google Translate",
+    what: "Set only when you choose a language other than English in the language menu, so pages stay in that language. Google's translator then loads from Google and translates the page in your browser.",
+    keep: "One year, or until you choose English again",
+  },
+  {
     name: "Sign-in session",
     kind: "Strictly necessary",
     who: "This site",

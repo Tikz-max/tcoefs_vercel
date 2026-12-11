@@ -44,11 +44,11 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
 
   return (
     <div className="bg-white pt-4 sm:pt-6">
-      <div className="mx-auto w-[calc(100%-2*var(--gutter))] max-w-[calc(84rem-2*var(--gutter))] overflow-hidden rounded-[8px] bg-forest text-white">
+      <div className="relative mx-auto w-[calc(100%-2*var(--gutter))] max-w-[calc(84rem-2*var(--gutter))] overflow-hidden rounded-[8px] bg-forest text-white">
         <section
           aria-roledescription="carousel"
           aria-label="The Centre at work"
-          className="relative isolate h-[clamp(30rem,calc(100svh-20rem),38rem)]"
+          className="relative isolate h-[clamp(30rem,calc(100svh-12rem),40rem)] lg:h-[clamp(38rem,calc(100svh-8.5rem),54rem)]"
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") go(1);
             if (e.key === "ArrowLeft") go(-1);
@@ -81,10 +81,10 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
             </div>
           ))}
           <style>{`@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06170e]/90 via-[#06170e]/35 to-transparent lg:bg-gradient-to-r lg:from-[#06170e]/85 lg:via-[#06170e]/40" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06170e]/90 via-[#06170e]/35 to-transparent lg:bg-gradient-to-r lg:from-[#06170e]/75 lg:via-[#06170e]/25" />
 
           <div
-            className="flex h-full flex-col justify-end px-6 pb-7 sm:px-10 sm:pb-9 lg:px-14 lg:pb-12"
+            className={`flex h-full flex-col justify-end px-6 pb-7 sm:px-10 sm:pb-9 lg:px-14 ${more.length > 0 ? "lg:pb-[12.5rem]" : "lg:pb-12"}`}
             onMouseEnter={() => setHolding(true)}
             onMouseLeave={() => setHolding(false)}
             onFocusCapture={() => setHolding(true)}
@@ -162,7 +162,7 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
 
         {/* More from the Centre: three pointers into the site */}
         {more.length > 0 && (
-          <div className="border-t border-white/10 px-6 py-6 sm:px-10 lg:px-14 lg:py-7">
+          <div className="border-t border-white/10 px-6 py-6 sm:px-10 lg:absolute lg:inset-x-0 lg:bottom-0 lg:border-white/15 lg:bg-[#06170e]/60 lg:px-14 lg:py-7 lg:backdrop-blur-md">
             <h2 className="eyebrow text-lime">More from the Centre</h2>
             <ul className="mt-4 grid gap-5 md:grid-cols-3 md:gap-8">
               {more.map((m) => {

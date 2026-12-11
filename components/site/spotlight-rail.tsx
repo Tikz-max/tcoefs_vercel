@@ -11,7 +11,7 @@ import { fieldNotes as builtIn, type FieldNote } from "@/lib/content/field";
 
 /**
  * "Latest from the Centre": recent activity as photo cards, shown above the
- * footer on every inner page (the homepage has its own news section).
+ * footer on every page.
  */
 export function SpotlightRail() {
   const pathname = usePathname();
@@ -28,7 +28,7 @@ export function SpotlightRail() {
       live = false;
     };
   }, []);
-  if (pathname === "/" || pathname.startsWith("/admin") || pathname.startsWith("/demo") || pathname === "/login") return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/demo") || pathname === "/login") return null;
 
   return (
     <section aria-labelledby="spotlight-rail" className="border-t border-line bg-mist py-20 sm:py-24">

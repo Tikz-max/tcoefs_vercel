@@ -425,3 +425,22 @@
 }
 .yr-range input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid rgb(26 95 168 / 0.35); outline-offset: 1px; }
 .yr-range input[type="range"]:focus-visible::-moz-range-thumb { outline: 3px solid rgb(26 95 168 / 0.35); outline-offset: 1px; }
+
+/* Google's website translator (language menu): keep its toolbar, tooltip
+   and highlight out of the page; the menu in the top bar is the control. */
+iframe.skiptranslate,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#google_translate_element {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}

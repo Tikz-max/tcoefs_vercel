@@ -5,11 +5,13 @@ import { Check, ChevronDown, Globe } from "lucide-react";
 
 /**
  * Language menu, as in the utility bar on worldbank.org. The site is
- * written in English; the other languages open the same page through
- * Google Translate's website service (a machine translation, said so in
- * the menu). On a local or preview address, the live site is translated.
+ * written in English; choosing another language translates the page in
+ * place with Google's website translator (a machine translation, said so
+ * in the menu). The choice is kept in Google's own `googtrans` cookie, set
+ * only when a visitor picks a language, so it follows them from page to page.
  */
-const LANGUAGES = [
+export const LANGUAGES = [
+  { code: "en", label: "English" },
   { code: "fr", label: "Français" },
   { code: "ha", label: "Hausa" },
   { code: "ar", label: "العربية", dir: "rtl" as const },
@@ -18,22 +20,75 @@ const LANGUAGES = [
   { code: "zh-CN", label: "中文" },
 ];
 
-const LIVE = "www.tcoefs-unijos.org";
+/** The language the visitor chose, from the googtrans cookie ("en" if none). */
+export function chosenLanguage(): string {
+  if (typeof document === "undefined") return "en";
+  const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/;]+\/([^;]+)/);
+  const code = m ? decodeURIComponent(m[1]) : "en";
+  return LANGUAGES.some((l) => l.code === code) ? code : "en";
+}
 
-function translated(code: string) {
-  const { hostname, pathname, search, hash } = window.location;
-  const host = hostname.endsWith("tcoefs-unijos.org") ? hostname : LIVE;
-  const proxy = `${host.replace(/-/g, "--").replace(/\./g, "-")}.translate.goog`;
-  const q = new URLSearchParams(search);
-  q.set("_x_tr_sl", "en");
-  q.set("_x_tr_tl", code);
-  q.set("_x_tr_hl", code);
-  return `https://${proxy}${pathname}?${q.toString()}${hash}`;
+function choose(code: string) {
+  const host = window.location.hostname;
+  const parts = host.split(".");
+  const domains = ["", host, `.${host}`, parts.length > 2 ? `.${parts.slice(-2).join(".")}` : ""];
+  for (const d of new Set(domains)) {
+    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? `; domain=${d}` : ""}`;
+  }
+  if (code !== "en") document.cookie = `googtrans=/en/${code}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+  window.location.reload();
+}
+
+/**
+ * Loads Google's translator once a language other than English has been
+ * chosen. Google wraps translated words in its own elements, which React
+ * does not expect, so DOM removals that would fail are made harmless first.
+ */
+export function Translator() {
+  useEffect(() => {
+    if (chosenLanguage() === "en" || document.getElementById("gt-script")) return;
+
+    const proto = Node.prototype as Node & { __gtPatched?: boolean };
+    if (!proto.__gtPatched) {
+      proto.__gtPatched = true;
+      const remove = proto.removeChild;
+      proto.removeChild = function <T extends Node>(this: Node, child: T): T {
+        if (child.parentNode !== this) return child;
+        return remove.call(this, child) as T;
+      };
+      const insert = proto.insertBefore;
+      proto.insertBefore = function <T extends Node>(this: Node, node: T, ref: Node | null): T {
+        if (ref && ref.parentNode !== this) return node;
+        return insert.call(this, node, ref) as T;
+      };
+    }
+
+    const holder = document.createElement("div");
+    holder.id = "google_translate_element";
+    holder.hidden = true;
+    document.body.appendChild(holder);
+    const w = window as unknown as {
+      googleTranslateElementInit?: () => void;
+      google?: { translate: { TranslateElement: new (o: object, id: string) => unknown } };
+    };
+    w.googleTranslateElementInit = () => {
+      if (w.google) new w.google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
+    };
+    const s = document.createElement("script");
+    s.id = "gt-script";
+    s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    s.async = true;
+    document.body.appendChild(s);
+  }, []);
+  return null;
 }
 
 export function LanguageMenu({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const [open, setOpen] = useState(false);
+  const [lang, setLang] = useState("en");
   const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => setLang(chosenLanguage()), []);
 
   useEffect(() => {
     if (!open) return;
@@ -48,23 +103,23 @@ export function LanguageMenu({ tone = "dark" }: { tone?: "dark" | "light" }) {
     };
   }, [open]);
 
+  const current = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
+
   // In the phone menu, the device's own picker.
   if (tone === "light") {
     return (
-      <label className="flex items-center gap-3 font-semibold text-ink">
+      <label className="notranslate flex items-center gap-3 font-semibold text-ink" translate="no">
         <Globe aria-hidden="true" className="size-4 text-leaf" />
         <span className="sr-only">Language</span>
         <select
-          defaultValue="en"
-          onChange={(e) => {
-            if (e.target.value !== "en") window.location.href = translated(e.target.value);
-          }}
+          value={lang}
+          onChange={(e) => choose(e.target.value)}
           className="h-11 rounded-full border border-line bg-white px-4 text-[0.9375rem]"
         >
-          <option value="en">English</option>
           {LANGUAGES.map((l) => (
             <option key={l.code} value={l.code} lang={l.code}>
-              {l.label} (machine translation)
+              {l.label}
+              {l.code !== "en" ? " (machine translation)" : ""}
             </option>
           ))}
         </select>
@@ -73,7 +128,7 @@ export function LanguageMenu({ tone = "dark" }: { tone?: "dark" | "light" }) {
   }
 
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className="notranslate relative" translate="no">
       <button
         type="button"
         aria-haspopup="true"
@@ -83,7 +138,8 @@ export function LanguageMenu({ tone = "dark" }: { tone?: "dark" | "light" }) {
         className="inline-flex items-center gap-1.5 font-semibold text-white/85 transition-colors hover:text-white"
       >
         <Globe aria-hidden="true" className="size-4" />
-        English
+        <span lang={current.code}>{current.label}</span>
+        <span className="sr-only">: change language</span>
         <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
@@ -92,25 +148,19 @@ export function LanguageMenu({ tone = "dark" }: { tone?: "dark" | "light" }) {
           className="absolute right-0 z-[70] mt-2 w-64 overflow-hidden rounded-[8px] bg-white text-ink shadow-[0_18px_40px_-16px_rgba(11,42,28,0.45)] ring-1 ring-black/[0.06]"
         >
           <ul className="py-2 text-[0.9375rem]">
-            <li>
-              <span className="flex items-center justify-between px-4 py-2.5 font-bold text-leaf" aria-current="true">
-                English <Check aria-hidden="true" className="size-4" />
-              </span>
-            </li>
             {LANGUAGES.map((l) => (
               <li key={l.code}>
-                <a
-                  href="#"
+                <button
+                  type="button"
                   lang={l.code}
                   dir={l.dir}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.location.href = translated(l.code);
-                  }}
-                  className="block px-4 py-2.5 hover:bg-mist"
+                  aria-current={l.code === lang ? "true" : undefined}
+                  onClick={() => (l.code === lang ? setOpen(false) : choose(l.code))}
+                  className={`flex w-full items-center justify-between px-4 py-2.5 text-start hover:bg-mist ${l.code === lang ? "font-bold text-leaf" : ""}`}
                 >
                   {l.label}
-                </a>
+                  {l.code === lang && <Check aria-hidden="true" className="size-4" />}
+                </button>
               </li>
             ))}
           </ul>
