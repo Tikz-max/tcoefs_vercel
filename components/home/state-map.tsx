@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { CapsTitle } from "@/components/site/ui";
+import { Term } from "@/components/site/term";
 import {
   DotStrip,
   PIN,
@@ -26,10 +27,18 @@ const LAYERS = ["stunting", "mpi", "food-inflation"]
   .map((id) => layerById(id))
   .filter((l): l is StateLayer => !!l);
 const BY_NAME = [...STATES].sort((a, b) => a.name.localeCompare(b.name));
-const LEAD: Record<string, string> = {
-  stunting: "The share of children under five who are stunted",
-  mpi: "The share of people in multidimensional poverty",
-  "food-inflation": "Food inflation",
+const LEAD: Record<string, ReactNode> = {
+  stunting: (
+    <>
+      The share of children under five who are <Term id="stunting">stunted</Term>
+    </>
+  ),
+  mpi: (
+    <>
+      The share of people in <Term id="mpi">multidimensional poverty</Term>
+    </>
+  ),
+  "food-inflation": <Term id="food-inflation">Food inflation</Term>,
 };
 
 function ordinal(n: number) {

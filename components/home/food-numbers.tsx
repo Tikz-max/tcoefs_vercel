@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { CapsTitle } from "@/components/site/ui";
+import { Term } from "@/components/site/term";
 import { anchor, getFoodSecurity, latest, type Indicator } from "@/lib/data/food-security";
 
 const pct = (v: number) => `${Number.isInteger(v) ? v : v.toFixed(1)}%`;
@@ -24,7 +25,11 @@ function cards(ind: Indicator[]): Card[] {
       value: pct(hN[1]),
       text: (
         <>
-          of Nigeria&apos;s people were <strong>undernourished</strong> in {hN[0]}
+          of Nigeria&apos;s people were{" "}
+          <strong>
+            <Term id="undernourishment">undernourished</Term>
+          </strong>{" "}
+          in {hN[0]}
           {hW ? (
             <>
               , against <strong>{pct(hW[1])}</strong> worldwide
@@ -48,7 +53,11 @@ function cards(ind: Indicator[]): Card[] {
       value: pct(aN[1]),
       text: (
         <>
-          of Nigerians faced <strong>moderate or severe food insecurity</strong> in {aN[0]}
+          of Nigerians faced{" "}
+          <strong>
+            <Term id="food-insecurity">moderate or severe food insecurity</Term>
+          </strong>{" "}
+          in {aN[0]}
           {aW ? (
             <>
               , against <strong>{round(aW[1])}</strong> worldwide

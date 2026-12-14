@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { ArrowRight, Download, MapPin } from "lucide-react";
 import { DotStrip, RAMP, StateMap, stateScale } from "@/components/data/nigeria-map";
+import { Term } from "@/components/site/term";
 import {
   HOME_STATE,
   SOURCES,
@@ -143,7 +144,7 @@ export function StateExplorer() {
       </div>
 
       <h3 className="mt-5 text-[1.0625rem] font-semibold leading-snug text-ink">
-        {layer.title}, {layer.year}
+        <Term id={layer.id}>{layer.title}</Term>, {layer.year}
       </h3>
       <p className="mt-1 max-w-3xl text-[0.875rem] leading-relaxed text-[#4b535a]">{layer.what}</p>
 
