@@ -85,6 +85,7 @@ export const navItems: NavItem[] = [
       { label: "All programmes", href: "/programmes", description: "Degrees, research and training at a glance" },
       { label: "Postgraduate study", href: "/programmes/postgraduate", description: "MSc programmes running; PhD awaiting accreditation" },
       { label: "Short courses and extension", href: "/programmes/training-extension", description: "Hands-on courses and farmer clinics" },
+      { label: "Learning hub", href: "/learn", description: "Free lessons, recorded webinars and course dates" },
       { label: "Capacity building", href: "/training-capacity-building", description: "Training for institutions and staff" },
     ],
   },
