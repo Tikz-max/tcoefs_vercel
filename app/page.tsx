@@ -6,6 +6,8 @@ import Hero, { type HeroLink } from "@/components/home/hero";
 import OurWork from "@/components/home/our-work";
 import Spotlight from "@/components/home/spotlight";
 import FoodNumbers from "@/components/home/food-numbers";
+import StateMapTeaser from "@/components/home/state-map";
+import Learn from "@/components/home/learn";
 import Research from "@/components/home/research";
 import GlobalGoals from "@/components/home/global-goals";
 import Events from "@/components/home/events";
@@ -63,6 +65,8 @@ export default async function Home() {
         <OurWork stats={stats} />
         <Spotlight spotlights={stories.spotlights} />
         <FoodNumbers />
+        <StateMapTeaser />
+        <Learn />
         <Research />
         <Events events={events} />
         <GlobalGoals />
