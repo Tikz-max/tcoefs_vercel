@@ -72,7 +72,7 @@ export function CookieSettingsButton({ className = "" }: { className?: string })
   );
 }
 
-const btn = "inline-flex h-11 items-center justify-center rounded-full px-6 text-[0.9375rem] font-bold transition-colors active:scale-[.985]";
+const btn = "inline-flex h-11 items-center justify-center rounded-full px-4 text-[0.9375rem] sm:px-6 font-bold transition-colors active:scale-[.985]";
 
 function Toggle({ checked, onChange, disabled, label }: { checked: boolean; onChange?: (v: boolean) => void; disabled?: boolean; label: string }) {
   return (
@@ -127,10 +127,17 @@ export function CookieConsent() {
           aria-label="Cookie choices"
           className="fixed inset-x-0 bottom-0 z-[80] border-t border-line bg-white text-ink shadow-[0_-12px_32px_-18px_rgba(11,42,28,0.35)]"
         >
-          <div className="shell flex flex-col gap-5 py-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <div className="shell flex flex-col gap-3 py-3.5 sm:gap-5 sm:py-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
             <div className="max-w-3xl">
-              <p className="text-[1rem] font-bold text-forest">This site uses cookies</p>
-              <p className="mt-1 text-[0.875rem] leading-relaxed text-stone sm:text-[0.9375rem]">
+              <p className="hidden text-[1rem] font-bold text-forest sm:block">This site uses cookies</p>
+              {/* Phones get one short line so the notice does not cover the page. */}
+              <p className="text-[0.875rem] leading-snug text-stone sm:hidden">
+                We use cookies for statistics and for Facebook and Google content, only if you allow them.{" "}
+                <Link href="/cookies" className="font-semibold text-leaf underline underline-offset-4">
+                  Details
+                </Link>
+              </p>
+              <p className="mt-1 hidden text-[0.9375rem] leading-relaxed text-stone sm:block">
                 We use what the site needs to work, cookie-free statistics to see which pages help people, and, if you allow them, posts and maps from
                 Facebook and Google, which set their own cookies.{" "}
                 <Link href="/cookies" className="font-semibold text-leaf underline underline-offset-4">
@@ -139,14 +146,14 @@ export function CookieConsent() {
                 .
               </p>
             </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <div className="grid shrink-0 grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap sm:gap-3">
               <button type="button" onClick={() => write({ statistics: true, media: true })} className={`${btn} bg-leaf text-white hover:bg-forest`}>
                 Accept all
               </button>
               <button type="button" onClick={() => write({ statistics: false, media: false })} className={`${btn} border-2 border-leaf text-leaf hover:bg-leaf hover:text-white`}>
                 Necessary only
               </button>
-              <button type="button" onClick={openCookieSettings} className="px-2 text-[0.9375rem] font-bold text-leaf underline underline-offset-4">
+              <button type="button" onClick={openCookieSettings} className="col-span-2 justify-self-center px-2 text-[0.875rem] font-bold text-leaf underline underline-offset-4 sm:col-span-1 sm:text-[0.9375rem]">
                 Manage preferences
               </button>
             </div>

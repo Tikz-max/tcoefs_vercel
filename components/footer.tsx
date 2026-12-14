@@ -43,7 +43,7 @@ export function Footer() {
 
       {/* Stay in touch */}
       <div className="border-b border-white/12">
-        <div className="shell grid gap-6 py-12 lg:grid-cols-12 lg:items-center">
+        <div className="shell grid grid-cols-1 gap-6 py-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <h2 className="display title-caps text-[1.5rem]"><CapsTitle text="Stay in *touch*" /></h2>
             <p className="mt-1 max-w-lg text-white/70">Get the Centre&apos;s newsletter and hear about trainings, webinars and events first.</p>
