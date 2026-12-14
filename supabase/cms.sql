@@ -114,11 +114,11 @@ where not exists (select 1 from public.hero_slides);
 insert into public.site_stats (label, description, value, suffix, display_order)
 select * from (values
   ('Scientific team members',
-   'Researchers, faculty, and field scientists driving TCoEFS work', 30, '+', 1),
+   'Researchers, faculty, and field scientists driving TCoEFS work', 20, '+', 1),
   ('Farmers trained',
    'In climate-smart agriculture and value addition practices', 500, '+', 2),
   ('Postgraduate programmes developed',
-   'Accredited programmes building the next generation of food security experts', 15, '+', 3),
+   'Across four clusters; MSc running now, PhD awaiting accreditation', 10, '', 3),
   ('Strategic partnerships activated',
    'With national institutions, industry, and international bodies', 10, '+', 4)
 ) as v(label, description, value, suffix, display_order)

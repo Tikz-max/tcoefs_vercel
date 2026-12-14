@@ -26,7 +26,7 @@ export const spotlights: Spotlight[] = [
   {
     label: "Research farm",
     title: "A farm that teaches as it grows",
-    body: "Nearly five hectares of plots and greenhouses where students and researchers test crops, seed and practices before they reach farmers.",
+    body: "Four hectares of plots and greenhouses where students and researchers test crops, seed and practices before they reach farmers.",
     image: "/field/planting-2026-rows.webp",
     alt: "The planting team working along ridged rows on the research farm",
     href: "/about/facilities",
