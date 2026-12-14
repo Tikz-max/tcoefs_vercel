@@ -115,7 +115,7 @@ export default function OurWork({ stats }: { stats: StatView[] }) {
                     <p className="mt-3 max-w-lg text-[1rem] leading-relaxed text-white/85">{a.text}</p>
                     <Link
                       href={a.href}
-                      className="mt-6 inline-flex h-11 items-center rounded-full bg-white px-7 text-[0.9375rem] font-bold text-leaf transition-colors hover:bg-mist active:scale-[.985]"
+                      className="mt-6 inline-flex h-11 items-center rounded-[4px] bg-white px-7 text-[0.9375rem] font-semibold text-leaf transition-colors hover:bg-mist active:scale-[.985]"
                     >
                       Learn more<span className="sr-only"> about {a.title.toLowerCase()}</span>
                     </Link>

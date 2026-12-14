@@ -56,7 +56,7 @@ export const defaultStats: StatView[] = [
     value: 30,
     suffix: "+",
     label: "Scientific team members",
-    description: "Researchers, faculty, and field scientists driving TCoEFS work",
+    description: "Researchers, lecturers and field scientists",
   },
   {
     value: 500,
@@ -68,13 +68,12 @@ export const defaultStats: StatView[] = [
     value: 15,
     suffix: "+",
     label: "Postgraduate programmes developed",
-    description:
-      "Accredited programmes building the next generation of food security experts",
+    description: "Training the next generation of food security scientists",
   },
   {
     value: 10,
     suffix: "+",
-    label: "Strategic partnerships activated",
-    description: "With national institutions, industry, and international bodies",
+    label: "Partners",
+    description: "National institutions, industry and international bodies",
   },
 ];

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE, Reveal, SplitText } from "@/components/site/motion";
-import { Eyebrow, TextLink } from "@/components/site/ui";
+import { TextLink } from "@/components/site/ui";
 
 export const faqs = [
   {
@@ -89,14 +89,9 @@ export default function Faq() {
       <div className="shell grid gap-x-12 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <Reveal y={12}>
-              <Eyebrow index="08" className="mb-6">
-                Frequently asked
-              </Eyebrow>
-            </Reveal>
             <SplitText
               as="h2"
-              text="Questions, *answered.*"
+              text="Common questions"
               className="display display-lg block"
             />
             <Reveal delay={0.15}>

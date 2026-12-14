@@ -16,8 +16,7 @@ export default function Learn() {
       <div className="shell">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow text-stone">Free learning hub</p>
-            <h2 id="learn-title" className="display title-caps display-lg mt-3 text-forest">
+            <h2 id="learn-title" className="display title-caps display-lg text-forest">
               <CapsTitle text="Learn with *the Centre*" />
             </h2>
             <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-stone">
@@ -26,7 +25,7 @@ export default function Learn() {
           </div>
           <Link
             href="/learn"
-            className="inline-flex h-12 shrink-0 items-center self-start rounded-full bg-leaf px-7 text-[0.9375rem] font-bold text-white transition-colors hover:bg-forest active:scale-[.985] md:self-auto"
+            className="inline-flex h-12 shrink-0 items-center self-start rounded-[4px] bg-leaf px-7 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-forest active:scale-[.985] md:self-auto"
           >
             Open the learning hub
           </Link>
@@ -72,7 +71,7 @@ export default function Learn() {
           </p>
           <a
             href={BLOG_WRITE}
-            className="inline-flex h-11 shrink-0 items-center justify-center rounded-full border-2 border-leaf px-6 text-[0.9375rem] font-bold text-leaf transition-colors hover:bg-leaf hover:text-white"
+            className="inline-flex h-11 shrink-0 items-center justify-center rounded-[4px] border border-leaf px-6 text-[0.9375rem] font-semibold text-leaf transition-colors hover:bg-leaf hover:text-white"
           >
             How to submit a post
           </a>

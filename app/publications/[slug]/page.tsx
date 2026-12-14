@@ -154,16 +154,16 @@ export default async function ArticlePage({ params }: Props) {
 
             <div className="mt-8 flex flex-wrap gap-3">
               {p.pdf_url && (
-                <a href={p.pdf_url} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
+                <a href={p.pdf_url} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-2 rounded-[4px] bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
                   <FileText className="size-4" /> Download PDF
                 </a>
               )}
               {link && (
-                <a href={link} target="_blank" rel="noopener noreferrer" className={`inline-flex h-12 items-center gap-2 rounded-full px-6 font-semibold transition-colors ${p.pdf_url ? "border border-ink/20 text-ink hover:border-ink" : "bg-forest text-white hover:bg-leaf"}`}>
+                <a href={link} target="_blank" rel="noopener noreferrer" className={`inline-flex h-12 items-center gap-2 rounded-[4px] px-6 font-semibold transition-colors ${p.pdf_url ? "border border-ink/20 text-ink hover:border-ink" : "bg-forest text-white hover:bg-leaf"}`}>
                   {p.doi ? "Read at the publisher" : "Journal website"} <ArrowUpRight className="size-4" />
                 </a>
               )}
-              <a href="#cite" className="inline-flex h-12 items-center gap-2 rounded-full border border-ink/20 px-6 font-semibold text-ink hover:border-ink">
+              <a href="#cite" className="inline-flex h-12 items-center gap-2 rounded-[4px] border border-ink/20 px-6 font-semibold text-ink hover:border-ink">
                 <Quote className="size-4" /> Cite
               </a>
             </div>

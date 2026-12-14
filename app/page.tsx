@@ -9,7 +9,6 @@ import FoodNumbers from "@/components/home/food-numbers";
 import StateMapTeaser from "@/components/home/state-map";
 import Learn from "@/components/home/learn";
 import Research from "@/components/home/research";
-import GlobalGoals from "@/components/home/global-goals";
 import Events from "@/components/home/events";
 import Partners from "@/components/home/partners";
 import { getHeroSlides, getSiteStats } from "@/lib/content/server";
@@ -64,12 +63,12 @@ export default async function Home() {
         <Hero slides={heroSlides} more={more} />
         <OurWork stats={stats} />
         <Spotlight spotlights={stories.spotlights} />
-        <FoodNumbers />
-        <StateMapTeaser />
+        <FoodNumbers>
+          <StateMapTeaser />
+        </FoodNumbers>
         <Learn />
         <Research />
         <Events events={events} />
-        <GlobalGoals />
         <Partners />
       </main>
       <Footer />

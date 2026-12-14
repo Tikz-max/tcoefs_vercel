@@ -80,11 +80,11 @@ export function EventArchive({ events }: { events: CentreEvent[] }) {
               )}
               <div className="mt-6 flex flex-wrap gap-2">
                 {e.registerUrl && isUpcoming(e) && (
-                  <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
+                  <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf">
                     Register <ArrowUpRight className="size-4" />
                   </a>
                 )}
-                <Link href={`/events/${e.slug}`} className="inline-flex h-11 items-center gap-2 rounded-full border border-ink/15 px-5 font-semibold text-ink transition-colors hover:border-ink">
+                <Link href={`/events/${e.slug}`} className="inline-flex h-11 items-center gap-2 rounded-[4px] border border-ink/15 px-5 font-semibold text-ink transition-colors hover:border-ink">
                   Event page and sharing
                 </Link>
                 {isUpcoming(e) && eventTimes(e) && (

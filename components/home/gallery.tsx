@@ -131,7 +131,7 @@ export default function Gallery({
             <button
               type="button"
               onClick={() => setShown((s) => s + page)}
-              className="inline-flex h-12 items-center rounded-full border border-ink/20 bg-white px-7 text-[0.975rem] font-semibold text-ink hover:border-ink"
+              className="inline-flex h-12 items-center rounded-[4px] border border-ink/20 bg-white px-7 text-[0.975rem] font-semibold text-ink hover:border-ink"
             >
               Show more photographs ({list.length - shown} more)
             </button>

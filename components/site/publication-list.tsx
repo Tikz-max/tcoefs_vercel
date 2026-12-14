@@ -160,26 +160,26 @@ export function PublicationList({ items, people, fixedMember, pages = {} }: { it
               )}
               <div className="mt-4 flex flex-wrap gap-2">
                 {page && (
-                  <Link href={`/publications/${page}`} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-forest px-3.5 text-[0.85rem] font-semibold text-white">
+                  <Link href={`/publications/${page}`} className="inline-flex h-9 items-center gap-1.5 rounded-[4px] bg-forest px-3.5 text-[0.85rem] font-semibold text-white">
                     {p.abstract ? "Abstract and details" : "Details"} <ArrowRight className="size-3.5" />
                   </Link>
                 )}
                 {p.doi && (
-                  <a href={link!} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
+                  <a href={link!} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
                     DOI {p.doi} <ExternalLink className="size-3.5" />
                   </a>
                 )}
                 {!p.doi && link && (
-                  <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
+                  <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
                     View publication <ExternalLink className="size-3.5" />
                   </a>
                 )}
                 {p.pdf_url && (
-                  <a href={p.pdf_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
+                  <a href={p.pdf_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
                     <FileText className="size-3.5" /> PDF
                   </a>
                 )}
-                <button onClick={() => setCiting((c) => (c === p.id ? null : p.id))} aria-expanded={citing === p.id} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
+                <button onClick={() => setCiting((c) => (c === p.id ? null : p.id))} aria-expanded={citing === p.id} className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-ink/15 px-3.5 text-[0.85rem] font-semibold text-ink hover:border-ink">
                   <Quote className="size-3.5" /> Cite
                 </button>
               </div>

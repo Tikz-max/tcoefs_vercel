@@ -7,8 +7,7 @@ export default function GlobalGoals() {
     <section aria-label="Our work and the Sustainable Development Goals" className="border-t border-line bg-white py-20 sm:py-24">
       <div className="shell">
         <SectionHeader
-          eyebrow="The Global Goals"
-          title="Our work and the *Sustainable Development Goals*"
+          title="Our work and the Sustainable Development Goals"
           lede="Our research, postgraduate training and enterprise contribute to eight of the 17 Global Goals, led by Goal 2, Zero Hunger."
         />
         <div className="mt-12">

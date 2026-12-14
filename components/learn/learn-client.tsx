@@ -96,7 +96,7 @@ export function DoneButton({ slug }: { slug: string }) {
       type="button"
       onClick={() => toggle(slug)}
       aria-pressed={on}
-      className={`inline-flex h-12 items-center gap-2 rounded-full px-6 text-[0.9375rem] font-bold transition-colors ${
+      className={`inline-flex h-12 items-center gap-2 rounded-[4px] px-6 text-[0.9375rem] font-semibold transition-colors ${
         on ? "bg-pine text-white hover:bg-forest" : "bg-white text-ink ring-1 ring-ink/20 hover:ring-ink/40"
       }`}
     >

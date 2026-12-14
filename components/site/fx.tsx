@@ -147,6 +147,19 @@ export function LogoMarquee({ tone = "light" }: { tone?: "light" | "dark" }) {
   );
 }
 
+/** Partner logos in a still grid of equal tiles. */
+export function LogoGrid() {
+  return (
+    <ul className="grid grid-cols-3 gap-px overflow-hidden rounded-[6px] border border-line bg-line">
+      {partners.map((p) => (
+        <li key={p.alt} className={`flex h-20 items-center justify-center px-3 sm:h-24 sm:px-8 ${needsDarkTile(p.src) ? "bg-forest" : "bg-white"}`}>
+          <Image src={p.src} alt={p.alt} width={160} height={56} className="max-h-9 w-auto max-w-full object-contain sm:max-h-11" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Horizontal, swipeable row with previous/next buttons. */
 export function Rail({ children, label, tone = "light" }: { children: ReactNode; label: string; tone?: "light" | "dark" }) {
   const ref = useRef<HTMLDivElement>(null);

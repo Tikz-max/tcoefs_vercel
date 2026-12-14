@@ -41,7 +41,7 @@ function SmartLink({
   );
 }
 
-// Pill buttons in the manner of worldbank.org: a deep fill, bold label, and
+// Buttons: a deep fill and a semibold label, with small square corners;
 // white on dark or photographic grounds.
 const buttonVariants = {
   wheat: "bg-white text-leaf hover:bg-mist",
@@ -78,7 +78,7 @@ function ButtonInner({
 }
 
 export const buttonClass = (variant: ButtonVariant, className = "") =>
-  `group/btn inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-[0.9375rem] font-bold leading-none transition-[color,background-color,border-color,transform] duration-200 active:scale-[.985] disabled:opacity-60 ${buttonVariants[variant]} ${className}`;
+  `group/btn inline-flex h-12 items-center justify-center gap-2 rounded-[4px] px-7 text-[0.9375rem] font-semibold leading-none transition-[color,background-color,border-color,transform] duration-200 active:scale-[.985] disabled:opacity-60 ${buttonVariants[variant]} ${className}`;
 
 /** Primary call-to-action button. */
 export function ButtonLink({
@@ -206,7 +206,7 @@ export function SectionHeader({
       <div className="lg:col-span-7">
         {eyebrow && (
           <Reveal y={12}>
-            <Eyebrow tone={tone} index={index} className="mb-4">
+            <Eyebrow tone={tone} className="mb-4">
               {eyebrow}
             </Eyebrow>
           </Reveal>

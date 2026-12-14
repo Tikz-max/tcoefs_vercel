@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { SafeImage } from "@/components/site/safe-image";
-import { Kinetic } from "@/components/site/fx";
 import type { HeroSlideView } from "@/lib/content/defaults";
 
 const INTERVAL = 7000;
@@ -94,7 +93,7 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
               )}
             </div>
           ))}
-          <style>{`@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
+          <style>{`@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06170e]/90 via-[#06170e]/35 to-transparent lg:bg-gradient-to-r lg:from-[#06170e]/75 lg:via-[#06170e]/25" />
 
           <div
@@ -107,18 +106,17 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
             <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
                 <p className="eyebrow text-white/80">TETFund Centre of Excellence in Food Security, University of Jos</p>
-                <Kinetic
-                  text="Where Nigeria's next harvest is researched"
-                  className="mt-3 max-w-xl text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.15] tracking-[-0.01em] text-white"
-                />
+                <h1 className="display mt-3 max-w-xl animate-[rise_0.7s_ease-out_both] text-[clamp(2.125rem,4.2vw,3.375rem)] leading-[1.1] text-white motion-reduce:animate-none">
+                  Where Nigeria&apos;s next harvest is researched
+                </h1>
                 <p className="mt-4 max-w-lg text-[1.0625rem] leading-relaxed text-white/85 sm:text-[1.25rem]">
                   Research, training and enterprise on the Jos Plateau.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <Link href="#our-work" className="inline-flex h-12 items-center rounded-full bg-white px-8 text-[0.9375rem] font-bold text-leaf transition-colors hover:bg-mist active:scale-[.985]">
+                  <Link href="#our-work" className="inline-flex h-12 items-center rounded-[4px] bg-white px-7 text-[0.9375rem] font-semibold text-leaf transition-colors hover:bg-mist active:scale-[.985]">
                     See our work
                   </Link>
-                  <Link href="/programmes/postgraduate" className="inline-flex h-12 items-center rounded-full border-2 border-white/80 px-8 text-[0.9375rem] font-bold text-white transition-colors hover:bg-white hover:text-leaf active:scale-[.985]">
+                  <Link href="/programmes/postgraduate" className="inline-flex h-12 items-center rounded-[4px] border border-white/80 px-7 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-white hover:text-leaf active:scale-[.985]">
                     Study with us
                   </Link>
                 </div>

@@ -6,7 +6,7 @@ import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react
 import * as Dialog from "@radix-ui/react-dialog";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Cookie, X } from "lucide-react";
+import { X } from "lucide-react";
 
 /**
  * Cookie consent, after the banner and preference centre on worldbank.org.
@@ -72,7 +72,7 @@ export function CookieSettingsButton({ className = "" }: { className?: string })
   );
 }
 
-const btn = "inline-flex h-11 items-center justify-center rounded-full px-4 text-[0.9375rem] sm:px-6 font-bold transition-colors active:scale-[.985]";
+const btn = "inline-flex h-11 items-center justify-center rounded-[4px] px-4 text-[0.9375rem] sm:px-6 font-semibold transition-colors active:scale-[.985]";
 
 function Toggle({ checked, onChange, disabled, label }: { checked: boolean; onChange?: (v: boolean) => void; disabled?: boolean; label: string }) {
   return (
@@ -110,7 +110,6 @@ export function CookieConsent() {
   }, []);
 
   const admin = pathname.startsWith("/admin") || pathname === "/login";
-  const decided = !!consent;
 
   return (
     <>
@@ -161,17 +160,6 @@ export function CookieConsent() {
         </section>
       )}
 
-      {decided && !admin && (
-        <button
-          type="button"
-          onClick={openCookieSettings}
-          aria-label="Cookie settings"
-          title="Cookie settings"
-          className="fixed bottom-6 left-6 z-[60] hidden size-11 place-items-center rounded-full bg-white text-leaf shadow-[0_6px_20px_-6px_rgba(11,42,28,0.45)] ring-1 ring-black/[0.06] transition-transform hover:scale-105 sm:grid"
-        >
-          <Cookie aria-hidden="true" className="size-5" />
-        </button>
-      )}
 
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Portal>
@@ -184,7 +172,7 @@ export function CookieConsent() {
               </Dialog.Close>
             </div>
             <Dialog.Description className="mt-2 text-[0.9375rem] leading-relaxed text-stone">
-              Choose what this site may use in your browser. You can change this at any time from the cookie button or the footer.
+              Choose what this site may use in your browser. You can change this at any time from the "Cookie settings" link in the footer.
             </Dialog.Description>
 
             <ul className="mt-6 divide-y divide-line border-y border-line">

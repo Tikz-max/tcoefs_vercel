@@ -75,10 +75,11 @@
 }
 
 @theme inline {
-    /* One family throughout, as on worldbank.org: Open Sans */
+    /* Headings in Source Serif 4, an academic book face; everything else in
+       Open Sans for legibility on small screens. */
     --font-sans: "Open Sans Variable", "Open Sans", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "Open Sans Variable", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Open Sans Variable", "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
 
     /* Palette drawn from the Jos Plateau: highland green, granite, sorghum gold */
     /* Institutional palette in the Centre's greens: a deep green for bands,
@@ -235,34 +236,31 @@
     }
 
     /* Small kicker label above a heading: uppercase, bold, tracked */
+    /* Small labels over cards and figures: sentence case, not shouted. */
     .eyebrow {
         font-family: var(--font-sans);
-        font-size: 0.75rem;
-        line-height: 1.3;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        font-weight: 700;
+        font-size: 0.8125rem;
+        line-height: 1.35;
+        letter-spacing: 0.005em;
+        font-weight: 600;
     }
 
-    /* Heading scale (Open Sans, bold, near-normal tracking) */
+    /* Heading scale: Source Serif 4, semibold, sentence case */
     .display {
         font-family: var(--font-display);
-        font-weight: 700;
-        letter-spacing: -0.01em;
+        font-weight: 600;
+        letter-spacing: -0.012em;
         line-height: 1.12;
         text-wrap: balance;
     }
 
-    /* Section titles in the World Bank manner: uppercase and light, with the
-       key words in bold ("OUR PRIORITIES" with PRIORITIES bold). */
+    /* Former split titles ("WHAT *WE DO*"): now plain sentence-case headings
+       in one weight. Kept as a class so existing markup needs no change. */
     .title-caps {
-        text-transform: uppercase;
-        font-weight: 300;
-        letter-spacing: 0;
         line-height: 1.12;
     }
     .title-caps strong {
-        font-weight: 700;
+        font-weight: inherit;
     }
     .display em {
         font-style: normal;
@@ -276,7 +274,7 @@
         line-height: 1.12;
     }
     .display-lg {
-        font-size: clamp(1.75rem, 2.9vw, 2.5rem);
+        font-size: clamp(1.875rem, 3vw, 2.625rem);
     }
     .display-md {
         font-size: clamp(1.375rem, 1.8vw, 1.75rem);

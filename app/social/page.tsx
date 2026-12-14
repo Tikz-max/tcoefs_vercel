@@ -119,7 +119,7 @@ export default async function SocialPage() {
                   href={socials.find((s) => s.label === "YouTube")?.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf"
+                  className="mt-6 inline-flex h-12 items-center gap-2 rounded-[4px] bg-forest px-6 font-semibold text-white transition-colors hover:bg-leaf"
                 >
                   <Youtube className="size-5 text-lime" /> Subscribe on YouTube
                 </a>

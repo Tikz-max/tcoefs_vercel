@@ -111,7 +111,7 @@ export default async function EventPage({ params }: Props) {
             {(upcoming && e.registerUrl) || cal ? (
               <div className="mt-8 flex flex-wrap gap-3">
                 {upcoming && e.registerUrl && (
-                  <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-lime px-7 font-semibold text-ink transition-transform hover:-translate-y-0.5">
+                  <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-[4px] bg-lime px-7 font-semibold text-ink transition-transform hover:-translate-y-0.5">
                     Register <ArrowUpRight className="size-4" />
                   </a>
                 )}
@@ -156,7 +156,7 @@ export default async function EventPage({ params }: Props) {
               {((upcoming && e.registerUrl) || cal) && (
                 <div className="mt-8 flex flex-wrap gap-3">
                   {upcoming && e.registerUrl && (
-                    <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-forest px-7 font-semibold text-white transition-colors hover:bg-leaf">
+                    <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-[4px] bg-forest px-7 font-semibold text-white transition-colors hover:bg-leaf">
                       Register <ArrowUpRight className="size-4" />
                     </a>
                   )}

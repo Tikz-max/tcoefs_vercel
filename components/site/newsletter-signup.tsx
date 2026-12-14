@@ -39,7 +39,7 @@ export function NewsletterSignup({ source = "footer", tone = "dark" }: { source?
 
   return (
     <form onSubmit={submit} className="w-full">
-      <div className={`flex w-full items-center gap-2 rounded-full p-1.5 ${dark ? "bg-white/10 ring-1 ring-white/20 focus-within:ring-lime" : "bg-white ring-1 ring-ink/15 focus-within:ring-pine"}`}>
+      <div className={`flex w-full items-center gap-2 rounded-[6px] p-1.5 ${dark ? "bg-white/10 ring-1 ring-white/20 focus-within:ring-lime" : "bg-white ring-1 ring-ink/15 focus-within:ring-pine"}`}>
         <label htmlFor={`nl-${source}`} className="sr-only">Email address</label>
         <input
           id={`nl-${source}`}
@@ -55,7 +55,7 @@ export function NewsletterSignup({ source = "footer", tone = "dark" }: { source?
           className={`min-w-0 flex-1 bg-transparent px-4 text-[1rem] outline-none ${dark ? "text-white placeholder:text-white/50" : "text-ink placeholder:text-stone"}`}
         />
         <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)} className="absolute -left-[9999px] h-0 w-0 opacity-0" />
-        <button type="submit" disabled={state === "sending"} className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-6 font-bold transition-colors disabled:opacity-60 ${dark ? "bg-white text-leaf hover:bg-mist" : "bg-leaf text-white hover:bg-forest"}`}>
+        <button type="submit" disabled={state === "sending"} className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-[4px] px-6 font-semibold transition-colors disabled:opacity-60 ${dark ? "bg-white text-leaf hover:bg-mist" : "bg-leaf text-white hover:bg-forest"}`}>
           {state === "sending" ? <Loader2 className="size-4 animate-spin" /> : <>Subscribe <ArrowRight className="size-4" /></>}
         </button>
       </div>

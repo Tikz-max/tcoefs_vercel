@@ -47,13 +47,13 @@ export default function Events({ events }: { events: CentreEvent[] }) {
                         className={`object-cover transition-transform duration-700 group-hover:scale-[1.03] ${flyer ? "object-top" : ""}`}
                       />
                     )}
-                    <span className={`absolute left-4 top-4 rounded-full px-3 py-1 text-[0.75rem] font-bold uppercase tracking-[0.06em] ${soon ? "bg-lime text-ink" : "bg-white/90 text-stone"}`}>
+                    <span className={`absolute left-4 top-4 rounded-[3px] px-2.5 py-1 text-[0.8125rem] font-semibold ${soon ? "bg-lime text-ink" : "bg-white/90 text-stone"}`}>
                       {soon ? "Upcoming" : "Past event"}
                     </span>
                   </span>
                   <span className="flex flex-1 flex-col p-6">
                     <span className="eyebrow text-stone">{e.kind}</span>
-                    <span className="mt-2 text-[1.1875rem] font-bold leading-snug text-forest underline-offset-4 group-hover:underline">{e.title}</span>
+                    <span className="mt-2 font-display text-[1.25rem] font-semibold leading-snug text-forest underline-offset-4 group-hover:underline">{e.title}</span>
                     <span className="mt-auto flex flex-col gap-1.5 pt-5 text-[0.9rem] text-stone">
                       <span className="flex items-center gap-2"><CalendarDays aria-hidden="true" className="size-4 text-pine" /> {eventDate(e)}</span>
                       {e.place && <span className="flex items-center gap-2"><MapPin aria-hidden="true" className="size-4 shrink-0 text-pine" /> <span className="line-clamp-1">{e.place}</span></span>}
@@ -66,10 +66,10 @@ export default function Events({ events }: { events: CentreEvent[] }) {
         </ul>
 
         <div className="mt-10 flex flex-wrap gap-3">
-          <Link href="/events" className="inline-flex h-12 items-center rounded-full bg-leaf px-8 text-[0.9375rem] font-bold text-white transition-colors hover:bg-forest active:scale-[.985]">
+          <Link href="/events" className="inline-flex h-12 items-center rounded-[4px] bg-leaf px-8 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-forest active:scale-[.985]">
             All events
           </Link>
-          <Link href="/news/newsletters-events" className="inline-flex h-12 items-center rounded-full border-2 border-leaf px-8 text-[0.9375rem] font-bold text-leaf transition-colors hover:bg-leaf hover:text-white active:scale-[.985]">
+          <Link href="/news/newsletters-events" className="inline-flex h-12 items-center rounded-[4px] border border-leaf px-8 text-[0.9375rem] font-semibold text-leaf transition-colors hover:bg-leaf hover:text-white active:scale-[.985]">
             Newsletters
           </Link>
         </div>

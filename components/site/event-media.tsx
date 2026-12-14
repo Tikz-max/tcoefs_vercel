@@ -10,7 +10,7 @@ export function ShareEvent({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState(false);
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(title);
-  const btn = "inline-flex h-11 items-center gap-2 rounded-full border border-ink/15 bg-white px-4 text-[0.9rem] font-semibold text-ink transition-colors hover:border-ink";
+  const btn = "inline-flex h-11 items-center gap-2 rounded-[4px] border border-ink/15 bg-white px-4 text-[0.9rem] font-semibold text-ink transition-colors hover:border-ink";
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);

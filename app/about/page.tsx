@@ -11,15 +11,10 @@ import {
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
-import {
-  Contours,
-  NumberedList,
-  Section,
-  SectionHeader,
-} from "@/components/site/ui";
-import { IndexRows, P, SplitFeature, StatRow } from "@/components/site/blocks";
-import { Reveal } from "@/components/site/motion";
+import { Section } from "@/components/site/ui";
+import { P, SplitFeature } from "@/components/site/blocks";
 import Faq from "@/components/home/faq";
+import GlobalGoals from "@/components/home/global-goals";
 
 export const metadata: Metadata = pageMeta({
   path: "/about",
@@ -29,58 +24,58 @@ export const metadata: Metadata = pageMeta({
 });
 
 const mandates = [
-  "Advancing interdisciplinary research in food security and sustainable agriculture",
-  "Developing high-quality postgraduate programmes aligned with national priorities",
-  "Strengthening institutional performance in line with TETFund expectations",
-  "Delivering farmer-focused training and extension services",
-  "Promoting enterprise-based demonstration for sustainability",
-  "Building strategic partnerships for innovation and impact",
+  "Interdisciplinary research in food security and sustainable agriculture",
+  "Postgraduate programmes matched to national priorities",
+  "Meeting TETFund's performance targets as an institution",
+  "Training and extension services for farmers",
+  "Demonstration enterprises that help sustain the Centre",
+  "Partnerships for research, training and innovation",
 ];
 
 const focusAreas = [
   {
     icon: Leaf,
-    title: "Climate-Smart Agriculture",
+    title: "Climate-smart agriculture",
     description:
-      "Promoting resilient agricultural production systems that respond to climate variability through adaptive technologies, water-efficient practices, agroforestry integration, and sustainable land management.",
+      "Farming that holds up as the climate shifts: water-efficient practices, agroforestry and careful management of land.",
   },
   {
     icon: Beef,
-    title: "Livestock Production & Animal Health",
+    title: "Livestock production and animal health",
     description:
-      "Advancing livestock productivity, pasture systems, animal health management, genetics improvement, and sustainable value chain development to enhance food security and rural livelihoods.",
+      "Pasture, animal health, breeding and the livestock value chain, for better yields and rural incomes.",
   },
   {
     icon: Wheat,
-    title: "Crop Systems, Seed Science & Biotechnology",
+    title: "Crop systems, seed science and biotechnology",
     description:
-      "Strengthening crop protection, seed systems development, biotechnology applications, and sustainable crop productivity to improve agricultural performance and resilience.",
+      "Crop protection, seed systems and biotechnology for higher and steadier harvests.",
   },
   {
     icon: TrendingUp,
-    title: "Agricultural Economics & Food Systems Innovation",
+    title: "Agricultural economics and food systems",
     description:
-      "Driving agribusiness development, market systems transformation, policy analysis, and innovation-driven food system competitiveness across value chains.",
+      "Agribusiness, markets and policy analysis along food value chains.",
   },
   {
     icon: Package,
-    title: "Post-Harvest Systems & Value Addition",
+    title: "Post-harvest systems and value addition",
     description:
-      "Improving storage, processing, preservation, cold-chain integration, and value addition systems to reduce losses and enhance agricultural profitability.",
+      "Storage, processing, preservation and cold chains, to cut losses after harvest and add value to produce.",
   },
   {
     icon: UserCheck,
-    title: "Gender, Extension & Inclusive Food Systems",
+    title: "Gender, extension and inclusive food systems",
     description:
-      "Promoting inclusive agricultural development through gender-responsive programming, farmer-centred extension services, communication innovation, and community-based capacity strengthening.",
+      "Extension built around farmers, programmes that answer to gender, and work with communities.",
   },
 ];
 
-const metrics = [
-  { value: 20, suffix: "+", label: "Scientific team members" },
-  { value: 4, label: "Hectares of research farmland" },
-  { display: "MSc", label: "Programmes running; PhD awaiting accreditation" },
-  { value: 10, suffix: "+", label: "Partners in research and training" },
+const facts = [
+  { term: "Scientific team", detail: "More than 20 members" },
+  { term: "Research farmland", detail: "4 hectares" },
+  { term: "Postgraduate study", detail: "MSc programmes running; PhD awaiting accreditation" },
+  { term: "Partners", detail: "More than 10 in research and training" },
 ];
 
 export default function AboutPage() {
@@ -90,8 +85,8 @@ export default function AboutPage() {
       <main id="main">
         <PageHero
           crumbs={[{ label: "About" }]}
-          title="About the TETFund Centre of Excellence in *Food Security.*"
-          lede="Advancing sustainable food systems through research, postgraduate education, and enterprise-driven innovation."
+          title="About the Centre"
+          lede="Research, postgraduate training and enterprise for food security, at the University of Jos."
           image="/field/planting-2026-team.webp"
           imageAlt="The planting team at work on the research farm"
           imagePosition="center 45%"
@@ -99,102 +94,99 @@ export default function AboutPage() {
 
         {/* Who we are */}
         <Section>
-          <SectionHeader
-            eyebrow="Who we are"
-            index="01"
-            title="A Centre built for *impact.*"
-          />
-          <div className="prose-body mt-14 grid gap-x-12 gap-y-6 text-stone lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-5 lg:col-start-1">
-              <P>
-                The TETFund Centre of Excellence in Food Security (TCoEFS),
-                University of Jos, is a multidisciplinary research and training
-                institution established to strengthen sustainable food systems
-                in Nigeria and across Africa.
-              </P>
-              <P delay={0.05}>
-                The Centre operates under the mandate of the Tertiary Education
-                Trust Fund (TETFund) to deliver measurable impact in research
-                excellence, postgraduate education, institutional
-                sustainability, and agricultural innovation.
-              </P>
+          <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <h2 className="display display-lg text-forest">Who we are</h2>
+              <div className="prose-body mt-8 space-y-6 text-stone">
+                <P>
+                  The TETFund Centre of Excellence in Food Security (TCoEFS) is
+                  a research and training centre at the University of Jos. It
+                  works on food security in Nigeria and across Africa, and
+                  trains the scientists who will carry that work on.
+                </P>
+                <P delay={0.05}>
+                  The Centre was set up under the Tertiary Education Trust Fund
+                  (TETFund), and is measured against TETFund&apos;s targets for
+                  research, postgraduate education and enterprise.
+                </P>
+                <P delay={0.1}>
+                  Its work covers six fields: climate-smart agriculture;
+                  livestock and animal health; crops, seed and biotechnology;
+                  agricultural economics; post-harvest handling and processing;
+                  and gender and extension.
+                </P>
+              </div>
             </div>
-            <div className="lg:col-span-5 lg:col-start-8">
-              <P delay={0.1}>
-                TCoEFS integrates climate-smart agriculture, livestock
-                productivity, crop systems development, agribusiness
-                innovation, post-harvest management, and inclusive food systems
-                transformation to address evolving food security challenges
-                across the continent.
-              </P>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <h3 className="text-[1rem] font-semibold text-ink">The Centre at a glance</h3>
+              <dl className="mt-4 border-b border-line">
+                {facts.map((f) => (
+                  <div key={f.term} className="border-t border-line py-4">
+                    <dt className="text-[0.875rem] text-stone">{f.term}</dt>
+                    <dd className="mt-1 font-display text-[1.25rem] font-semibold leading-snug text-forest">{f.detail}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
 
-          <div className="mt-20 grid gap-6 lg:grid-cols-2">
-            <Reveal>
-              <article className="grain relative flex h-full flex-col overflow-hidden rounded-[8px] bg-forest p-9 text-white sm:p-12">
-                <Contours
-                  seed={3}
-                  className="absolute -right-1/3 -top-1/3 h-[170%] w-[90%] text-white/[0.07]"
-                />
-                <p className="eyebrow relative text-lime">Our vision</p>
-                <p className="display display-md relative mt-20 sm:mt-28">
-                  To be a Centre of Excellence for training and applied
-                  research that enhances household food security and improves
-                  livelihoods in Nigeria and Africa.
-                </p>
-              </article>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <article className="flex h-full flex-col rounded-[8px] bg-mist p-9 sm:p-12">
-                <p className="eyebrow text-pine">Our mission</p>
-                <p className="display display-md mt-20 text-ink sm:mt-28">
-                  To enhance access by all people to safe and nutritious food
-                  needed to maintain a healthy and active life, ensuring they
-                  are not at risk of losing such access.
-                </p>
-              </article>
-            </Reveal>
+          <div className="mt-16 grid gap-6 lg:grid-cols-2">
+            <article className="flex h-full flex-col rounded-[6px] bg-forest p-8 text-white sm:p-10">
+              <h3 className="text-[1rem] font-semibold text-lime">Our vision</h3>
+              <p className="display display-md mt-5">
+                To be a Centre of Excellence for training and applied
+                research that enhances household food security and improves
+                livelihoods in Nigeria and Africa.
+              </p>
+            </article>
+            <article className="flex h-full flex-col rounded-[6px] bg-mist p-8 sm:p-10">
+              <h3 className="text-[1rem] font-semibold text-pine">Our mission</h3>
+              <p className="display display-md mt-5 text-ink">
+                To enhance access by all people to safe and nutritious food
+                needed to maintain a healthy and active life, ensuring they
+                are not at risk of losing such access.
+              </p>
+            </article>
           </div>
         </Section>
 
         {/* Mandate */}
         <Section tone="mist">
-          <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
+          <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="lg:sticky lg:top-32">
-                <SectionHeader
-                  eyebrow="Our mandate"
-                  index="02"
-                  title="What TCoEFS is *committed* to."
-                  className="lg:!grid-cols-1"
-                />
-              </div>
+              <h2 className="display display-lg text-forest">What the Centre is asked to do</h2>
             </div>
-            <NumberedList
-              items={mandates}
-              className="border-b border-line lg:col-span-6 lg:col-start-7"
-            />
+            <ul className="border-b border-line lg:col-span-6 lg:col-start-7">
+              {mandates.map((m) => (
+                <li key={m} className="border-t border-line py-4 text-[1.0625rem] leading-snug text-ink">
+                  {m}
+                </li>
+              ))}
+            </ul>
           </div>
         </Section>
 
         {/* Focus areas */}
         <Section>
-          <SectionHeader
-            eyebrow="Focus areas"
-            index="03"
-            title="Our strategic *focus areas.*"
-          />
-          <IndexRows items={focusAreas} className="mt-12" />
+          <h2 className="display display-lg text-forest">Six focus areas</h2>
+          <ul className="mt-10 grid gap-x-12 sm:grid-cols-2">
+            {focusAreas.map(({ icon: Icon, title, description }) => (
+              <li key={title} className="flex gap-4 border-t border-line py-6">
+                <Icon aria-hidden="true" className="mt-1 size-5 shrink-0 text-pine" />
+                <div>
+                  <h3 className="font-display text-[1.25rem] font-semibold leading-snug text-forest">{title}</h3>
+                  <p className="mt-2 text-[1rem] leading-relaxed text-stone">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         {/* Approach */}
-        <Section tone="forest" className="grain overflow-hidden">
+        <Section tone="forest" className="overflow-hidden">
           <SplitFeature
             tone="dark"
-            eyebrow="Our approach"
-            index="04"
-            title="How we *work.*"
+            title="How we work"
             image="/ENTERPRISE_and_DEMONSTRATION/greenhouse-1-opt.webp"
             imageAlt="The Centre's greenhouse complex at the University of Jos"
             secondaryImage="/ENTERPRISE_and_DEMONSTRATION/farm-land-opt.webp"
@@ -202,31 +194,19 @@ export default function AboutPage() {
             aspect="aspect-[4/3] lg:aspect-[5/6]"
           >
             <P>
-              TCoEFS bridges research, postgraduate education, enterprise
-              initiatives, and field-level application. The Centre integrates
-              laboratory research, greenhouse experimentation, demonstration
-              farmland, and enterprise-based production systems to translate
-              knowledge into measurable impact.
+              The Centre joins research, postgraduate teaching, enterprise and
+              fieldwork. Trials in the laboratory and greenhouses move on to
+              the demonstration farm, and the farm&apos;s enterprises show in
+              practice what the research finds.
             </P>
             <P delay={0.05}>
-              Through structured governance, scientific capacity strengthening,
-              and performance-driven reforms, the Centre continues to
-              reposition itself as a leading hub for food security innovation
-              in Nigeria, advancing in alignment with TETFund expectations and
-              Disbursement-Linked Indicators.
+              Progress is tracked against TETFund&apos;s Disbursement-Linked
+              Indicators, the targets on which the Centre&apos;s funding depends.
             </P>
           </SplitFeature>
         </Section>
 
-        {/* Numbers */}
-        <Section>
-          <SectionHeader
-            eyebrow="Performance & impact"
-            index="05"
-            title="Progress in *numbers.*"
-          />
-          <StatRow stats={metrics} className="mt-12" />
-        </Section>
+        <GlobalGoals />
 
         <Faq />
       </main>

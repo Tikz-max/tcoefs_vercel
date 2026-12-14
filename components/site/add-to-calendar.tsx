@@ -28,7 +28,7 @@ export function AddToCalendar({ links, tone = "light", compact = false }: { link
   const item = "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.95rem] text-ink hover:bg-mist";
   return (
     <div ref={ref} className="relative inline-block">
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="menu" className={`inline-flex items-center gap-2 rounded-full border font-semibold transition-colors ${compact ? "h-11 px-5" : "h-12 px-6"} ${btn}`}>
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="menu" className={`inline-flex items-center gap-2 rounded-[4px] border font-semibold transition-colors ${compact ? "h-11 px-5" : "h-12 px-6"} ${btn}`}>
         <CalendarPlus className="size-4" /> Add to calendar <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
@@ -83,7 +83,7 @@ export function SubscribeCalendar() {
   const feed = "https://www.tcoefs-unijos.org/events/calendar.ics";
   const webcal = feed.replace(/^https/, "webcal");
   const google = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`;
-  const pill = "inline-flex h-11 items-center gap-2 rounded-full border border-ink/15 bg-white px-4 text-[0.9rem] font-semibold text-ink transition-colors hover:border-ink";
+  const pill = "inline-flex h-11 items-center gap-2 rounded-[4px] border border-ink/15 bg-white px-4 text-[0.9rem] font-semibold text-ink transition-colors hover:border-ink";
   return (
     <div className="flex flex-wrap gap-2">
       <a className={pill} href={google} target="_blank" rel="noopener noreferrer">Google Calendar</a>

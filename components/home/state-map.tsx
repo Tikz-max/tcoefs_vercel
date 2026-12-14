@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
-import { CapsTitle } from "@/components/site/ui";
 import { Term } from "@/components/site/term";
 import {
   DotStrip,
@@ -71,16 +70,15 @@ export default function StateMapTeaser() {
   const [loIso, loVal] = sorted[sorted.length - 1];
 
   return (
-    <section aria-labelledby="states-title" className="bg-white py-20 sm:py-24">
-      <div className="shell grid gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-7">
+    <div aria-labelledby="states-title" role="group" className="mt-16 border-t border-line pt-14 sm:mt-20 sm:pt-16">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-7">
         <div className="lg:col-span-4 lg:col-start-1 lg:row-start-1">
-          <p className="eyebrow text-stone">Nigeria, state by state</p>
-          <h2
+          <h3
             id="states-title"
-            className="display title-caps display-lg mt-3 text-forest"
+            className="display text-[clamp(1.5rem,2.2vw,1.875rem)] leading-tight text-forest"
           >
-            <CapsTitle text="Where the *need is greatest*" />
-          </h2>
+            Where the need is greatest, state by state
+          </h3>
           <p className="mt-5 text-[1.0625rem] leading-relaxed text-stone">
             National averages hide wide gaps. {LEAD[layer.id] ?? layer.title}{" "}
             ranges from{" "}
@@ -103,7 +101,7 @@ export default function StateMapTeaser() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setLayerId(l.id)}
-                  className={`inline-flex min-h-10 items-center rounded-full px-4 text-[0.875rem] font-semibold transition-colors ${
+                  className={`inline-flex min-h-10 items-center rounded-[4px] px-4 text-[0.875rem] font-semibold transition-colors ${
                     on
                       ? "bg-forest text-white"
                       : "border border-leaf/50 text-leaf hover:border-leaf hover:bg-mist"
@@ -217,12 +215,12 @@ export default function StateMapTeaser() {
           </p>
           <Link
             href="/data#states"
-            className="inline-flex h-12 items-center rounded-full bg-leaf px-7 text-[0.9375rem] font-bold text-white transition-colors hover:bg-forest active:scale-[.985]"
+            className="inline-flex h-12 items-center rounded-[4px] bg-leaf px-7 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-forest active:scale-[.985]"
           >
             Explore all nine measures
           </Link>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

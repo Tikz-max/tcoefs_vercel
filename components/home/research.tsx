@@ -68,13 +68,13 @@ export default async function Research() {
         <div className="mt-12 flex flex-wrap gap-3">
           <Link
             href="/publications"
-            className="inline-flex h-12 items-center rounded-full bg-leaf px-8 text-[0.9375rem] font-bold text-white transition-colors hover:bg-forest active:scale-[.985]"
+            className="inline-flex h-12 items-center rounded-[4px] bg-leaf px-8 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-forest active:scale-[.985]"
           >
             More research and publications
           </Link>
           <Link
             href="/programmes/research-innovation"
-            className="inline-flex h-12 items-center rounded-full border-2 border-leaf px-8 text-[0.9375rem] font-bold text-leaf transition-colors hover:bg-leaf hover:text-white active:scale-[.985]"
+            className="inline-flex h-12 items-center rounded-[4px] border border-leaf px-8 text-[0.9375rem] font-semibold text-leaf transition-colors hover:bg-leaf hover:text-white active:scale-[.985]"
           >
             Our research areas
           </Link>

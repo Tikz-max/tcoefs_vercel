@@ -81,7 +81,7 @@ export default function CookiesPage() {
               </p>
               <p>You can change your choice at any time.</p>
             </div>
-            <CookieSettingsButton className="mt-6 inline-flex h-12 items-center rounded-full bg-leaf px-8 text-[0.9375rem] font-bold text-white transition-colors hover:bg-forest" />
+            <CookieSettingsButton className="mt-6 inline-flex h-12 items-center rounded-[4px] bg-leaf px-8 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-forest" />
 
             <h2 className="mt-14 text-[1.5rem] font-bold text-forest">What we use</h2>
             <div tabIndex={0} role="region" aria-label="Cookies and storage used by this site" className="mt-6 overflow-x-auto rounded-[8px] border border-line focus-visible:outline-2 focus-visible:outline-pine">

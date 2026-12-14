@@ -116,9 +116,9 @@ export function AskWidget() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={open ? "Close Ask TCoEFS" : "Ask TCoEFS a question"}
-        className="ml-auto flex h-14 items-center gap-2 rounded-full bg-forest pl-4 pr-5 font-semibold text-white shadow-[0_16px_40px_-12px_rgb(12_31_22_/_0.6)] transition-transform hover:-translate-y-0.5"
+        className="ml-auto flex h-11 items-center gap-2 rounded-[6px] bg-forest px-3.5 text-[0.9375rem] font-semibold text-white shadow-[0_8px_20px_-10px_rgb(12_31_22_/_0.55)] ring-1 ring-white/10 transition-colors hover:bg-leaf sm:px-4"
       >
-        {open ? <X className="size-5" /> : <MessageCircle className="size-5 text-lime" />}
+        {open ? <X className="size-[1.125rem]" /> : <MessageCircle className="size-[1.125rem] text-lime" />}
         <span className="hidden sm:inline">{open ? "Close" : "Ask us"}</span>
       </button>
     </div>
