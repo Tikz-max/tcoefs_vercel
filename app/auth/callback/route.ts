@@ -40,6 +40,9 @@ export async function GET(request: Request) {
     }
   }
 
-  // URL to redirect to after sign in process completes
-  return NextResponse.redirect(`${origin}/admin`);
+  // A sign-in from an emailed link: let the dashboard offer a new password.
+  const setPassword = requestUrl.searchParams.get("set_password") === "1";
+  return NextResponse.redirect(
+    `${origin}/admin${setPassword ? "?set_password=1" : ""}`,
+  );
 }
