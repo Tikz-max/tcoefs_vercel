@@ -3,6 +3,7 @@ import { getTeamProfiles } from "@/lib/content/team";
 import { getEvents } from "@/lib/content/events-server";
 import { getPublications, hasPage } from "@/lib/content/publications";
 import { slugOf } from "@/lib/publications/shared";
+import { STATES } from "@/lib/data/nigeria-states";
 
 const BASE = "https://www.tcoefs-unijos.org";
 
@@ -50,6 +51,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pubs.filter(hasPage).map((p) => ({
       url: `${BASE}/publications/${slugOf(p)}`,
       changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+    ...STATES.map((s) => ({
+      url: `${BASE}/data/states/${s.slug}`,
+      changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
     ...events.map((e) => ({

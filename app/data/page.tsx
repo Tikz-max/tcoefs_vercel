@@ -5,6 +5,9 @@ import { PageHero } from "@/components/site/page-hero";
 import { ButtonLink, Section, SectionHeader } from "@/components/site/ui";
 import { CtaPanel } from "@/components/site/blocks";
 import { IndicatorExplorer } from "@/components/data/indicator-explorer";
+import { StateExplorer } from "@/components/data/state-explorer";
+import { BOUNDARIES, SOURCES, STATES } from "@/lib/data/nigeria-states";
+import Link from "next/link";
 import { formatValue, getFoodSecurity, latest, longDate } from "@/lib/data/food-security";
 import { pageMeta } from "@/lib/seo";
 
@@ -12,11 +15,11 @@ export const revalidate = 86400;
 
 export const metadata: Metadata = pageMeta({
   path: "/data",
-  title: "Food Security in Numbers: Nigeria, Africa and the World",
+  title: "Food Security in Numbers: Nigeria's States, Africa and the World",
   description:
-    "Nigeria's food security statistics compared with Sub-Saharan Africa and the world: undernourishment, food insecurity, food production, cereal yield and agriculture's share of the economy, from FAO and World Bank open data.",
+    "Nigeria's food security statistics by state and against Sub-Saharan Africa and the world: an interactive map of child stunting, wasting, poverty, food inflation and population in all 36 states and the FCT, plus undernourishment, food production and cereal yield from FAO and World Bank open data.",
   image: "/field/planting-2026-rows.webp",
-  keywords: ["Nigeria food security statistics", "undernourishment Nigeria", "food insecurity Nigeria", "FAO data Nigeria", "cereal yield Nigeria"],
+  keywords: ["Nigeria food security statistics", "stunting by state Nigeria", "Nigeria states map malnutrition", "food inflation by state Nigeria", "undernourishment Nigeria", "food insecurity Nigeria", "FAO data Nigeria", "cereal yield Nigeria"],
 });
 
 export default async function DataPage() {
@@ -62,8 +65,8 @@ export default async function DataPage() {
         <PageHero
           crumbs={[{ label: "Research", href: "/programmes/research-innovation" }, { label: "Food security data" }]}
           title="Food security in *numbers.*"
-          lede="How Nigeria compares with Sub-Saharan Africa and the world on hunger, food production and farming, from the open data of FAO and the World Bank."
-          meta={[`Figures to ${newest}`, "Refreshed daily from the World Bank", "Sources: FAO, ILO, World Bank"]}
+          lede="How Nigeria's 36 states and the FCT compare on child nutrition, poverty and food prices, and how Nigeria compares with Sub-Saharan Africa and the world on hunger, food production and farming."
+          meta={["37 states and the FCT mapped", `World figures to ${newest}`, "Sources: NDHS, OPHI, NBS, FAO, World Bank"]}
           image="/field/planting-2026-rows.webp"
           imageAlt="Rows of young crops on the Centre's research farm"
           imagePosition="center 60%"
@@ -81,10 +84,35 @@ export default async function DataPage() {
           {updated && <p className="mt-6 text-[0.8125rem] text-stone">World Bank data last updated {longDate(updated)}.</p>}
         </Section>
 
+
+        <Section id="states" tone="white">
+          <SectionHeader
+            eyebrow="Nigeria by state"
+            index="02"
+            title="Every state, *mapped.*"
+            lede="Child nutrition, poverty, food prices and population for all 36 states and the Federal Capital Territory. Pick a measure, then tap a state, rank them or open the full table."
+          />
+          <div className="mt-10">
+            <StateExplorer />
+          </div>
+          <nav aria-label="State profiles" className="mt-8">
+            <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#5c656d]">State profiles</h3>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[0.875rem]">
+              {STATES.map((st) => (
+                <li key={st.iso}>
+                  <Link href={`/data/states/${st.slug}`} className="text-pine underline-offset-4 hover:underline">
+                    {st.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </Section>
+
         <Section>
           <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <SectionHeader eyebrow="About these figures" index="02" title="Where the numbers *come from.*" className="lg:!grid-cols-1" />
+              <SectionHeader eyebrow="About these figures" index="03" title="Where the numbers *come from.*" className="lg:!grid-cols-1" />
             </div>
             <div className="prose-body space-y-5 text-stone lg:col-span-6 lg:col-start-7">
               <p>
@@ -106,6 +134,15 @@ export default async function DataPage() {
                   FAOSTAT
                 </a>
                 .
+              </p>
+              <p>
+                The state figures come from surveys that cover every state. Child nutrition: {SOURCES.ndhs.name} ({SOURCES.ndhs.cite}).
+                Poverty: {SOURCES.mpi.name} ({SOURCES.mpi.cite}). Food inflation: {SOURCES.nbs.name}, {SOURCES.nbs.cite} Population:{" "}
+                {SOURCES.pop.name} ({SOURCES.pop.cite}, {SOURCES.pop.licence.split(",")[0]}). {BOUNDARIES.cite} Licensed {BOUNDARIES.licence}.
+              </p>
+              <p>
+                Survey figures are estimates with a margin of error, and smaller states have wider margins. NBS warns that state inflation rates
+                rest on different price weights, so read differences between states with care.
               </p>
             </div>
           </div>
