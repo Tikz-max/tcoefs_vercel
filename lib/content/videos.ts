@@ -9,6 +9,13 @@ export type Video = { id: string; title: string; date?: string; description?: st
 
 export const featuredVideos: Video[] = [
   {
+    id: "E_sj7adyqgA",
+    title: "Sheep & Goat Breeding and Genetics Improvement Training - Africa",
+    date: "November 2026",
+    description:
+      "Recording of the online training organised by USLGE and presented by Reproduction Specialty Group (RSG), shared by the Centre.",
+  },
+  {
     id: "wKborHRNadY",
     title: "Readiness evaluation for reproductive biotechnology in sheep and goats",
     date: "November 2026",
