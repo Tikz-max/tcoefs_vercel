@@ -316,7 +316,7 @@ export default function Navbar() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60] focus:rounded focus:bg-pine focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-2 focus-visible:z-[60] focus-visible:rounded focus-visible:bg-pine focus-visible:px-4 focus-visible:py-2 focus-visible:text-white"
       >
         Skip to main content
       </a>

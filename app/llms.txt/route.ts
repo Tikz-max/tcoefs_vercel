@@ -27,6 +27,7 @@ export async function GET() {
     `- [Postgraduate programmes](${SITE_URL}/programmes/postgraduate)`,
     `- [Training and extension](${SITE_URL}/programmes/training-extension)`,
     `- [Learning hub](${SITE_URL}/learn): free lessons in four tracks (sheep and goat breeding and health; genetics and feed; post-harvest and value chains; food security data), with recorded webinars and upcoming sessions`,
+    `- [Glossary](${SITE_URL}/learn/glossary): plain-language definitions of food security, nutrition, poverty and livestock terms (stunting, wasting, undernourishment, food insecurity, multidimensional poverty, food inflation)`,
     `- [Facilities](${SITE_URL}/about/facilities)`,
     `- [Partnerships](${SITE_URL}/partnerships)`,
     `- [Events](${SITE_URL}/events)`,

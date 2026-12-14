@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, GraduationCap, PenLine, PlayCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BarChart3, BookA, BookOpen, CalendarDays, GraduationCap, PenLine, PlayCircle } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
@@ -29,6 +29,8 @@ const dateLabel = (iso: string) =>
   new Date(`${iso.length === 7 ? `${iso}-01` : iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 const FURTHER = [
+  { href: "/learn/glossary", icon: BookA, title: "Glossary", text: "Stunting, wasting, food insecurity, MPI and more, in plain words." },
+  { href: "/data", icon: BarChart3, title: "Food security data", text: "Nigeria's figures by state and beside Africa and the world." },
   { href: "/programmes/postgraduate", icon: GraduationCap, title: "Postgraduate study", text: "MSc programmes across four clusters at the University of Jos." },
   { href: "/resources", icon: BookOpen, title: "Training materials", text: "Manuals, extension guides, policy briefs and reports to download." },
   { href: "/videos", icon: PlayCircle, title: "All videos", text: "Every film on the Centre's YouTube channel." },
@@ -194,7 +196,7 @@ export default async function LearnPage() {
 
         <Section tone="paper">
           <SectionHeader eyebrow="Go further" index="03" title="More ways to *learn with us.*" />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FURTHER.map((f) => (
               <li key={f.href}>
                 <Link

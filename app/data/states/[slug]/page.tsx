@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
 import { Section, SectionHeader } from "@/components/site/ui";
 import { DotStrip, StateMap } from "@/components/data/nigeria-map";
+import { Term } from "@/components/site/term";
 import {
   BOUNDARIES,
   HOME_STATE,
@@ -156,7 +157,9 @@ export default async function StatePage({ params }: Props) {
               const p = l.prev?.v[st.iso];
               return (
                 <article key={l.id} className="rounded-[6px] border border-[#dde1e4] bg-white p-5">
-                  <h3 className="text-[0.9375rem] font-semibold leading-snug text-ink">{l.title}</h3>
+                  <h3 className="text-[0.9375rem] font-semibold leading-snug text-ink">
+                    <Term id={l.id}>{l.title}</Term>
+                  </h3>
                   <p className="mt-0.5 text-[0.75rem] text-[#5c656d]">
                     {l.year} · {SOURCES[l.source].name}
                   </p>

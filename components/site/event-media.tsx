@@ -95,7 +95,7 @@ export function EventMedia({ flyer, photos, video, title }: { flyer?: string; ph
         </ul>
       )}
       {flyer && (
-        <button type="button" onClick={() => setOpen(0)} className="sr-only focus:not-sr-only">
+        <button type="button" onClick={() => setOpen(0)} className="sr-only focus-visible:not-sr-only">
           Open the flyer
         </button>
       )}

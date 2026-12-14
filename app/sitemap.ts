@@ -31,6 +31,7 @@ const routes = [
   "/publications",
   "/data",
   "/learn",
+  "/learn/glossary",
   "/cookies",
   "/contact",
 ];
