@@ -220,7 +220,7 @@ export const builtInEvents: CentreEvent[] = [
     ],
     "photos": [],
     "end": null,
-    "video": null
+    "video": "E_sj7adyqgA"
   },
   {
     "slug": "arla-dano-study-visit",
