@@ -192,11 +192,11 @@ export function IndicatorPanel({ ind, heading = "h3" }: { ind: Indicator; headin
       <div className="mt-5 flex flex-col gap-4 border-t border-[#e1e4e7] pt-4 text-[0.8125rem] leading-relaxed text-[#4b535a] sm:flex-row sm:items-start sm:justify-between sm:gap-8">
         <p className="max-w-[44rem]">
           <span className="font-semibold text-ink">Source:</span> {ind.sourceOrg}, via World Bank{" "}
-          <a href={wbUrl(ind.id)} target="_blank" rel="noopener noreferrer" className="text-[#1a5fa8] underline-offset-2 hover:underline">
+          <a href={wbUrl(ind.id)} target="_blank" rel="noopener noreferrer" className="text-[#1a5fa8] underline decoration-[#1a5fa8]/40 underline-offset-2 hover:decoration-[#1a5fa8]">
             World Development Indicators
           </a>
           . <span className="font-semibold text-ink">License:</span>{" "}
-          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="text-[#1a5fa8] underline-offset-2 hover:underline">
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="text-[#1a5fa8] underline decoration-[#1a5fa8]/40 underline-offset-2 hover:decoration-[#1a5fa8]">
             CC BY-4.0
           </a>
           {ind.updated ? `. Last updated ${longDate(ind.updated)}.` : "."}

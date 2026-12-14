@@ -26,6 +26,18 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
   const [holding, setHolding] = useState(false); // hover or focus
   const [reduced, setReduced] = useState(false);
   const touchX = useRef<number | null>(null);
+  // Load only the first photo at first; fetch each next one shortly before
+  // it is shown, so phones do not download the whole slideshow up front.
+  const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0]));
+  useEffect(() => {
+    if (n < 2) return;
+    const t = setTimeout(
+      () => setLoaded((s) => (s.has(current) && s.has((current + 1) % n) ? s : new Set(s).add(current).add((current + 1) % n))),
+      current === 0 && loaded.size === 1 ? 2500 : 0,
+    );
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current, n]);
 
   useEffect(() => {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -69,15 +81,17 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
               aria-hidden={i !== current}
               className={`absolute inset-0 -z-10 transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none ${i === current ? "opacity-100" : "opacity-0"}`}
             >
+              {(loaded.has(i) || i === current) && (
               <SafeImage
                 src={s.src}
                 alt={i === current ? s.alt : ""}
                 fill
                 priority={i === 0}
-                quality={90}
+                quality={75}
                 sizes="(min-width:1344px) 1280px, 100vw"
                 className={`object-cover ${i === current ? "animate-[settle_8s_ease-out_forwards]" : ""} motion-reduce:animate-none`}
               />
+              )}
             </div>
           ))}
           <style>{`@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>

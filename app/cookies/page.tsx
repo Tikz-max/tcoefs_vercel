@@ -84,7 +84,7 @@ export default function CookiesPage() {
             <CookieSettingsButton className="mt-6 inline-flex h-12 items-center rounded-full bg-leaf px-8 text-[0.9375rem] font-bold text-white transition-colors hover:bg-forest" />
 
             <h2 className="mt-14 text-[1.5rem] font-bold text-forest">What we use</h2>
-            <div className="mt-6 overflow-x-auto rounded-[8px] border border-line">
+            <div tabIndex={0} role="region" aria-label="Cookies and storage used by this site" className="mt-6 overflow-x-auto rounded-[8px] border border-line focus-visible:outline-2 focus-visible:outline-pine">
               <table className="w-full min-w-[40rem] text-left text-[0.9375rem]">
                 <thead className="bg-mist text-ink">
                   <tr>

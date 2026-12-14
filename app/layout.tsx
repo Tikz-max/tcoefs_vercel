@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   description:
     "The TETFund Centre of Excellence in Food Security (TCoEFS), University of Jos, advances climate-smart agriculture, postgraduate education, enterprise-driven demonstration, and strategic partnerships for resilient food systems.",
   icons: {
-    icon: "/brand/tcoefs-logo.png",
-    apple: "/brand/tcoefs-logo.png",
+    icon: { url: "/brand/icon-64.png", sizes: "64x64", type: "image/png" },
+    apple: { url: "/brand/apple-icon-180.png", sizes: "180x180" },
   },
   // Google Search Console: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel.
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
