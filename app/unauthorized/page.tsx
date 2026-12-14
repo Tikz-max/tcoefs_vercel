@@ -23,9 +23,9 @@ export default function UnauthorizedPage() {
           Access denied
         </h1>
         <p className="mt-3 text-[0.9375rem] leading-relaxed text-stone">
-          This GitHub account is not on the list of authorised administrators
-          for the TCoEFS dashboard. If you should have access, send the site
-          administrator your GitHub username.
+          This account is not an authorised administrator for the TCoEFS
+          dashboard. Sign in with the centre&rsquo;s admin email and password
+          instead, or ask the site administrator for access.
         </p>
         <div className="mt-8 grid gap-3">
           <Link

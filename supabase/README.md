@@ -24,6 +24,23 @@ insert into public.admin_github_users (username) values ('their-github-username'
 Also add the same name to the `NEXT_PUBLIC_AUTHORIZED_ADMINS` environment
 variable in Vercel (comma separated), then redeploy.
 
+## Shared centre login (run `centre-login.sql`)
+
+Lets the team sign in to `/admin` with the centre email
+(`info.tcoefs@gmail.com`) and one shared password, instead of GitHub. Run it
+after `cms.sql`. Then:
+
+1. In Supabase, check **Authentication > Sign In / Providers > Email** is on
+   and **Confirm email** is on.
+2. Open `/login`, keep the centre email, click **Email me a code**, and sign in
+   with the code (or the link) from the centre inbox.
+3. The dashboard asks for a password (at least 10 characters). From then on,
+   sign in with the email and that password. **Password** in the dashboard
+   header changes it; change it whenever someone with access leaves.
+
+GitHub sign-in still works for the usernames in `admin_github_users`. To let
+another email in, add it to `admin_emails` and to `NEXT_PUBLIC_AUTHORIZED_ADMINS`.
+
 ## Team and leadership profiles (run `team.sql`)
 
 `team.sql` is the third setup step (run `cms.sql` first). It creates the

@@ -23,7 +23,10 @@ import {
   Users,
   Library,
   Mail,
+  KeyRound,
 } from "lucide-react";
+import { ChangePassword } from "@/components/admin/change-password";
+import { SET_PASSWORD_FLAG, isCentreAccount } from "@/lib/auth/authorized";
 import { HeroSlidesPanel } from "@/components/admin/hero-slides-panel";
 import { SiteStatsPanel } from "@/components/admin/site-stats-panel";
 import { TeamPanel } from "@/components/admin/team-panel";
@@ -65,6 +68,8 @@ import type {
 
 export default function AdminDashboard() {
   const [user, setUser] = useState<any>(null);
+  const [pwOpen, setPwOpen] = useState(false);
+  const [pwFirst, setPwFirst] = useState(false);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<
     "hero" | "figures" | "team" | "publications" | "video" | "spotlight" | "event" | "newsletters" | "resources" | "subscribers"
@@ -155,6 +160,26 @@ export default function AdminDashboard() {
         setUser(user);
         setLoading(false);
         loadData();
+
+        // After a code or link sign-in, or while the shared centre account
+        // has no password yet, ask for one.
+        let flagged = false;
+        try {
+          flagged =
+            sessionStorage.getItem(SET_PASSWORD_FLAG) === "1" ||
+            new URLSearchParams(window.location.search).get("set_password") === "1";
+        } catch {
+          /* ignore */
+        }
+        const noPassword =
+          isCentreAccount(user) && !user.user_metadata?.desk_password_set;
+        if (window.location.search.includes("set_password")) {
+          window.history.replaceState(null, "", "/admin");
+        }
+        if (flagged || noPassword) {
+          setPwFirst(true);
+          setPwOpen(true);
+        }
       }
     };
 
@@ -623,6 +648,18 @@ export default function AdminDashboard() {
                 </p>
                 <p className="text-xs text-gray-500">Administrator</p>
               </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setPwFirst(false);
+                  setPwOpen(true);
+                }}
+                className="flex items-center gap-2 px-4 py-2 border border-gray-300 text-gray-800 rounded-lg hover:border-gray-500 transition-colors"
+                title="Change the admin password"
+              >
+                <KeyRound className="w-4 h-4" />
+                <span className="max-sm:sr-only">Password</span>
+              </button>
               <button
                 onClick={handleLogout}
                 className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
@@ -1455,6 +1492,11 @@ export default function AdminDashboard() {
           </div>
         )}
       </main>
+      <ChangePassword
+        open={pwOpen}
+        firstTime={pwFirst}
+        onClose={() => setPwOpen(false)}
+      />
     </div>
   );
 }
