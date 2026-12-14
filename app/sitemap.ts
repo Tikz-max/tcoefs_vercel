@@ -4,6 +4,7 @@ import { getEvents } from "@/lib/content/events-server";
 import { getPublications, hasPage } from "@/lib/content/publications";
 import { slugOf } from "@/lib/publications/shared";
 import { STATES } from "@/lib/data/nigeria-states";
+import { ALL_LESSONS } from "@/lib/content/learn";
 
 const BASE = "https://www.tcoefs-unijos.org";
 
@@ -29,6 +30,7 @@ const routes = [
   "/social",
   "/publications",
   "/data",
+  "/learn",
   "/cookies",
   "/contact",
 ];
@@ -51,6 +53,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pubs.filter(hasPage).map((p) => ({
       url: `${BASE}/publications/${slugOf(p)}`,
       changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+    ...ALL_LESSONS.map((l) => ({
+      url: `${BASE}/learn/${l.slug}`,
+      changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
     ...STATES.map((s) => ({
