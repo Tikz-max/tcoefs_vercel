@@ -129,7 +129,10 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
                   <span className="text-[0.875rem] font-bold tabular-nums text-white">
                     {pad(current + 1)} <span className="text-white/55">/ {pad(n)}</span>
                   </span>
-                  <span className="flex flex-1 gap-1.5" role="group" aria-label="Choose a photograph">
+                  <span aria-hidden="true" className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-white/30 sm:hidden">
+                    <span className="absolute inset-y-0 left-0 bg-white transition-[width] duration-500" style={{ width: `${((current + 1) / n) * 100}%` }} />
+                  </span>
+                  <span className="hidden flex-1 gap-1.5 sm:flex" role="group" aria-label="Choose a photograph">
                     {slides.map((s, i) => (
                       <button
                         key={`${s.src}-bar-${i}`}

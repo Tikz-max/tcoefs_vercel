@@ -118,7 +118,7 @@ export default function Spotlight({ spotlights }: { spotlights: SpotlightItem[] 
               </div>
               <div className="flex flex-col gap-5 p-6 sm:p-8 lg:col-span-5 lg:justify-between lg:gap-8 lg:p-10">
                 <p className="font-display text-[1rem] font-bold text-lime">
-                  {String(i + 1).padStart(2, "0")} <span className="text-white/40">/ {String(n).padStart(2, "0")}</span>
+                  {String(i + 1).padStart(2, "0")} <span className="text-white/65">/ {String(n).padStart(2, "0")}</span>
                 </p>
                 <div>
                   <p className="text-[0.9rem] font-medium text-white/60">{s.label}</p>
