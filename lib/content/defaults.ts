@@ -53,7 +53,7 @@ export const defaultHeroSlides: HeroSlideView[] = [
 
 export const defaultStats: StatView[] = [
   {
-    value: 30,
+    value: 20,
     suffix: "+",
     label: "Scientific team members",
     description: "Researchers, faculty, and field scientists driving TCoEFS work",
@@ -65,11 +65,11 @@ export const defaultStats: StatView[] = [
     description: "In climate-smart agriculture and value addition practices",
   },
   {
-    value: 15,
-    suffix: "+",
+    value: 10,
+    suffix: "",
     label: "Postgraduate programmes developed",
     description:
-      "Accredited programmes building the next generation of food security experts",
+      "Across four clusters; MSc running now, PhD awaiting accreditation",
   },
   {
     value: 10,
