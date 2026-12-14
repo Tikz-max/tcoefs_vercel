@@ -54,7 +54,7 @@ export function Portrait({
       role="img"
       aria-label={`${profile.name} (no photograph yet)`}
     >
-      <span className="display text-[clamp(2rem,4vw,3.25rem)] text-[#8f9a91]">
+      <span className="display text-[clamp(2rem,4vw,3.25rem)] text-[#5d6a60]">
         {initialsOf(profile.name)}
       </span>
     </div>

@@ -143,10 +143,10 @@ export default async function EventPage({ params }: Props) {
 
               <dl className="mt-10 space-y-4 border-t border-line pt-8 text-[1rem]">
                 {e.audience && (
-                  <div className="flex items-start gap-3"><Users className="mt-1 size-4 shrink-0 text-pine" /><div><dt className="font-semibold text-ink">Open to</dt><dd className="text-stone">{e.audience}</dd></div></div>
+                  <div className="relative pl-7"><dt className="font-semibold text-ink"><Users aria-hidden="true" className="absolute left-0 top-1 size-4 text-pine" />Open to</dt><dd className="text-stone">{e.audience}</dd></div>
                 )}
                 {e.contact && (e.contact.name || e.contact.email) && (
-                  <div className="flex items-start gap-3"><Mail className="mt-1 size-4 shrink-0 text-pine" /><div><dt className="font-semibold text-ink">Enquiries</dt><dd className="text-stone">{e.contact.name}{e.contact.name && e.contact.email ? ", " : ""}{e.contact.email && <a href={`mailto:${e.contact.email}`} className="font-semibold text-pine underline-offset-4 hover:underline">{e.contact.email}</a>}</dd></div></div>
+                  <div className="relative pl-7"><dt className="font-semibold text-ink"><Mail aria-hidden="true" className="absolute left-0 top-1 size-4 text-pine" />Enquiries</dt><dd className="text-stone">{e.contact.name}{e.contact.name && e.contact.email ? ", " : ""}{e.contact.email && <a href={`mailto:${e.contact.email}`} className="font-semibold text-pine underline-offset-4 hover:underline">{e.contact.email}</a>}</dd></div>
                 )}
                 {e.partners.length > 0 && (
                   <div><dt className="font-semibold text-ink">With</dt><dd className="mt-2 flex flex-wrap gap-2">{e.partners.map((p) => <span key={p} className="rounded-full bg-mist px-3 py-1 text-[0.85rem] font-medium text-ink">{p}</span>)}</dd></div>
