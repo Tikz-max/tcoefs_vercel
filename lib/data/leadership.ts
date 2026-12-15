@@ -512,6 +512,41 @@ export const scientificTeam: TeamProfile[] = [
       "His recent commentaries argue for making African grasslands climate-resilient through multispecies swards and reseeding (Communications Earth & Environment, 2025), and for managing the whole soil–plant–animal nitrogen cycle, with forage legumes, in tropical pastures (Communications Sustainability, 2026)."
     ],
   },
+  {
+    slug: "hyerma-ali",
+    name: "Dr. Hyerma Surhyel Ali",
+    role: "Scientific Team Member",
+    group: "Scientific Team",
+    specialization: "Crop Physiology and Production",
+    image: "/people/hyerma-ali.jpg",
+    imagePosition: "center 20%",
+    email: "alis@unijos.edu.ng",
+    phone: "+2347035444871",
+    qualifications: [
+      "B.Agric. (University of Maiduguri, 2009)",
+      "M.Sc. Crop Physiology and Production (University of Maiduguri, 2019)",
+      "PhD Crop Physiology and Production (University of Maiduguri, 2024)",
+    ],
+    researchInterests: [
+      "Crop Physiology",
+      "Crop Production and Agronomy",
+      "Rain-fed Wheat and Barley Production",
+      "Climate-Smart Agriculture",
+      "Sustainable Food Systems",
+    ],
+    publications: [
+      { title: "Interaction between poultry manure rates and physiological parameters of wheat varieties in Kuru, Nigeria (Global Scientific Journal, 2024)" },
+      { title: "Performances of rain-fed wheat under varying poultry manure rates in Kuru, Nigeria (Journal of Arid Agriculture, 2019)" },
+      { title: "Varietal performances among rain-fed wheat in Kuru, Plateau State, Nigeria (International Journal of Sciences and Energy Research, 2018)" },
+      { title: "Correlation analysis between yield and agronomic traits of sorghum genotypes screened under low and high soil nitrogen conditions (International Journal of Research and Science Innovation, 2025)" },
+      { title: "Evaluation of formulated Jatropha curcas and Ricinus communis based bio-pesticides for the management of plant parasitic nematodes infecting okra in North-Eastern Nigeria (Journal of Vocational Education, Kontagora, 2025)" },
+    ],
+    profileSummary: [
+      "Dr. Hyerma Surhyel Ali holds a PhD in Crop Physiology and Production and has over 15 years of experience in agricultural research, crop production and development. Her expertise spans crop physiology, agronomic research, rain-fed wheat and barley production, climate-smart agriculture and sustainable food systems, with a strong interest in improving crop productivity and food security.",
+      "She served as Principal Research Officer and Head of Station at the Lake Chad Research Institute, Jos Out-Station, providing leadership in research coordination, project implementation, field experimentation and stakeholder engagement.",
+      "She has demonstrated capacity in managing research activities, supervising field operations, analysing data, preparing technical reports, training farmers and building institutional partnerships. She is committed to translating research findings into practical agricultural innovations that enhance productivity, resilience and sustainable food security.",
+    ],
+  },
 ];
 
 export const supportTeam: TeamProfile[] = [
