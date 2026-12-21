@@ -13,18 +13,23 @@ import { LanguageMenu } from "@/components/site/language-menu";
 export { Navbar };
 
 function Brand({ light = false }: { light?: boolean }) {
+  const sub = light ? "text-white/75" : "text-stone";
   return (
-    <Link href="/" aria-label="TCoEFS, University of Jos: home" className="flex shrink-0 items-center gap-3">
-      <span className="grid size-11 place-items-center rounded-full bg-white p-1 shadow-[0_0_0_1px_rgb(12_31_22_/_0.08)]">
+    <Link
+      href="/"
+      aria-label="TETFund Centre of Excellence in Food Security (TCoEFS), University of Jos: home"
+      className="flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3"
+    >
+      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white p-1 shadow-[0_0_0_1px_rgb(12_31_22_/_0.08)]">
         <Image src="/brand/tcoefs-logo.png" alt="" width={104} height={90} priority className="h-auto w-full" />
       </span>
-      <span translate="no" className="notranslate flex flex-col leading-[1.15]">
-        <span className={`font-display text-[1.125rem] font-bold tracking-[-0.02em] ${light ? "text-white" : "text-ink"}`}>
-          TCoEFS
+      <span translate="no" className="notranslate flex min-w-0 flex-col">
+        <span
+          className={`max-w-[9.75rem] text-balance font-display text-[0.8125rem] font-bold leading-[1.2] tracking-[-0.01em] sm:max-w-none sm:text-[0.9375rem] ${light ? "text-white" : "text-ink"}`}
+        >
+          TETFund Centre of Excellence<br className="hidden sm:inline" /> in Food Security (TCoEFS)
         </span>
-        <span className={`hidden text-[0.75rem] leading-tight sm:block ${light ? "text-white/75" : "text-stone"}`}>
-          University of Jos
-        </span>
+        <span className={`mt-0.5 hidden text-[0.6875rem] leading-[1.3] sm:block ${sub}`}>University of Jos</span>
       </span>
     </Link>
   );
@@ -36,10 +41,11 @@ const isActive = (item: NavItem, pathname: string) =>
     : item.href === pathname;
 
 /**
- * Desktop: plain words on an opaque bar. Hovering a word draws a 2px line
- * under it; a word with a menu opens a short, flat full-width panel after
- * 150ms of intent (a 6px drop and a fade, 200ms; closing 120ms). With a
- * panel open, the next word swaps it at once.
+ * Desktop: plain words on a frosted bar. Hovering a word draws a 2px line
+ * under it; a word with a menu opens a frosted sheet that floats just below
+ * the bar after 150ms of intent (a 6px drop and a fade, 200ms; closing
+ * 120ms), with the page softly dimmed behind it. With a sheet open, the next
+ * word swaps it at once.
  */
 function DesktopNav({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState<string | null>(null);
@@ -123,66 +129,77 @@ function DesktopNav({ pathname }: { pathname: string }) {
         })}
       </nav>
 
+      {/* The page behind an open sheet dims a little, so the sheet reads as on top. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-x-0 bottom-0 top-0 -z-10 bg-forest/15 transition-opacity duration-200 motion-reduce:transition-none ${open ? "opacity-100" : "opacity-0"}`}
+      />
+
       <div
         id="nav-panel"
         inert={!open}
         onMouseEnter={() => open && clear()}
-        className={`absolute inset-x-0 top-full border-y border-line bg-white text-ink transition-[opacity,transform,visibility] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transform-none ${
+        className={`absolute inset-x-0 top-full pt-2 transition-[opacity,transform,visibility] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transform-none ${
           open ? "visible translate-y-0 opacity-100 duration-200" : "invisible -translate-y-1.5 opacity-0 duration-[120ms]"
         }`}
       >
         {panel && (
-          <div className="shell grid grid-cols-12 gap-10 py-8">
-            <div className="col-span-3">
-              <p className="font-display text-[1.375rem] font-medium leading-tight tracking-[-0.02em]">{panel.label}</p>
-              {panel.intro && <p className="mt-2 line-clamp-3 text-[0.9rem] leading-relaxed text-stone">{panel.intro}</p>}
-              {panel.href && (
-                <Link href={panel.href} className="link-draw mt-4 inline-block pb-0.5 text-[0.9rem] font-semibold text-pine">
-                  {panel.label} overview
-                </Link>
-              )}
-            </div>
-            <ul className={`grid content-start gap-x-10 ${panel.feature ? "col-span-6" : "col-span-9"} ${panel.children!.length > 3 ? (panel.feature ? "grid-cols-2" : "grid-cols-3") : "grid-cols-1"}`}>
-              {panel.children!.map((child) => {
-                const here = !child.external && (pathname === child.href || pathname.startsWith(child.href + "/"));
-                const inner = (
-                  <>
-                    <span className={`flex items-center gap-1 text-[0.95rem] font-semibold transition-colors duration-150 ${here ? "text-pine" : "text-ink group-hover:text-pine"}`}>
-                      {child.label}
-                      {child.external && <ArrowUpRight className="size-3.5" />}
-                    </span>
-                    {child.description && <span className="mt-0.5 block text-[0.85rem] leading-snug text-stone">{child.description}</span>}
-                  </>
-                );
-                return (
-                  <li key={child.label}>
-                    {child.external ? (
-                      <a href={child.href} target="_blank" rel="noopener noreferrer" className="group block py-2.5">
-                        {inner}
-                      </a>
-                    ) : (
-                      <Link href={child.href} aria-current={here ? "page" : undefined} className="group block py-2.5">
-                        {inner}
-                      </Link>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-            {panel.feature && (
-              <Link href={panel.feature.href} className="group col-span-3 block">
-                <span className="relative block aspect-[16/9] overflow-hidden rounded-[6px] bg-mist">
+          <div className="shell">
+            <div className="glass-sheet grid grid-cols-12 gap-2 rounded-[22px] p-2 text-ink">
+              <div className="col-span-3 flex flex-col rounded-[16px] bg-forest/[0.05] p-6">
+                <p className="font-display text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-forest">{panel.label}</p>
+                {panel.intro && <p className="mt-2 line-clamp-4 text-[0.9rem] leading-relaxed text-stone">{panel.intro}</p>}
+                {panel.href && (
+                  <Link
+                    href={panel.href}
+                    className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-forest px-4 py-2 text-[0.875rem] font-semibold text-white transition-colors duration-150 hover:bg-pine"
+                  >
+                    {panel.label} overview
+                  </Link>
+                )}
+              </div>
+              <ul className={`grid content-start gap-x-2 gap-y-1 px-2 py-3 ${panel.feature ? "col-span-6" : "col-span-9"} ${panel.children!.length > 3 ? (panel.feature ? "grid-cols-2" : "grid-cols-3") : "grid-cols-1"}`}>
+                {panel.children!.map((child) => {
+                  const here = !child.external && (pathname === child.href || pathname.startsWith(child.href + "/"));
+                  const tile = `group block rounded-[14px] px-4 py-3 transition-colors duration-150 hover:bg-forest/[0.06] focus-visible:bg-forest/[0.06] ${here ? "bg-forest/[0.06]" : ""}`;
+                  const inner = (
+                    <>
+                      <span className={`flex items-center gap-1 text-[0.95rem] font-semibold transition-colors duration-150 ${here ? "text-pine" : "text-ink group-hover:text-pine"}`}>
+                        {child.label}
+                        {child.external && <ArrowUpRight aria-hidden="true" className="size-3.5" />}
+                      </span>
+                      {child.description && <span className="mt-0.5 block text-[0.85rem] leading-snug text-stone">{child.description}</span>}
+                    </>
+                  );
+                  return (
+                    <li key={child.label}>
+                      {child.external ? (
+                        <a href={child.href} target="_blank" rel="noopener noreferrer" className={tile}>
+                          {inner}
+                        </a>
+                      ) : (
+                        <Link href={child.href} aria-current={here ? "page" : undefined} className={tile}>
+                          {inner}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              {panel.feature && (
+                <Link href={panel.feature.href} className="group relative col-span-3 block min-h-[15rem] overflow-hidden rounded-[16px] bg-mist">
                   <Image
                     src={panel.feature.image}
                     alt={panel.feature.alt}
                     fill
-                    sizes="320px"
-                    className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.03]"
+                    sizes="360px"
+                    className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
                   />
-                </span>
-                <span className="mt-2.5 block text-[0.9rem] font-semibold text-ink transition-colors duration-150 group-hover:text-pine">{panel.feature.title}</span>
-              </Link>
-            )}
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
+                  <span className="absolute inset-x-0 bottom-0 p-4 text-[0.95rem] font-semibold leading-snug text-white">{panel.feature.title}</span>
+                </Link>
+              )}
+            </div>
           </div>
         )}
       </div>
@@ -308,6 +325,13 @@ function MobileMenu({ pathname }: { pathname: string }) {
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   // As on worldbank.org: a slim deep-green utility bar that scrolls away,
   // then the white bar with the logo on the left and the main sections on
   // the right, which stays at the top of the window.
@@ -340,7 +364,12 @@ export default function Navbar() {
           </Link>
         </div>
       </div>
-    <header className="sticky top-0 z-50 border-b border-line bg-white text-ink">
+    <header className="sticky top-0 z-50 text-ink">
+      {/* The frosted bar is its own layer, so the menu sheet below can blur the page too. */}
+      <div
+        aria-hidden="true"
+        className={`glass-bar absolute inset-0 border-b transition-[box-shadow,border-color] duration-200 ${scrolled ? "border-ink/10 shadow-[0_10px_30px_-18px_rgb(12_31_22_/_0.35)]" : "border-line"}`}
+      />
       <div className="relative">
         <div className="shell flex h-[4.75rem] items-center justify-between gap-6">
           <Brand />
