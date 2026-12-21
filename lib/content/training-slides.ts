@@ -167,7 +167,7 @@ export const USLGE_AFRICA_2026: SlideSeries = {
           summary: "Body condition targets and care of rams and bucks in the off season, flushing and breeding phases.",
         },
         {
-          label: "Grazing",
+          label: "Talk",
           title: "Grazing management for animal performance and land stewardship",
           from: 39,
           to: 81,

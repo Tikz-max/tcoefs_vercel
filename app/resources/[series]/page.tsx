@@ -28,6 +28,19 @@ export function generateStaticParams() {
 
 const find = (slug: string) => SLIDE_SERIES.find((s) => s.slug === slug);
 
+/** Named presenters and the sessions each gave (a session repeated in two parts is listed once). */
+function presenters(series: SlideSeries) {
+  const by = new Map<string, { label: string; title: string }[]>();
+  for (const d of series.decks)
+    for (const x of d.sessions) {
+      if (!x.presenter) continue;
+      const talks = by.get(x.presenter) ?? [];
+      if (!talks.some((t) => t.title === x.title)) talks.push({ label: x.label, title: x.title });
+      by.set(x.presenter, talks);
+    }
+  return [...by].map(([name, talks]) => ({ name, talks }));
+}
+
 const longDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -194,29 +207,54 @@ export default async function SlideSeriesPage({ params }: { params: Promise<{ se
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="eyebrow text-pine">About these slides</p>
-              <h2 className="display display-md mt-3 text-forest">Credit and use</h2>
+              <h2 className="display display-md mt-3 text-forest">Credits</h2>
+              <p className="mt-5 text-[1rem] leading-relaxed text-stone">
+                Prepared and presented by{" "}
+                <a href="https://www.reprospecialty.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-pine underline-offset-4 hover:underline">
+                  Reproduction Specialty Group (RSG)
+                </a>{" "}
+                for{" "}
+                <Link href="/partnerships" className="font-semibold text-pine underline-offset-4 hover:underline">
+                  U.S. Livestock Genetics Export (USLGE)
+                </Link>
+                , and published here with RSG&rsquo;s permission.
+              </p>
             </div>
-            <div className="prose-body space-y-4 text-stone lg:col-span-7">
-              <p>
-                The slides were prepared and presented by Reproduction Specialty Group (RSG) for U.S. Livestock Genetics Export
-                (USLGE), including talks by Scott Flanagan, DVM, and Camren Maierle, PhD. RSG shared them with the Centre
-                after the live sessions.
-              </p>
-              <p>
-                They are free to view, download and use for learning and extension work. Please credit USLGE and RSG when you use
-                them, and check drug, vaccine and dosing guidance with a veterinarian before you apply it on your farm.
-              </p>
-              <p>
-                The sessions are part of the Centre&rsquo;s{" "}
-                <Link href="/programmes/sheep-goat-breeding" className="font-semibold text-pine underline-offset-4 hover:underline">
-                  sheep and goat breeding programme
-                </Link>
-                . The recordings and lessons are in the{" "}
-                <Link href="/learn#sheep-and-goats" className="font-semibold text-pine underline-offset-4 hover:underline">
-                  learning hub
-                </Link>
-                .
-              </p>
+            <div className="lg:col-span-7">
+              <h3 className="text-[0.95rem] font-semibold text-ink">Presented by</h3>
+              <ul className="mt-3 border-t border-line">
+                {presenters(series).map(({ name, talks }) => (
+                  <li key={name} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                    <p className="font-display text-[1.1rem] font-bold text-ink">
+                      {name}
+                    </p>
+                    <ul className="space-y-1 text-[0.95rem] text-stone">
+                      {talks.map((t) => (
+                        <li key={t.label + t.title}>
+                          <span className="font-semibold text-ink">{t.label}:</span> {t.title}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+              <div className="prose-body mt-8 space-y-4 text-stone">
+                <p>
+                  The slides are free to view, download and share for learning and extension work. Please credit RSG and USLGE
+                  when you use them, and check drug, vaccine and dosing guidance with a veterinarian before applying it on a farm.
+                </p>
+                <p>
+                  The sessions are part of the Centre&rsquo;s{" "}
+                  <Link href="/programmes/sheep-goat-breeding" className="font-semibold text-pine underline-offset-4 hover:underline">
+                    sheep and goat breeding programme
+                  </Link>
+                  . The recordings and lessons are in the{" "}
+                  <Link href="/learn#sheep-and-goats" className="font-semibold text-pine underline-offset-4 hover:underline">
+                    learning hub
+                  </Link>
+                  .
+                </p>
+              </div>
             </div>
           </div>
         </Section>
