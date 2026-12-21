@@ -10,6 +10,8 @@ import { ButtonLink } from "@/components/site/ui";
 import { ALL_LESSONS, lessonBySlug } from "@/lib/content/learn";
 import { getEvent } from "@/lib/content/events-server";
 import { pageMeta } from "@/lib/seo";
+import { SlidesCard } from "@/components/site/slides-card";
+import { slidesForEvent } from "@/lib/content/training-slides";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -112,9 +114,15 @@ export default async function LessonPage({ params }: Props) {
 
               {!video && event && !lesson.tool && (
                 <p className="mt-3 rounded-[6px] bg-mist px-4 py-3 text-[0.9375rem] text-ink">
-                  {upcoming ? "This session is live. Register below to join it; a recording will be added here if one is shared." : "There is no recording of this session yet. The notes below are from the Centre's write-up."}
+                  {upcoming
+                    ? "This session is live. Register below to join it; a recording will be added here if one is shared."
+                    : slidesForEvent(event.slug)
+                      ? "There is no recording of this session yet. Its slides are below, with the Centre's notes."
+                      : "There is no recording of this session yet. The notes below are from the Centre's write-up."}
                 </p>
               )}
+
+              {lesson.event && <SlidesCard event={lesson.event} className="mt-6" />}
 
               {summary && <p className="mt-8 text-[1.125rem] leading-relaxed text-ink">{summary}</p>}
 

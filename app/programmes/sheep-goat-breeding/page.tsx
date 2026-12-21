@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Presentation } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Gallery from "@/components/home/gallery";
@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMeta({
   ],
 });
 
-const milestones: { date: string; title: string; body: string; href?: string }[] = [
+const milestones: { date: string; title: string; body: string; href?: string; slides?: string }[] = [
   {
     date: "October 2025",
     title: "U.S. delegation's evaluation mission",
@@ -44,6 +44,7 @@ const milestones: { date: string; title: string; body: string; href?: string }[]
     title: "Breeding and genetics webinar",
     body: "Reproductive anatomy and physiology, artificial insemination, laparoscopic AI and the Splash technique, and breed selection for Nigeria and Kenya.",
     href: "/events/rsg-webinar",
+    slides: "/resources/uslge-africa-2026#part-1",
   },
   {
     date: "4 to 6 November 2026",
@@ -56,12 +57,14 @@ const milestones: { date: string; title: string; body: string; href?: string }[]
     title: "Nutrition, production and grazing management",
     body: "Ewe and doe nutrition, ram and buck management, range management and training rams and bucks for semen collection.",
     href: "/events/uslge-nutrition-range-management-2026",
+    slides: "/resources/uslge-africa-2026#part-2",
   },
   {
     date: "14 December 2026",
     title: "Disease and parasite training",
     body: "Disease surveillance, biosecurity and parasite control for sheep and goat flocks.",
     href: "/events/uslge-disease-parasite-training-2026",
+    slides: "/resources/uslge-africa-2026#part-3",
   },
 ];
 
@@ -132,6 +135,14 @@ export default function SheepGoatBreedingPage() {
                     )}
                   </h3>
                   <p className="mt-2 max-w-[62ch] text-stone">{m.body}</p>
+                  {m.slides && (
+                    <Link
+                      href={m.slides}
+                      className="mt-3 inline-flex items-center gap-1.5 text-[0.95rem] font-semibold text-pine underline-offset-4 hover:underline"
+                    >
+                      <Presentation aria-hidden="true" className="size-4" /> View the slides
+                    </Link>
+                  )}
                 </div>
               </Reveal>
             ))}

@@ -7,6 +7,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { EventMedia, FlyerButton, ShareEvent } from "@/components/site/event-media";
 import { AddToCalendar, EventWhen } from "@/components/site/add-to-calendar";
+import { SlidesCard } from "@/components/site/slides-card";
 import { eventTimes, googleCalendarUrl, outlookCalendarUrl } from "@/lib/content/calendar";
 import { getEvent, getEvents } from "@/lib/content/events-server";
 import { builtInEvents, coverOf, eventDate, isUpcoming } from "@/lib/content/events";
@@ -140,6 +141,8 @@ export default async function EventPage({ params }: Props) {
                   </ul>
                 </div>
               )}
+
+              <SlidesCard event={e.slug} className="mt-10" />
 
               <dl className="mt-10 space-y-4 border-t border-line pt-8 text-[1rem]">
                 {e.audience && (

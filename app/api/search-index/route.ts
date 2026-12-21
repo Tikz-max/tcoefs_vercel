@@ -6,6 +6,7 @@ import { slugOf } from "@/lib/publications/shared";
 import { eventDate } from "@/lib/content/events";
 import { getEvents } from "@/lib/content/events-server";
 import { featuredVideos } from "@/lib/content/videos";
+import { SLIDE_SERIES, deckHref } from "@/lib/content/training-slides";
 
 export const revalidate = 3600;
 
@@ -37,6 +38,12 @@ export async function GET() {
       external: !hasPage(p) && Boolean(p.doi || p.url),
     })),
     ...featuredVideos.map((v) => ({ type: "Video", title: v.title, text: v.description ?? "", href: "/videos" })),
+    ...SLIDE_SERIES.flatMap((s) => [
+      { type: "Slides", title: s.title, text: s.summary, href: `/resources/${s.slug}` },
+      ...s.decks.flatMap((d) =>
+        d.sessions.map((x) => ({ type: "Slides", title: x.title, text: `${s.shortTitle}, Part ${d.part} · ${x.label}`, href: deckHref(s, d, x.from) })),
+      ),
+    ]),
   ];
   // de-duplicate pages listed twice in the menu
   const seen = new Set<string>();
