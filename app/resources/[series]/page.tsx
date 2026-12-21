@@ -183,15 +183,13 @@ export default async function SlideSeriesPage({ params }: { params: Promise<{ se
         {series.decks.map((d, i) => (
           <section key={d.id} id={d.id} className={`scroll-mt-24 py-16 sm:py-20 ${i % 2 === 0 ? "bg-mist" : "bg-white"}`}>
             <div className="shell">
-              <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12 lg:items-end">
-                <div className="lg:col-span-7">
-                  <p className="eyebrow text-pine">
-                    Part {d.part} · {longDate(d.date)}
-                  </p>
-                  <h2 className="display display-md mt-3 text-forest">{d.title}</h2>
-                  <p className="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-stone">{d.summary}</p>
-                </div>
-                <div className="lg:col-span-5 lg:justify-self-end">
+              <div className="max-w-3xl">
+                <p className="eyebrow text-pine">
+                  Part {d.part} · {longDate(d.date)}
+                </p>
+                <h2 className="display display-md mt-3 text-forest">{d.title}</h2>
+                <p className="mt-4 text-[1.05rem] leading-relaxed text-stone">{d.summary}</p>
+                <div className="mt-6">
                   <DeckActions series={series} deck={d} />
                 </div>
               </div>

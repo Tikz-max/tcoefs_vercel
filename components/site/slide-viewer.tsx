@@ -10,7 +10,9 @@ import { ArrowDownToLine, ChevronLeft, ChevronRight, ExternalLink, Maximize2, Mi
 import { deckPdf, slideSrc, thumbSrc, type SlideDeck, type SlideSeries } from "@/lib/content/training-slides";
 
 export function SlideViewer({ series, deck }: { series: SlideSeries; deck: SlideDeck }) {
-  const [n, setN] = useState(1);
+  // Open on the first session's picture rather than the welcome slides every deck shares.
+  const start = deck.sessions[0]?.cover ?? 1;
+  const [n, setN] = useState(start);
   const [full, setFull] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLOListElement>(null);
@@ -38,20 +40,20 @@ export function SlideViewer({ series, deck }: { series: SlideSeries; deck: Slide
     const read = () => {
       const m = window.location.hash.match(new RegExp(`^#${deck.id}(?:-slide-(\\d+))?$`));
       if (!m) return;
-      setN(Math.min(deck.slides, Math.max(1, Number(m[1] ?? 1))));
+      setN(Math.min(deck.slides, Math.max(1, m[1] ? Number(m[1]) : start)));
       // A slide address has no element of its own: bring the deck into view.
       if (m[1]) document.getElementById(deck.id)?.scrollIntoView({ block: "start" });
     };
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
-  }, [deck.id, deck.slides]);
+  }, [deck.id, deck.slides, start]);
 
   // Keep the address in step once the visitor has moved through the deck.
   useEffect(() => {
     if (!touched.current) return;
-    window.history.replaceState(null, "", `#${deck.id}${n > 1 ? `-slide-${n}` : ""}`);
-  }, [n, deck.id]);
+    window.history.replaceState(null, "", `#${deck.id}${n !== start ? `-slide-${n}` : ""}`);
+  }, [n, deck.id, start]);
 
   // Fetch the next slide ahead of time.
   useEffect(() => {
@@ -98,7 +100,7 @@ export function SlideViewer({ series, deck }: { series: SlideSeries; deck: Slide
   const pdf = deckPdf(series, deck);
   const label = session ? `${session.label}: ${session.title}` : "Welcome";
   const btn =
-    "grid size-11 place-items-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-forest disabled:pointer-events-none disabled:opacity-30";
+    "grid size-10 shrink-0 place-items-center sm:size-11 rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-forest disabled:pointer-events-none disabled:opacity-30";
 
   return (
     <div className="grid gap-8 lg:grid-cols-12">
@@ -118,7 +120,7 @@ export function SlideViewer({ series, deck }: { series: SlideSeries; deck: Slide
             touchX.current = null;
             if (Math.abs(dx) > 40) go(dx < 0 ? n + 1 : n - 1);
           }}
-          className={`group/viewer overflow-hidden rounded-[8px] bg-forest outline-none ring-pine ring-offset-2 focus-visible:ring-2 ${
+          className={`group/viewer overflow-hidden rounded-[8px] border border-black/10 bg-forest outline-none ring-pine ring-offset-2 focus-visible:ring-2 ${
             full ? "flex flex-col" : ""
           }`}
         >
@@ -154,12 +156,18 @@ export function SlideViewer({ series, deck }: { series: SlideSeries; deck: Slide
           </div>
 
           {/* Controls */}
-          <div className="flex flex-wrap items-center gap-3 px-4 py-3 text-white sm:px-5">
+          <div className="flex items-center gap-2 px-3 py-3 text-white sm:gap-3 sm:px-5">
             <button type="button" onClick={() => go(n - 1)} disabled={n <= 1} aria-label="Previous slide" className={btn}>
               <ChevronLeft className="size-5" />
             </button>
-            <p className="min-w-[7.5rem] text-center text-[0.95rem] tabular-nums" aria-live="polite">
-              Slide <span className="font-semibold">{n}</span> <span className="text-white/60">of {deck.slides}</span>
+            <p className="min-w-[4.5rem] text-center text-[0.95rem] tabular-nums sm:min-w-[7.5rem]" aria-live="polite">
+              <span className="hidden sm:inline">Slide </span>
+              <span className="font-semibold">{n}</span>
+              <span className="text-white/60">
+                <span className="sm:hidden"> / </span>
+                <span className="hidden sm:inline"> of </span>
+                {deck.slides}
+              </span>
             </p>
             <button type="button" onClick={() => go(n + 1)} disabled={n >= deck.slides} aria-label="Next slide" className={btn}>
               <ChevronRight className="size-5" />
@@ -172,7 +180,7 @@ export function SlideViewer({ series, deck }: { series: SlideSeries; deck: Slide
                 rel="noopener noreferrer"
                 aria-label="Open this slide in the PDF"
                 title="Open in the PDF"
-                className={btn}
+                className={`${btn} max-sm:hidden`}
               >
                 <ExternalLink className="size-[1.05rem]" />
               </a>
