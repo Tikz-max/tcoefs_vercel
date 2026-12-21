@@ -445,33 +445,78 @@ body {
   box-shadow: none !important;
 }
 
-/* Frosted glass for the header bar and its menu sheets. Solid white where the
-   browser cannot blur, or where someone has asked for less transparency. */
+/* Header bar: solid white at the top of the page; once the page scrolls under
+   it, a faint frosted white. Solid wherever the browser cannot blur or someone
+   has asked for less transparency. */
 .glass-bar {
   background-color: #fff;
 }
-.glass-sheet {
-  background-color: #fff;
-  box-shadow:
-    0 0 0 1px rgb(12 31 22 / 0.08),
-    0 30px 60px -24px rgb(12 31 22 / 0.4);
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-bar.is-scrolled {
+    background-color: rgb(255 255 255 / 0.88);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+  }
+}
+
+/* The page behind an open menu: dimmed, and softly blurred where supported. */
+.nav-scrim {
+  background-color: rgb(12 31 22 / 0.42);
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-bar {
-    background-color: rgb(255 255 255 / 0.78);
-    -webkit-backdrop-filter: blur(18px) saturate(1.6);
-    backdrop-filter: blur(18px) saturate(1.6);
+  .nav-scrim {
+    background-color: rgb(12 31 22 / 0.3);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
   }
-  .glass-sheet {
-    background-color: rgb(255 255 255 / 0.82);
-    -webkit-backdrop-filter: blur(28px) saturate(1.7);
-    backdrop-filter: blur(28px) saturate(1.7);
+}
+
+/* The menu panel unrolls from the bar; its contents follow a beat later. */
+.nav-panel {
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 160ms cubic-bezier(0.4, 0, 1, 1),
+    visibility 0s linear 160ms;
+}
+.nav-panel.is-open {
+  visibility: visible;
+  clip-path: inset(0 0 -60px 0);
+  transition:
+    clip-path 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s;
+}
+.nav-panel .nav-panel-inner {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+.nav-panel.is-open .nav-panel-inner {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 260ms ease 90ms,
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1) 90ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel,
+  .nav-panel.is-open,
+  .nav-panel .nav-panel-inner,
+  .nav-panel.is-open .nav-panel-inner {
+    transition: none;
+    transform: none;
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .glass-bar,
-  .glass-sheet {
+  .glass-bar.is-scrolled {
     background-color: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .nav-scrim {
+    background-color: rgb(12 31 22 / 0.42);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
