@@ -78,7 +78,7 @@ export const TRACKS: Track[] = [
       {
         slug: "sheep-goat-disease-parasites",
         title: "Disease surveillance, biosecurity and parasite control",
-        format: "Live webinar",
+        format: "Webinar",
         event: "uslge-disease-parasite-training-2026",
         by: "U.S. Livestock Genetics Export (USLGE)",
       },

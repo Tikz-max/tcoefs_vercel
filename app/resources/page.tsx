@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDownToLine,
+  ArrowRight,
   BookOpen,
   Building2,
   ClipboardList,
@@ -23,6 +24,7 @@ import { Reveal } from "@/components/site/motion";
 import { getResources } from "@/lib/services/admin";
 import { getResourcePublicUrl } from "@/lib/r2/resources";
 import type { Resource } from "@/lib/types/database";
+import { SLIDE_SERIES, slideSrc, totalSlides } from "@/lib/content/training-slides";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -253,6 +255,50 @@ export default function ResourcesPage() {
             </dl>
           )}
         </PageHero>
+
+        {/* Training slides (files on the site, not in the library database) */}
+        <section className="bg-white pb-4 pt-12 sm:pt-16">
+          <div className="shell">
+            <p className="eyebrow text-pine">New · Training slides</p>
+            <ul className="mt-5 grid gap-6">
+              {SLIDE_SERIES.map((s) => (
+                <li key={s.slug}>
+                  <a
+                    href={`/resources/${s.slug}`}
+                    className="group grid overflow-hidden rounded-[8px] bg-forest text-white lg:grid-cols-12"
+                  >
+                    <span className="relative grid grid-cols-3 gap-px bg-forest lg:col-span-6">
+                      {s.decks.map((d) => (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          key={d.id}
+                          src={slideSrc(s, d, d.cover)}
+                          alt=""
+                          width={1280}
+                          height={720}
+                          loading="lazy"
+                          className="aspect-[4/5] size-full object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100 lg:aspect-auto lg:min-h-[16rem]"
+                        />
+                      ))}
+                    </span>
+                    <span className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-6">
+                      <span className="eyebrow text-lime">USLGE and RSG · {s.decks.length} parts · {totalSlides(s)} slides</span>
+                      <span className="display display-md mt-3 block text-white">{s.title}</span>
+                      <span className="mt-3 block text-[0.9375rem] leading-relaxed text-white/75">
+                        Reproduction and artificial insemination, breed selection, nutrition and grazing, ram and buck
+                        management, disease, biosecurity and parasite control. View every slide here or download the PDFs.
+                      </span>
+                      <span className="mt-6 inline-flex items-center gap-2 font-semibold text-lime">
+                        View the slides
+                        <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* Categories */}
         <Section>

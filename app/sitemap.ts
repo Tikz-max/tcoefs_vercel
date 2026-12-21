@@ -24,6 +24,7 @@ const routes = [
   "/partnerships",
   "/news/newsletters-events",
   "/resources",
+  "/resources/uslge-africa-2026",
   "/gallery",
   "/events",
   "/videos",

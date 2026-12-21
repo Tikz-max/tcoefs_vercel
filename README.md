@@ -54,6 +54,10 @@ and respect the visitor's reduced-motion setting.
   the homepage slider. Until events are imported, the built-in list in
   `lib/content/events.ts` is used.
 - **Newsletters, resources:** their admin tabs.
+- **Training slides from partners** (e.g. `/resources/uslge-africa-2026`): put
+  the PDF and its slides as WebP images in `public/resources/<series>/` and
+  describe the decks and sessions in `lib/content/training-slides.ts`. The
+  series page, viewer, and the links from each event and lesson follow from it.
 - **Spotlight and news tiles:** Admin > Spotlight & News.
 - **Newsletter subscribers:** Admin > Subscribers.
 - **Videos and anything else:** edit
