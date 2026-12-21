@@ -5,7 +5,7 @@ export const metadata: Metadata = pageMeta({
   path: "/resources",
   title: "Resources and Downloads",
   description:
-    "Reports, guides, training materials and documents from the TETFund Centre of Excellence in Food Security, University of Jos, free to download.",
+    "Training materials, slide decks, manuals and newsletters from the TETFund Centre of Excellence in Food Security, University of Jos, free to view and download.",
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {

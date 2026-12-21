@@ -107,7 +107,7 @@ export default function AdminDashboard() {
   );
   const [resourceForm, setResourceForm] = useState({
     title: "",
-    category: "Publications",
+    category: "Training Materials",
     description: "",
     year: new Date().getFullYear().toString(),
     is_featured: false,
@@ -448,7 +448,7 @@ export default function AdminDashboard() {
         setSelectedResourceFile(null);
         setResourceForm({
           title: "",
-          category: "Publications",
+          category: "Training Materials",
           description: "",
           year: new Date().getFullYear().toString(),
           is_featured: false,
@@ -1056,10 +1056,9 @@ export default function AdminDashboard() {
                             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#316840] focus:border-transparent text-sm"
                           >
                             {[
-                              "Publications",
-                              "Policy Briefs",
-                              "Technical & Activity Reports",
                               "Training Materials",
+                              "Technical & Activity Reports",
+                              "Policy Briefs",
                               "Institutional Documents",
                               "Media & Gallery",
                             ].map((c) => (
@@ -1068,6 +1067,9 @@ export default function AdminDashboard() {
                               </option>
                             ))}
                           </select>
+                          <p className="mt-1.5 text-xs text-gray-500">
+                            Research papers go in the Publications tab, so they appear in the research repository.
+                          </p>
                         </div>
                         <div>
                           <label className="block text-sm font-medium text-gray-700 mb-2">

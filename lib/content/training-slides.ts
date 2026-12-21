@@ -33,6 +33,8 @@ export type SlideDeck = {
   sizeMb: number;
   slides: number;
   cover: number;
+  /** Slide for tall picture tiles, and which side of it to keep, when the cover crops badly. */
+  tile?: { slide: number; position?: string };
   summary: string;
   sessions: SlideSession[];
 };
@@ -66,6 +68,7 @@ export const USLGE_AFRICA_2026: SlideSeries = {
       sizeMb: 9.1,
       slides: 105,
       cover: 30,
+      tile: { slide: 68, position: "left center" },
       summary:
         "Sessions 1 to 6: the reproductive anatomy of ewes, does, rams and bucks, artificial insemination and its protocols, laparoscopic insemination and the Splash technique, the phases of production, ram and buck management, and U.S. breeds to consider for Nigeria.",
       sessions: [
