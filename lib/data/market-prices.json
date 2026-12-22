@@ -1,0 +1,986 @@
+[
+ {
+  "name": "Local rice",
+  "unit": "1 kg",
+  "group": "Staples",
+  "now": 1905,
+  "before": 2095,
+  "change": -9.1,
+  "zones": [
+   2031,
+   1657,
+   1895,
+   2032,
+   1836,
+   1983
+  ],
+  "high": [
+   "Ekiti",
+   2190
+  ],
+  "low": [
+   "Bauchi",
+   1571
+  ]
+ },
+ {
+  "name": "Imported rice",
+  "unit": "1 kg",
+  "group": "Staples",
+  "now": 2246,
+  "before": 2605,
+  "change": -13.8,
+  "zones": [
+   2520,
+   2035,
+   2142,
+   2262,
+   2264,
+   2225
+  ],
+  "high": [
+   "FCT Abuja",
+   2721
+  ],
+  "low": [
+   "Yobe",
+   1831
+  ]
+ },
+ {
+  "name": "Broken local rice",
+  "unit": "1 kg",
+  "group": "Staples",
+  "now": 2208,
+  "before": 2577,
+  "change": -14.3,
+  "zones": [
+   2289,
+   1670,
+   1799,
+   1988,
+   2919,
+   2601
+  ],
+  "high": [
+   "Delta",
+   3251
+  ],
+  "low": [
+   "Adamawa",
+   1350
+  ]
+ },
+ {
+  "name": "White garri",
+  "unit": "1 kg",
+  "group": "Staples",
+  "now": 813,
+  "before": 1342,
+  "change": -39.4,
+  "zones": [
+   676,
+   739,
+   798,
+   947,
+   944,
+   823
+  ],
+  "high": [
+   "Abia",
+   1076
+  ],
+  "low": [
+   "Plateau",
+   521
+  ]
+ },
+ {
+  "name": "Yellow garri",
+  "unit": "1 kg",
+  "group": "Staples",
+  "now": 865,
+  "before": 1438,
+  "change": -39.8,
+  "zones": [
+   813,
+   749,
+   808,
+   999,
+   904,
+   960
+  ],
+  "high": [
+   "Abia",
+   1143
+  ],
+  "low": [
+   "Taraba",
+   525
+  ]
+ },
+ {
+  "name": "White maize",
+  "unit": "1 kg",
+  "group": "Staples",
+  "now": 816,
+  "before": 1217,
+  "change": -32.9,
+  "zones": [
+   704,
+   507,
+   896,
+   943,
+   1067,
+   805
+  ],
+  "high": [
+   "Bayelsa",
+   1223
+  ],
+  "low": [
+   "Adamawa",
+   400
+  ]
+ },
+ {
+  "name": "Yam",
+  "unit": "1 kg",
+  "group": "Staples",
+  "now": 2347,
+  "before": 2375,
+  "change": -1.2,
+  "zones": [
+   2120,
+   2173,
+   2234,
+   2541,
+   2632,
+   2472
+  ],
+  "high": [
+   "Delta",
+   2750
+  ],
+  "low": [
+   "Jigawa",
+   1989
+  ]
+ },
+ {
+  "name": "Sweet potatoes",
+  "unit": "1 kg",
+  "group": "Staples",
+  "now": 862,
+  "before": 1045,
+  "change": -17.5,
+  "zones": [
+   695,
+   829,
+   734,
+   937,
+   1302,
+   739
+  ],
+  "high": [
+   "Delta",
+   1471
+  ],
+  "low": [
+   "Plateau",
+   480
+  ]
+ },
+ {
+  "name": "Irish potatoes",
+  "unit": "1 kg",
+  "group": "Staples",
+  "now": 2104,
+  "before": 2081,
+  "change": 1.1,
+  "zones": [
+   1762,
+   1807,
+   1441,
+   2548,
+   2755,
+   2553
+  ],
+  "high": [
+   "Bayelsa",
+   2997
+  ],
+  "low": [
+   "Kano",
+   1290
+  ]
+ },
+ {
+  "name": "Sliced bread",
+  "unit": "450 g",
+  "group": "Staples",
+  "now": 1687,
+  "before": 1658,
+  "change": 1.8,
+  "zones": [
+   1727,
+   1486,
+   1774,
+   1659,
+   1707,
+   1745
+  ],
+  "high": [
+   "Adamawa",
+   1970
+  ],
+  "low": [
+   "Yobe",
+   1027
+  ]
+ },
+ {
+  "name": "Unsliced bread",
+  "unit": "450 g",
+  "group": "Staples",
+  "now": 1609,
+  "before": 1556,
+  "change": 3.4,
+  "zones": [
+   1632,
+   1497,
+   1772,
+   1644,
+   1675,
+   1410
+  ],
+  "high": [
+   "Ebonyi",
+   1970
+  ],
+  "low": [
+   "Ekiti",
+   1065
+  ]
+ },
+ {
+  "name": "Semovita",
+  "unit": "1 kg pack",
+  "group": "Staples",
+  "now": 2167,
+  "before": 2294,
+  "change": -5.5,
+  "zones": [
+   2140,
+   2355,
+   1969,
+   2214,
+   2506,
+   1861
+  ],
+  "high": [
+   "Adamawa",
+   2860
+  ],
+  "low": [
+   "Lagos",
+   1777
+  ]
+ },
+ {
+  "name": "Wheat flour",
+  "unit": "2 kg pack",
+  "group": "Staples",
+  "now": 3673,
+  "before": 4186,
+  "change": -12.2,
+  "zones": [
+   3989,
+   3463,
+   3592,
+   3578,
+   3747,
+   3614
+  ],
+  "high": [
+   "Kwara",
+   4663
+  ],
+  "low": [
+   "Yobe",
+   3090
+  ]
+ },
+ {
+  "name": "Brown beans",
+  "unit": "1 kg",
+  "group": "Beans, eggs and milk",
+  "now": 1345,
+  "before": 2385,
+  "change": -43.6,
+  "zones": [
+   1249,
+   876,
+   897,
+   1625,
+   1769,
+   1791
+  ],
+  "high": [
+   "Oyo",
+   1942
+  ],
+  "low": [
+   "Taraba",
+   760
+  ]
+ },
+ {
+  "name": "White beans",
+  "unit": "1 kg",
+  "group": "Beans, eggs and milk",
+  "now": 1297,
+  "before": 2041,
+  "change": -36.4,
+  "zones": [
+   1226,
+   836,
+   877,
+   1616,
+   1741,
+   1621
+  ],
+  "high": [
+   "Bayelsa",
+   1805
+  ],
+  "low": [
+   "Taraba",
+   760
+  ]
+ },
+ {
+  "name": "Roasted groundnuts",
+  "unit": "75 cl bottle",
+  "group": "Beans, eggs and milk",
+  "now": 2600,
+  "before": 2606,
+  "change": -0.2,
+  "zones": [
+   2389,
+   2705,
+   2707,
+   2499,
+   2595,
+   2707
+  ],
+  "high": [
+   "Taraba",
+   3300
+  ],
+  "low": [
+   "Bauchi",
+   2200
+  ]
+ },
+ {
+  "name": "Eggs",
+  "unit": "crate of 30",
+  "group": "Beans, eggs and milk",
+  "now": 6149,
+  "before": 6264,
+  "change": -1.8,
+  "zones": [
+   5990,
+   6388,
+   5932,
+   6550,
+   6124,
+   6041
+  ],
+  "high": [
+   "Taraba",
+   7020
+  ],
+  "low": [
+   "Niger",
+   5638
+  ]
+ },
+ {
+  "name": "Evaporated milk, Peak",
+  "unit": "150 g tin",
+  "group": "Beans, eggs and milk",
+  "now": 1058,
+  "before": 1012,
+  "change": 4.6,
+  "zones": [
+   1055,
+   1127,
+   934,
+   1050,
+   1135,
+   1067
+  ],
+  "high": [
+   "Gombe",
+   1430
+  ],
+  "low": [
+   "Taraba",
+   870
+  ]
+ },
+ {
+  "name": "Evaporated milk, Three Crowns",
+  "unit": "160 g tin",
+  "group": "Beans, eggs and milk",
+  "now": 938,
+  "before": 906,
+  "change": 3.5,
+  "zones": [
+   871,
+   1043,
+   908,
+   910,
+   994,
+   914
+  ],
+  "high": [
+   "Gombe",
+   1291
+  ],
+  "low": [
+   "Ekiti",
+   807
+  ]
+ },
+ {
+  "name": "Boneless beef",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 7171,
+  "before": 6663,
+  "change": 7.6,
+  "zones": [
+   6999,
+   7554,
+   6186,
+   8421,
+   7718,
+   6551
+  ],
+  "high": [
+   "Anambra",
+   8857
+  ],
+  "low": [
+   "Sokoto",
+   5834
+  ]
+ },
+ {
+  "name": "Goat meat, bone in",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 6924,
+  "before": 6711,
+  "change": 3.2,
+  "zones": [
+   5722,
+   6867,
+   6379,
+   8599,
+   7319,
+   7229
+  ],
+  "high": [
+   "Imo",
+   8802
+  ],
+  "low": [
+   "Kogi",
+   4037
+  ]
+ },
+ {
+  "name": "Frozen chicken",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 6013,
+  "before": 5809,
+  "change": 3.5,
+  "zones": [
+   6309,
+   5022,
+   5333,
+   8238,
+   5813,
+   5796
+  ],
+  "high": [
+   "Enugu",
+   9127
+  ],
+  "low": [
+   "Taraba",
+   4510
+  ]
+ },
+ {
+  "name": "Chicken wings",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 5038,
+  "before": 4832,
+  "change": 4.3,
+  "zones": [
+   5270,
+   4133,
+   4353,
+   5597,
+   5462,
+   5580
+  ],
+  "high": [
+   "Ondo",
+   6446
+  ],
+  "low": [
+   "Adamawa",
+   3454
+  ]
+ },
+ {
+  "name": "Chicken feet",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 4006,
+  "before": 3506,
+  "change": 14.3,
+  "zones": [
+   4403,
+   3724,
+   2805,
+   3966,
+   4320,
+   4946
+  ],
+  "high": [
+   "Osun",
+   5508
+  ],
+  "low": [
+   "Jigawa",
+   2523
+  ]
+ },
+ {
+  "name": "Fresh catfish",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 6119,
+  "before": 5613,
+  "change": 9.0,
+  "zones": [
+   6770,
+   6542,
+   4942,
+   6969,
+   5942,
+   5778
+  ],
+  "high": [
+   "Plateau",
+   8324
+  ],
+  "low": [
+   "Zamfara",
+   3870
+  ]
+ },
+ {
+  "name": "Fresh tilapia (epiya)",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 5895,
+  "before": 5558,
+  "change": 6.1,
+  "zones": [
+   6643,
+   5939,
+   4707,
+   6319,
+   5832,
+   6074
+  ],
+  "high": [
+   "Benue",
+   8378
+  ],
+  "low": [
+   "Sokoto",
+   3812
+  ]
+ },
+ {
+  "name": "Frozen titus",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 7739,
+  "before": 6077,
+  "change": 27.4,
+  "zones": [
+   8112,
+   7409,
+   7992,
+   7750,
+   7655,
+   7416
+  ],
+  "high": [
+   "Kwara",
+   9000
+  ],
+  "low": [
+   "Adamawa",
+   7000
+  ]
+ },
+ {
+  "name": "Frozen mackerel",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 5835,
+  "before": 5466,
+  "change": 6.7,
+  "zones": [
+   7642,
+   5812,
+   4565,
+   6199,
+   5480,
+   5282
+  ],
+  "high": [
+   "Plateau",
+   9109
+  ],
+  "low": [
+   "Zamfara",
+   3830
+  ]
+ },
+ {
+  "name": "Smoked mackerel",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 6321,
+  "before": 6065,
+  "change": 4.2,
+  "zones": [
+   6334,
+   6695,
+   4825,
+   7416,
+   6768,
+   6319
+  ],
+  "high": [
+   "Taraba",
+   8750
+  ],
+  "low": [
+   "Kebbi",
+   3775
+  ]
+ },
+ {
+  "name": "Dried bonga fish",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 7369,
+  "before": 6703,
+  "change": 9.9,
+  "zones": [
+   7816,
+   7751,
+   6001,
+   9550,
+   6712,
+   6902
+  ],
+  "high": [
+   "Enugu",
+   10282
+  ],
+  "low": [
+   "Ogun",
+   5312
+  ]
+ },
+ {
+  "name": "White crayfish",
+  "unit": "1 kg",
+  "group": "Meat and fish",
+  "now": 8972,
+  "before": 8047,
+  "change": 11.5,
+  "zones": [
+   9030,
+   9012,
+   9247,
+   9306,
+   7447,
+   9787
+  ],
+  "high": [
+   "FCT Abuja",
+   10051
+  ],
+  "low": [
+   "Bayelsa",
+   6609
+  ]
+ },
+ {
+  "name": "Tomatoes",
+  "unit": "1 kg",
+  "group": "Fruit and vegetables",
+  "now": 1561,
+  "before": 1393,
+  "change": 12.1,
+  "zones": [
+   1451,
+   1450,
+   1182,
+   1838,
+   1822,
+   1747
+  ],
+  "high": [
+   "Lagos",
+   1975
+  ],
+  "low": [
+   "Ekiti",
+   1017
+  ]
+ },
+ {
+  "name": "Onions",
+  "unit": "1 kg",
+  "group": "Fruit and vegetables",
+  "now": 1180,
+  "before": 1607,
+  "change": -26.6,
+  "zones": [
+   931,
+   1125,
+   1015,
+   1756,
+   1274,
+   1144
+  ],
+  "high": [
+   "Abia",
+   2199
+  ],
+  "low": [
+   "Nasarawa",
+   850
+  ]
+ },
+ {
+  "name": "Carrots",
+  "unit": "1 kg",
+  "group": "Fruit and vegetables",
+  "now": 2080,
+  "before": 1912,
+  "change": 8.8,
+  "zones": [
+   1751,
+   1602,
+   1820,
+   2487,
+   2612,
+   2377
+  ],
+  "high": [
+   "Delta",
+   2780
+  ],
+  "low": [
+   "Borno",
+   1101
+  ]
+ },
+ {
+  "name": "Ginger",
+  "unit": "1 kg",
+  "group": "Fruit and vegetables",
+  "now": 5907,
+  "before": 5506,
+  "change": 7.3,
+  "zones": [
+   5685,
+   4495,
+   5540,
+   6566,
+   6393,
+   6970
+  ],
+  "high": [
+   "Bayelsa",
+   8000
+  ],
+  "low": [
+   "Borno",
+   3451
+  ]
+ },
+ {
+  "name": "Ripe plantain",
+  "unit": "1 kg",
+  "group": "Fruit and vegetables",
+  "now": 2210,
+  "before": 2080,
+  "change": 6.3,
+  "zones": [
+   2385,
+   2016,
+   1974,
+   2284,
+   2310,
+   2314
+  ],
+  "high": [
+   "Plateau",
+   2820
+  ],
+  "low": [
+   "Adamawa",
+   1680
+  ]
+ },
+ {
+  "name": "Unripe plantain",
+  "unit": "1 kg",
+  "group": "Fruit and vegetables",
+  "now": 2257,
+  "before": 2308,
+  "change": -2.2,
+  "zones": [
+   2562,
+   2014,
+   1979,
+   2309,
+   2355,
+   2328
+  ],
+  "high": [
+   "Plateau",
+   2980
+  ],
+  "low": [
+   "Gombe",
+   1661
+  ]
+ },
+ {
+  "name": "Watermelon",
+  "unit": "one, medium",
+  "group": "Fruit and vegetables",
+  "now": 2086,
+  "before": 2078,
+  "change": 0.3,
+  "zones": [
+   1920,
+   1735,
+   1611,
+   2515,
+   2463,
+   2449
+  ],
+  "high": [
+   "Enugu",
+   2696
+  ],
+  "low": [
+   "Borno",
+   1401
+  ]
+ },
+ {
+  "name": "Palm oil",
+  "unit": "75 cl",
+  "group": "Oils",
+  "now": 2397,
+  "before": 2475,
+  "change": -3.2,
+  "zones": [
+   2457,
+   2288,
+   2416,
+   2241,
+   2365,
+   2572
+  ],
+  "high": [
+   "Ekiti",
+   2812
+  ],
+  "low": [
+   "Abia",
+   2026
+  ]
+ },
+ {
+  "name": "Groundnut oil",
+  "unit": "75 cl",
+  "group": "Oils",
+  "now": 3113,
+  "before": 3215,
+  "change": -3.2,
+  "zones": [
+   3018,
+   2905,
+   3204,
+   2569,
+   3691,
+   3201
+  ],
+  "high": [
+   "Delta",
+   4251
+  ],
+  "low": [
+   "Adamawa",
+   2200
+  ]
+ },
+ {
+  "name": "Vegetable oil",
+  "unit": "75 cl",
+  "group": "Oils",
+  "now": 3263,
+  "before": 3347,
+  "change": -2.5,
+  "zones": [
+   3151,
+   3211,
+   2768,
+   3925,
+   3706,
+   3030
+  ],
+  "high": [
+   "Abia",
+   4151
+  ],
+  "low": [
+   "Zamfara",
+   2573
+  ]
+ }
+]

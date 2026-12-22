@@ -10,8 +10,9 @@ import { StateTools } from "@/components/data/state-tools";
 import { Hundred } from "@/components/data/hundred";
 import { PriceTracker } from "@/components/data/price-tracker";
 import { DietCost } from "@/components/data/diet-cost";
+import { MarketPrices } from "@/components/data/market-prices";
 import { HungerNow } from "@/components/data/hunger-now";
-import { BOUNDARIES, HUNGER_TREND_HREF, SOURCES, STATES, STATE_LAYERS } from "@/lib/data/nigeria-states";
+import { BOUNDARIES, HUNGER_TREND_HREF, MARKET_HREF, NATIONAL_FOOD_INFLATION, SOURCES, STATES, STATE_LAYERS } from "@/lib/data/nigeria-states";
 import Link from "next/link";
 import { formatValue, getDietCost, getFoodSecurity, latest, longDate } from "@/lib/data/food-security";
 import { getFoodPrices } from "@/lib/data/food-prices";
@@ -81,7 +82,9 @@ export default async function DataPage() {
     { name: "Cadre Harmonisé, CILSS/AGRHYMET", gives: "People in food crisis in 26 states and the FCT, now and projected", latest: layerYear("hunger-crisis"), page: SOURCES.ch.href, api: HUNGER_TREND_HREF, apiName: "Data files" },
     { name: "Nigeria Demographic and Health Survey", gives: "Stunting, wasting and underweight in each state, with 2018 for comparison", latest: layerYear("stunting"), page: SOURCES.ndhs.href, api: "https://api.dhsprogram.com/" },
     { name: "Global Multidimensional Poverty Index, OPHI and UNDP", gives: "Poverty in each state", latest: layerYear("mpi"), page: SOURCES.mpi.href },
-    { name: "National Bureau of Statistics", gives: "Food inflation in each state", latest: layerYear("food-inflation"), page: SOURCES.nbs.href },
+    { name: "National Bureau of Statistics, inflation", gives: "Food inflation in each state", latest: layerYear("food-inflation"), page: SOURCES.nbs.href },
+    { name: "National Bureau of Statistics, healthy diet", gives: "What a healthy diet costs in each state", latest: layerYear("diet-cost"), page: SOURCES.diet.href },
+    { name: "National Bureau of Statistics, food prices", gives: "Market prices of 41 foods in each zone", latest: "May 2026", page: MARKET_HREF },
     { name: "UNFPA and National Population Commission", gives: "Population and children under five in each state", latest: layerYear("population"), page: SOURCES.pop.href },
     { name: "This page's state table", gives: "All the state measures in one file, free to reuse with credit to the sources", latest: "", page: `${SITE_URL}/data#states`, api: STATES_CSV_PATH, apiName: "CSV" },
   ];
@@ -201,11 +204,12 @@ export default async function DataPage() {
             eyebrow="Food prices"
             index="04"
             title="What food *costs now.*"
-            lede="World prices month by month, and what a healthy diet costs a household in Nigeria."
+            lede={`Food prices in Nigeria rose ${NATIONAL_FOOD_INFLATION.rate}% in the year to ${NATIONAL_FOOD_INFLATION.month}. See what foods sell for, what a healthy diet costs, and how world prices are moving.`}
           />
           <div className="mt-10 space-y-6">
-            <PriceTracker rows={prices.rows} />
+            <MarketPrices />
             {diet.points.length > 0 && <DietCost points={diet.points} cannot={latest(indicators.find((i) => i.id === "CoHD_headcount")?.series.NGA)} />}
+            <PriceTracker rows={prices.rows} />
           </div>
         </Section>
 

@@ -4,13 +4,13 @@
 
 export type Zone = "North Central" | "North East" | "North West" | "South East" | "South South" | "South West";
 export type NgState = { iso: string; name: string; slug: string; zone: Zone; capital: string };
-export type SourceKey = "ch" | "ndhs" | "mpi" | "nbs" | "pop";
+export type SourceKey = "ch" | "ndhs" | "mpi" | "nbs" | "diet" | "pop";
 export type StateLayer = {
   id: string;
   short: string;
   title: string;
-  unit: "%" | "people";
-  format: "pct" | "count";
+  unit: "%" | "people" | "naira a day";
+  format: "pct" | "count" | "naira";
   year: string;
   source: SourceKey;
   /** Which end of the scale is the worse one, for ranking words. */
@@ -777,11 +777,50 @@ export const STATE_LAYERS: StateLayer[] = [
     "title": "Food inflation, year on year",
     "unit": "%",
     "format": "pct",
-    "year": "October 2026",
+    "year": "November 2026",
     "source": "nbs",
     "worse": "high",
-    "what": "Change in food prices over the twelve months to October 2026. NBS notes that state rates rest on different price weights, so compare them with care.",
+    "what": "Change in food prices over twelve months. NBS notes that state rates rest on different price weights, so compare them with care.",
     "v": {
+      "NG-AB": 21.55,
+      "NG-AD": 28.72,
+      "NG-AK": 17.37,
+      "NG-AN": 26.52,
+      "NG-BA": 10.43,
+      "NG-BY": 17.38,
+      "NG-BE": 22.69,
+      "NG-BO": 20.28,
+      "NG-CR": 12.76,
+      "NG-DE": 14.33,
+      "NG-EB": 27.01,
+      "NG-ED": 13.57,
+      "NG-EK": 22.62,
+      "NG-EN": 23.54,
+      "NG-FC": 22.67,
+      "NG-GO": 17.87,
+      "NG-IM": 26.68,
+      "NG-JI": 8.91,
+      "NG-KD": 18.96,
+      "NG-KN": 9.15,
+      "NG-KT": 15.34,
+      "NG-KE": 13.31,
+      "NG-KO": 18.57,
+      "NG-KW": 23.92,
+      "NG-LA": 22.27,
+      "NG-NA": 19.56,
+      "NG-NI": 18.25,
+      "NG-OG": 14.73,
+      "NG-ON": 17.05,
+      "NG-OS": 14.96,
+      "NG-OY": 20.05,
+      "NG-PL": 21.97,
+      "NG-RI": 14.83,
+      "NG-SO": 10.53,
+      "NG-TA": 21.4,
+      "NG-YO": 21.53,
+      "NG-ZA": 19.86
+    },
+    "prev": { "year": "October 2026", "v": {
       "NG-AB": 24.22,
       "NG-FC": 15.7,
       "NG-AD": 16.44,
@@ -819,6 +858,56 @@ export const STATE_LAYERS: StateLayer[] = [
       "NG-TA": 8.93,
       "NG-YO": 22.26,
       "NG-ZA": 22.88
+    } }
+  },
+  {
+    "id": "diet-cost",
+    "short": "Healthy diet cost",
+    "title": "Cost of a healthy diet",
+    "unit": "naira a day",
+    "format": "naira",
+    "year": "April 2026",
+    "source": "diet",
+    "worse": "high",
+    "what": "The least an adult can spend in a day on local foods that together make a healthy diet, averaged over town and country markets.",
+    "v": {
+      "NG-AB": 1894.67,
+      "NG-AD": 1142.67,
+      "NG-AK": 1313.96,
+      "NG-AN": 1698.05,
+      "NG-BA": 1548.07,
+      "NG-BY": 1909.35,
+      "NG-BE": 1610.36,
+      "NG-BO": 1383.03,
+      "NG-CR": 1665.45,
+      "NG-DE": 1671.68,
+      "NG-EB": 1784.43,
+      "NG-ED": 1613.81,
+      "NG-EK": 2035.55,
+      "NG-EN": 1754.87,
+      "NG-FC": 1277.71,
+      "NG-GO": 1437.88,
+      "NG-IM": 2017.77,
+      "NG-JI": 1411.78,
+      "NG-KD": 1538.61,
+      "NG-KN": 1501.44,
+      "NG-KT": 1417.9,
+      "NG-KE": 1507.07,
+      "NG-KO": 1524.64,
+      "NG-KW": 1692.7,
+      "NG-LA": 1862.58,
+      "NG-NA": 1370.78,
+      "NG-NI": 1433.51,
+      "NG-OG": 1656.02,
+      "NG-ON": 1703.38,
+      "NG-OS": 1761.58,
+      "NG-OY": 1500.81,
+      "NG-PL": 1470.92,
+      "NG-RI": 1625.6,
+      "NG-SO": 1594.56,
+      "NG-TA": 1420.19,
+      "NG-YO": 1558.79,
+      "NG-ZA": 1498.02
     }
   },
   {
@@ -943,9 +1032,15 @@ export const SOURCES: Record<SourceKey, { name: string; cite: string; href: stri
     licence: "Reused with attribution to OPHI and UNDP. Not the same measure as the NBS Nigeria MPI 2022.",
   },
   nbs: {
-    name: "CPI and Inflation Report, October 2026",
+    name: "CPI and Inflation Report, November 2026",
     cite: "National Bureau of Statistics (NBS), Nigeria.",
-    href: "https://nigerianstat.gov.ng",
+    href: "https://microdata.nigerianstat.gov.ng/index.php/catalog/154/related-materials",
+    licence: "Official statistics, cited to NBS.",
+  },
+  diet: {
+    name: "Cost of a Healthy Diet, April 2026",
+    cite: "National Bureau of Statistics (NBS), Nigeria.",
+    href: "https://microdata.nigerianstat.gov.ng/index.php/catalog/146/related-materials",
     licence: "Official statistics, cited to NBS.",
   },
   pop: {
@@ -980,6 +1075,7 @@ export function median(values: number[]) {
 }
 
 export function fmtState(layer: Pick<StateLayer, "format">, v: number) {
+  if (layer.format === "naira") return `₦${Math.round(v).toLocaleString("en-GB")}`;
   if (layer.format === "count") {
     if (v >= 1e6) return `${(v / 1e6).toFixed(1)} million`;
     return `${Math.round(v / 1000).toLocaleString("en-GB")} thousand`;
@@ -988,6 +1084,7 @@ export function fmtState(layer: Pick<StateLayer, "format">, v: number) {
 }
 
 export function fmtExact(layer: Pick<StateLayer, "format">, v: number) {
+  if (layer.format === "naira") return fmtState(layer, v);
   return layer.format === "count" ? Math.round(v).toLocaleString("en-GB") : `${v.toFixed(1)}%`;
 }
 
@@ -1005,3 +1102,10 @@ export const HUNGER_TREND: [year: number, people: number][] = [
   [2027, 33502404],
 ];
 export const HUNGER_TREND_HREF = "https://data.humdata.org/dataset/nigeria-acute-food-insecurity-country-data";
+
+/** NBS national average cost of a healthy diet, naira per adult per day, April 2026. */
+export const NATIONAL_DIET_COST = 1589.46;
+/** NBS national food inflation, year on year, November 2026. */
+export const NATIONAL_FOOD_INFLATION = { rate: 17.94, month: "November 2026" };
+/** NBS Selected Food Price Watch, the source of market-prices.json. */
+export const MARKET_HREF = "https://microdata.nigerianstat.gov.ng/index.php/catalog/162/related-materials";

@@ -149,6 +149,17 @@ export const GLOSSARY: GlossaryEntry[] = [
     related: ["cpi"],
   },
   {
+    id: "diet-cost",
+    term: "Cost of a healthy diet",
+    short:
+      "The least an adult can spend in a day on foods sold locally that together meet dietary guidelines for a healthy diet.",
+    more:
+      "It picks the cheapest foods in each food group, so it is a floor and not what people usually spend. Comparing it with incomes shows how many people cannot afford to eat well.",
+    source: "National Bureau of Statistics (NBS); FAO",
+    see: { href: "/data#prices", label: "What a healthy diet costs in each state" },
+    related: ["food-inflation"],
+  },
+  {
     id: "cpi",
     term: "Consumer Price Index (CPI)",
     short:

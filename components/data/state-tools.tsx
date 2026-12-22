@@ -8,6 +8,7 @@ import { HOME_STATE, STATES, STATE_LAYERS, ZONES, fmtState, type StateLayer, typ
 const A = "#1a5fa8";
 const B = "#c26b00";
 const RATES = STATE_LAYERS.filter((l) => l.format === "pct");
+const ASKED = STATE_LAYERS.filter((l) => l.format !== "count");
 const NAME = Object.fromEntries(STATES.map((s) => [s.iso, s.name]));
 const selectCls = "min-h-11 w-full rounded-[3px] border border-[#cfd5da] bg-white px-2.5 text-[0.9375rem] font-semibold";
 const lower = (l: StateLayer) => l.short.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
@@ -263,7 +264,7 @@ const any = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
 /** Two states far enough apart that survey error does not decide the answer. */
 function deal(used: Set<string>): Round {
   for (let i = 0; i < 500; i++) {
-    const layer = any(RATES);
+    const layer = any(ASKED);
     const a = any(STATES).iso;
     const b = any(STATES).iso;
     const key = [layer.id, ...[a, b].sort()].join();

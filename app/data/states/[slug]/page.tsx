@@ -62,7 +62,7 @@ export default async function StatePage({ params }: Props) {
   const st = stateBySlug(slug);
   if (!st) notFound();
 
-  const pct = STATE_LAYERS.filter((l) => l.format === "pct" && l.v[st.iso] != null);
+  const pct = STATE_LAYERS.filter((l) => l.format !== "count" && l.v[st.iso] != null);
   const stunt = layerById("stunting")!;
   const pop = layerById("population")!;
   const u5 = layerById("under5")!;
@@ -79,7 +79,7 @@ export default async function StatePage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: `Food security and nutrition indicators for ${full(st.name)}, Nigeria`,
-    description: `${hunger.v[st.iso] == null ? "" : "People in food crisis (Cadre Harmonisé, October 2026), "}${hunger.v[st.iso] == null ? "C" : "c"}hild stunting, wasting and underweight (NDHS 2023-24 and 2018), multidimensional poverty (global MPI, 2021), food inflation (NBS, October 2026) and population (2022 projection) for ${full(st.name)}, with its rank among Nigeria's 36 states and the FCT.`,
+    description: `${hunger.v[st.iso] == null ? "" : "People in food crisis (Cadre Harmonisé, October 2026), "}${hunger.v[st.iso] == null ? "C" : "c"}hild stunting, wasting and underweight (NDHS 2023-24 and 2018), multidimensional poverty (global MPI, 2021), food inflation (NBS, November 2026), the cost of a healthy diet (NBS, April 2026) and population (2022 projection) for ${full(st.name)}, with its rank among Nigeria's 36 states and the FCT.`,
     url,
     creator: { "@id": "https://www.tcoefs-unijos.org/#organization" },
     spatialCoverage: { "@type": "Place", name: `${full(st.name)}, Nigeria`, identifier: st.iso },

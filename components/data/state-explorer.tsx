@@ -261,7 +261,7 @@ export function StateExplorer() {
 
           {view === "table" && (
             <div className="max-h-[36rem] overflow-auto rounded-[3px] border border-[#dde1e4]">
-              <table className="w-full min-w-[54rem] border-collapse text-[0.8125rem]">
+              <table className="w-full min-w-[60rem] border-collapse text-[0.8125rem]">
                 <caption className="sr-only">Food security and nutrition figures for Nigeria&apos;s states. Select a column heading to sort.</caption>
                 <thead className="sticky top-0 z-[1] bg-[#f3f5f7]">
                   <tr>
@@ -286,7 +286,7 @@ export function StateExplorer() {
                       <td className="whitespace-nowrap px-2.5 py-1.5 text-[#4b535a]">{s.zone}</td>
                       {STATE_LAYERS.map((l) => (
                         <td key={l.id} className={`whitespace-nowrap px-2.5 py-1.5 text-right tabular-nums ${l.id === layer.id ? "font-semibold text-ink" : "text-[#4b535a]"}`}>
-                          {l.v[s.iso] != null ? (l.format === "count" ? fmtState(l, l.v[s.iso]) : l.v[s.iso].toFixed(1)) : "–"}
+                          {l.v[s.iso] != null ? (l.format !== "pct" ? fmtState(l, l.v[s.iso]) : l.v[s.iso].toFixed(1)) : "–"}
                         </td>
                       ))}
                     </tr>
