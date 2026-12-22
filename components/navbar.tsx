@@ -42,9 +42,9 @@ const isActive = (item: NavItem, pathname: string) =>
 
 /**
  * Desktop: the section names sit on the bar. A name with a menu opens a
- * full-width panel attached to the bar after 150ms of intent: a deep-green
- * column introduces the section, ruled lists hold its pages and a photograph
- * features one story. The page behind is dimmed and softly blurred. The open
+ * compact, frosted panel attached to the bar after 150ms of intent: a narrow
+ * column names the section, its pages sit in two or three columns and a small
+ * photograph features one story. The page behind is only lightly shaded. The open
  * or current section is marked by a bar along the bottom edge of the header.
  */
 function DesktopNav({ pathname }: { pathname: string }) {
@@ -124,52 +124,51 @@ function DesktopNav({ pathname }: { pathname: string }) {
         })}
       </nav>
 
-      {/* The page behind an open panel is dimmed and softly blurred. */}
+      {/* The page behind an open panel is only lightly shaded, so it stays in view. */}
       <div aria-hidden="true" className={`nav-scrim pointer-events-none absolute inset-x-0 top-full -z-10 h-[100dvh] transition-opacity duration-300 motion-reduce:transition-none ${open ? "opacity-100" : "opacity-0"}`} />
 
       <div
         id="nav-panel"
         inert={!open}
         onMouseEnter={() => open && clear()}
-        className={`nav-panel absolute inset-x-0 top-full overflow-hidden border-b border-line bg-white text-ink shadow-[0_24px_48px_-24px_rgb(12_31_22_/_0.45)] ${open ? "is-open" : ""}`}
+        className={`nav-panel nav-glass absolute inset-x-0 top-full border-b border-line text-ink shadow-[0_20px_40px_-30px_rgb(12_31_22_/_0.4)] ${open ? "is-open" : ""}`}
       >
         {panel && (
-          <div key={panel.label} className="nav-panel-inner shell grid grid-cols-12">
-            <div className="relative col-span-3 bg-forest py-10 pr-10 text-white before:absolute before:inset-y-0 before:right-full before:w-[100vw] before:bg-forest">
-              <p className="font-display text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.02em]">{panel.label}</p>
-              {panel.intro && <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/75">{panel.intro}</p>}
+          <div key={panel.label} className="nav-panel-inner shell grid grid-cols-12 gap-x-8 py-6">
+            <div className="col-span-2 border-r border-line pr-6">
+              <p className="font-display text-[1.125rem] font-semibold leading-tight text-forest">{panel.label}</p>
               {panel.href && (
                 <Link
                   href={panel.href}
-                  className="group/ov mt-8 inline-flex items-center gap-2 border-b border-lime/60 pb-1 text-[0.9375rem] font-semibold text-white transition-colors duration-150 hover:border-lime"
+                  className="group/ov mt-2.5 inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-pine hover:text-forest"
                 >
-                  {panel.label} overview
-                  <ArrowRight aria-hidden="true" className="size-4 text-lime transition-transform duration-200 group-hover/ov:translate-x-1 motion-reduce:transition-none" />
+                  Overview
+                  <ArrowRight aria-hidden="true" className="size-3.5 transition-transform duration-200 group-hover/ov:translate-x-0.5 motion-reduce:transition-none" />
                 </Link>
               )}
             </div>
 
             <ul
-              className={`grid content-start gap-x-10 py-8 pl-10 ${panel.feature ? "col-span-6 pr-10" : "col-span-9"} ${panel.children!.length > 3 ? (panel.feature ? "grid-cols-2" : "grid-cols-3") : "grid-cols-1"}`}
+              className={`-mx-3 grid content-start gap-x-2 gap-y-0.5 ${panel.feature ? "col-span-7" : "col-span-10"} ${panel.children!.length <= 4 ? (panel.feature ? "grid-cols-2" : "grid-cols-4") : "grid-cols-3"}`}
             >
               {panel.children!.map((child) => {
                 const here = !child.external && (pathname === child.href || pathname.startsWith(child.href + "/"));
                 const Icon = child.external ? ArrowUpRight : ArrowRight;
                 const inner = (
                   <>
-                    <span className={`flex items-center justify-between gap-3 text-[0.9375rem] font-semibold transition-colors duration-150 ${here ? "text-pine" : "text-ink group-hover:text-pine"}`}>
+                    <span className={`flex items-center gap-1.5 text-[0.9375rem] font-semibold leading-snug transition-colors duration-150 ${here ? "text-pine" : "text-ink group-hover:text-pine"}`}>
                       {child.label}
                       <Icon
                         aria-hidden="true"
-                        className="size-4 shrink-0 -translate-x-1 text-pine opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                        className="size-3.5 shrink-0 -translate-x-1 text-pine opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
                       />
                     </span>
-                    {child.description && <span className="mt-1 block text-[0.84375rem] leading-snug text-stone">{child.description}</span>}
+                    {child.description && <span className="mt-0.5 line-clamp-2 block text-[0.8125rem] leading-snug text-stone">{child.description}</span>}
                   </>
                 );
-                const cls = "group block border-t border-line py-4";
+                const cls = "group block rounded-[6px] px-3 py-2.5 transition-colors duration-150 hover:bg-forest/[0.05] focus-visible:bg-forest/[0.05]";
                 return (
-                  <li key={child.label}>
+                  <li key={child.label} className="min-w-0">
                     {child.external ? (
                       <a href={child.href} target="_blank" rel="noopener noreferrer" className={cls}>
                         {inner}
@@ -185,22 +184,19 @@ function DesktopNav({ pathname }: { pathname: string }) {
             </ul>
 
             {panel.feature && (
-              <Link href={panel.feature.href} className="group col-span-3 block border-l border-line py-8 pl-10">
-                <span className="relative block aspect-[4/3] overflow-hidden bg-mist">
-                  <Image
-                    src={panel.feature.image}
-                    alt={panel.feature.alt}
-                    fill
-                    sizes="320px"
-                    className="object-cover transition-transform duration-[700ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
-                  />
+              <Link href={panel.feature.href} className="group col-span-3 flex items-start gap-3.5 self-start border-l border-line pl-8">
+                <span className="relative block aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-[4px] bg-mist">
+                  <Image src={panel.feature.image} alt={panel.feature.alt} fill sizes="96px" className="object-cover" />
                 </span>
-                <span className="mt-4 block font-display text-[1rem] font-semibold leading-snug text-ink transition-colors duration-150 group-hover:text-pine">
-                  {panel.feature.title}
-                </span>
-                <span className="mt-2 inline-flex items-center gap-1.5 text-[0.84375rem] font-semibold text-pine">
-                  Read more
-                  <ArrowRight aria-hidden="true" className="size-3.5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
+                <span className="min-w-0">
+                  <span className="block text-[0.75rem] font-semibold text-stone">Featured</span>
+                  <span className="mt-1 block text-[0.9375rem] font-semibold leading-snug text-ink transition-colors duration-150 group-hover:text-pine">
+                    {panel.feature.title}
+                  </span>
+                  <span className="mt-1.5 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-pine">
+                    Read more
+                    <ArrowRight aria-hidden="true" className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                  </span>
                 </span>
               </Link>
             )}
