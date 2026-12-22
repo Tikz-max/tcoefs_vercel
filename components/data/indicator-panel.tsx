@@ -5,7 +5,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Check, Info, Link2, X } from "lucide-react";
 import { DataTable, Swatch, TimeChart, YearRange, makeFmt, type Series } from "@/components/data/charts";
 import { WorldMap } from "@/components/data/world-map";
-import { AREAS, anchor, clip, latest, longDate, wbDownload, wbUrl, type Indicator } from "@/lib/data/food-format";
+import { AREAS, anchor, clip, dbName, latest, longDate, wbDownload, wbUrl, type Indicator } from "@/lib/data/food-format";
 
 export function seriesOf(ind: Indicator): Series[] {
   return AREAS.filter((a) => ind.series[a.key]?.length).map((a) => ({ ...a, points: ind.series[a.key]! }));
@@ -19,7 +19,7 @@ function save(name: string, type: string, body: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-const credit = (ind: Indicator) => `${ind.name}. Source: ${ind.sourceOrg}, via World Bank World Development Indicators. License: CC BY-4.0.`;
+const credit = (ind: Indicator) => `${ind.name}. Source: ${ind.sourceOrg}, via World Bank ${dbName(ind)}. License: CC BY-4.0.`;
 
 function downloadCsv(ind: Indicator, series: Series[]) {
   const years = [...new Set(series.flatMap((s) => s.points.map((p) => p[0])))].sort((a, b) => a - b);
@@ -34,7 +34,7 @@ function downloadXml(ind: Indicator, series: Series[]) {
   save(
     `${ind.id}_Nigeria_SSA_World.xml`,
     "application/xml",
-    `<?xml version="1.0" encoding="UTF-8"?>\n<data indicator="${ind.id}" name="${esc(ind.name)}" source="${esc(ind.sourceOrg)}, via World Bank World Development Indicators" license="CC BY-4.0">\n${recs.join("\n")}\n</data>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<data indicator="${ind.id}" name="${esc(ind.name)}" source="${esc(ind.sourceOrg)}, via World Bank ${dbName(ind)}" license="CC BY-4.0">\n${recs.join("\n")}\n</data>\n`,
   );
 }
 
@@ -90,7 +90,7 @@ export function IndicatorPanel({ ind, heading = "h3" }: { ind: Indicator; headin
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
           <H className="text-[1.25rem] font-semibold leading-snug text-ink sm:text-[1.5rem]">{ind.name}</H>
-          <p className="mt-1 text-[0.8125rem] text-[#5c656d]">{ind.sourceOrg.replace(/ \(.*$/, "").replace(/,.*$/, "")} · World Development Indicators</p>
+          <p className="mt-1 text-[0.8125rem] text-[#5c656d]">{ind.sourceOrg.replace(/ \(.*$/, "").replace(/,.*$/, "")} · {dbName(ind)}</p>
         </div>
         <div className="flex shrink-0 gap-2">
           <button type="button" onClick={share} className={panelButton}>
@@ -193,7 +193,7 @@ export function IndicatorPanel({ ind, heading = "h3" }: { ind: Indicator; headin
         <p className="max-w-[44rem]">
           <span className="font-semibold text-ink">Source:</span> {ind.sourceOrg}, via World Bank{" "}
           <a href={wbUrl(ind.id)} target="_blank" rel="noopener noreferrer" className="text-[#1a5fa8] underline decoration-[#1a5fa8]/40 underline-offset-2 hover:decoration-[#1a5fa8]">
-            World Development Indicators
+            {dbName(ind)}
           </a>
           . <span className="font-semibold text-ink">License:</span>{" "}
           <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="text-[#1a5fa8] underline decoration-[#1a5fa8]/40 underline-offset-2 hover:decoration-[#1a5fa8]">
@@ -206,9 +206,11 @@ export function IndicatorPanel({ ind, heading = "h3" }: { ind: Indicator; headin
           <div className="mt-1 flex gap-4 font-semibold">
             <button type="button" onClick={() => downloadCsv(ind, all)} className="text-[#1a5fa8] hover:underline">CSV</button>
             <button type="button" onClick={() => downloadXml(ind, all)} className="text-[#1a5fa8] hover:underline">XML</button>
-            <a href={wbDownload(ind.id, "excel")} className="text-[#1a5fa8] hover:underline" title="Nigeria, full series, from the World Bank">
-              EXCEL
-            </a>
+            {!ind.db && (
+              <a href={wbDownload(ind.id, "excel")} className="text-[#1a5fa8] hover:underline" title="Nigeria, full series, from the World Bank">
+                EXCEL
+              </a>
+            )}
           </div>
         </div>
       </div>

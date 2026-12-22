@@ -4,7 +4,7 @@
 
 export type Zone = "North Central" | "North East" | "North West" | "South East" | "South South" | "South West";
 export type NgState = { iso: string; name: string; slug: string; zone: Zone; capital: string };
-export type SourceKey = "ndhs" | "mpi" | "nbs" | "pop";
+export type SourceKey = "ch" | "ndhs" | "mpi" | "nbs" | "pop";
 export type StateLayer = {
   id: string;
   short: string;
@@ -17,7 +17,10 @@ export type StateLayer = {
   worse: "high" | null;
   what: string;
   v: Record<string, number>;
+  /** An earlier survey of the same measure */
   prev?: { year: string; v: Record<string, number> };
+  /** A published projection of the same measure */
+  next?: { year: string; v: Record<string, number> };
 };
 
 export const ZONES: Zone[] = ["North Central", "North East", "North West", "South East", "South South", "South West"];
@@ -288,6 +291,144 @@ export const STATES: NgState[] = [
 ];
 
 export const STATE_LAYERS: StateLayer[] = [
+  {
+    "id": "hunger-crisis",
+    "short": "Hunger now",
+    "title": "People in food crisis",
+    "unit": "%",
+    "format": "pct",
+    "year": "October to December 2026",
+    "source": "ch",
+    "worse": "high",
+    "what": "Share of people in crisis or worse (phases 3 to 5 on the Cadre Harmonisé scale): they cannot meet their food needs without skipping meals or selling what they live by. Displaced people are included. The analysis covered 26 states and the FCT.",
+    "v": {
+      "NG-AB": 11.9,
+      "NG-AD": 15.7,
+      "NG-BA": 9.9,
+      "NG-BE": 12.4,
+      "NG-BO": 28.7,
+      "NG-CR": 7.1,
+      "NG-ED": 10.6,
+      "NG-EN": 7.0,
+      "NG-FC": 11.8,
+      "NG-GO": 12.3,
+      "NG-JI": 5.6,
+      "NG-KD": 17.2,
+      "NG-KE": 11.5,
+      "NG-KN": 12.1,
+      "NG-KO": 10.2,
+      "NG-KT": 16.9,
+      "NG-KW": 14.8,
+      "NG-LA": 8.4,
+      "NG-NA": 11.7,
+      "NG-NI": 13.0,
+      "NG-OG": 9.6,
+      "NG-PL": 12.6,
+      "NG-RI": 8.8,
+      "NG-SO": 19.7,
+      "NG-TA": 12.2,
+      "NG-YO": 21.7,
+      "NG-ZA": 19.0
+    },
+    "next": { "year": "June to August 2027", "v": {
+      "NG-AB": 14.9,
+      "NG-AD": 19.4,
+      "NG-BA": 12.2,
+      "NG-BE": 15.4,
+      "NG-BO": 35.8,
+      "NG-CR": 9.6,
+      "NG-ED": 12.5,
+      "NG-EN": 8.7,
+      "NG-FC": 13.8,
+      "NG-GO": 14.3,
+      "NG-JI": 7.5,
+      "NG-KD": 21.2,
+      "NG-KE": 14.9,
+      "NG-KN": 14.3,
+      "NG-KO": 12.8,
+      "NG-KT": 20.9,
+      "NG-KW": 17.9,
+      "NG-LA": 10.8,
+      "NG-NA": 14.7,
+      "NG-NI": 16.0,
+      "NG-OG": 12.6,
+      "NG-PL": 14.6,
+      "NG-RI": 11.8,
+      "NG-SO": 25.2,
+      "NG-TA": 14.6,
+      "NG-YO": 26.9,
+      "NG-ZA": 25.7
+    } }
+  },
+  {
+    "id": "hunger-people",
+    "short": "People in food crisis",
+    "title": "Number of people in food crisis",
+    "unit": "people",
+    "format": "count",
+    "year": "October to December 2026",
+    "source": "ch",
+    "worse": "high",
+    "what": "Number of people in crisis or worse (phases 3 to 5 on the Cadre Harmonisé scale): they cannot meet their food needs without skipping meals or selling what they live by. Displaced people are included. The analysis covered 26 states and the FCT.",
+    "v": {
+      "NG-AB": 668504,
+      "NG-AD": 889236,
+      "NG-BA": 872609,
+      "NG-BE": 957870,
+      "NG-BO": 2215127,
+      "NG-CR": 382687,
+      "NG-ED": 652260,
+      "NG-EN": 412735,
+      "NG-FC": 769667,
+      "NG-GO": 493657,
+      "NG-JI": 483569,
+      "NG-KD": 1875909,
+      "NG-KE": 661428,
+      "NG-KN": 2117549,
+      "NG-KO": 505587,
+      "NG-KT": 1686105,
+      "NG-KW": 585486,
+      "NG-LA": 2766790,
+      "NG-NA": 306704,
+      "NG-NI": 969245,
+      "NG-OG": 849771,
+      "NG-PL": 661291,
+      "NG-RI": 847273,
+      "NG-SO": 1353027,
+      "NG-TA": 486957,
+      "NG-YO": 1176471,
+      "NG-ZA": 1165288
+    },
+    "next": { "year": "June to August 2027", "v": {
+      "NG-AB": 836460,
+      "NG-AD": 1103948,
+      "NG-BA": 1076486,
+      "NG-BE": 1191562,
+      "NG-BO": 2760991,
+      "NG-CR": 511769,
+      "NG-ED": 768016,
+      "NG-EN": 508060,
+      "NG-FC": 896292,
+      "NG-GO": 574078,
+      "NG-JI": 652609,
+      "NG-KD": 2311382,
+      "NG-KE": 852557,
+      "NG-KN": 2511420,
+      "NG-KO": 635110,
+      "NG-KT": 2081676,
+      "NG-KW": 707161,
+      "NG-LA": 3563766,
+      "NG-NA": 385350,
+      "NG-NI": 1196830,
+      "NG-OG": 1114496,
+      "NG-PL": 766230,
+      "NG-RI": 1135265,
+      "NG-SO": 1729605,
+      "NG-TA": 582476,
+      "NG-YO": 1470159,
+      "NG-ZA": 1578650
+    } }
+  },
   {
     "id": "stunting",
     "short": "Stunting",
@@ -783,6 +924,12 @@ export const STATE_LAYERS: StateLayer[] = [
 ];
 
 export const SOURCES: Record<SourceKey, { name: string; cite: string; href: string; licence: string }> = {
+  ch: {
+    name: "Cadre Harmonisé, October 2026 analysis",
+    cite: "Federal Government of Nigeria with CILSS/AGRHYMET, FAO, WFP and partners. State shares are worked out by TCoEFS from the published numbers of people.",
+    href: "https://agrhymet.cilss.int/wp-content/uploads/2026/10/Booklet_CH_Nigeria_nov2026.pdf",
+    licence: "Official results, cited to CILSS/AGRHYMET.",
+  },
   ndhs: {
     name: "Nigeria Demographic and Health Survey 2023-24 and 2018",
     cite: "National Population Commission (NPC), Federal Ministry of Health and Social Welfare and ICF. State estimates from The DHS Program Indicator Data API, ICF, funded by USAID.",
@@ -843,3 +990,18 @@ export function fmtState(layer: Pick<StateLayer, "format">, v: number) {
 export function fmtExact(layer: Pick<StateLayer, "format">, v: number) {
   return layer.format === "count" ? Math.round(v).toLocaleString("en-GB") : `${v.toFixed(1)}%`;
 }
+
+/**
+ * People projected to be in crisis or worse each June to August, when food
+ * stocks run lowest. Earlier rounds covered fewer states, so the series starts
+ * at 2023. IPC and Cadre Harmonisé national totals; 2027 from the October 2026
+ * round, the others from the March round of the same year.
+ */
+export const HUNGER_TREND: [year: number, people: number][] = [
+  [2023, 24861157],
+  [2024, 31758142],
+  [2025, 30624465],
+  [2026, 36927543],
+  [2027, 33502404],
+];
+export const HUNGER_TREND_HREF = "https://data.humdata.org/dataset/nigeria-acute-food-insecurity-country-data";

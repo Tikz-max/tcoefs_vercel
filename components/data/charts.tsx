@@ -11,6 +11,12 @@ import type { Format, Point } from "@/lib/data/food-format";
 
 export type Series = { key: string; name: string; color: string; ink: string; dash?: string; points: Point[] };
 
+/** The data pages' filter button. */
+export const pill = (on: boolean) =>
+  `inline-flex min-h-10 shrink-0 items-center rounded-[3px] px-3.5 text-[0.8125rem] font-semibold transition-colors ${
+    on ? "bg-[#1a5fa8] text-white" : "bg-white text-[#2b3238] ring-1 ring-inset ring-[#cfd5da] hover:bg-[#eef1f4]"
+  }`;
+
 const GRID = "#dfe3e6";
 const AXIS = "#6b737b";
 const BASE = "#aeb5bb";
@@ -123,7 +129,7 @@ export function TimeChart({
     const min = vals.length ? Math.min(...vals) : 0;
     const zero = kind === "bar" || zeroBased;
     const step = niceStep((zero ? max : max - min) || 1);
-    const lo = zero ? 0 : Math.floor(min / step) * step;
+    const lo = zero ? Math.min(0, Math.floor(min / step) * step) : Math.floor(min / step) * step;
     const hi = Math.max(lo + step, Math.ceil(max / step) * step);
     const innerW = w - M.left - M.right;
     const innerH = H - M.top - M.bottom;
@@ -169,6 +175,7 @@ export function TimeChart({
 
   const nearest = (px: number) => years.reduce((b, yr) => (Math.abs(x(yr) - px) < Math.abs(x(b) - px) ? yr : b), years[0]);
   const base = H - M.bottom;
+  const origin = Math.min(base, y(Math.max(0, ticks[0])));
   const hx = hover != null ? x(hover) : 0;
   const markers = years.length <= 36;
   const gap = Math.min(2, band * 0.08);
@@ -217,7 +224,7 @@ export function TimeChart({
         {kind === "bar"
           ? series.map((s, si) =>
               s.points.map(([yr, v]) => {
-                const top = y(v);
+                const top = Math.min(origin, y(v));
                 const bx = x(yr) - groupW / 2 + si * (barW + gap);
                 return (
                   <rect
@@ -225,7 +232,7 @@ export function TimeChart({
                     x={bx}
                     y={top}
                     width={barW}
-                    height={Math.max(0, base - top)}
+                    height={Math.max(0, Math.abs(origin - y(v)))}
                     fill={s.color}
                     opacity={hover == null || hover === yr ? 1 : 0.55}
                   />
@@ -248,7 +255,7 @@ export function TimeChart({
               </g>
             ))}
 
-        <line x1={M.left} x2={w - M.right} y1={base} y2={base} stroke={BASE} />
+        <line x1={M.left} x2={w - M.right} y1={origin} y2={origin} stroke={BASE} />
 
         {tags.map(({ s, last, ly }) => {
           const text = fmt(last[1]);

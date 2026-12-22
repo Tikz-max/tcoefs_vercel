@@ -50,7 +50,7 @@ export async function llmsGuide() {
     link("Contact", "/contact"),
     "",
     "## Food security data",
-    link("Nigeria's states, Africa and the world", "/data", "map of child stunting, wasting, poverty, food inflation and population in 36 states and the FCT, with undernourishment, food production and farming figures beside Sub-Saharan Africa and the world (FAO and World Bank)"),
+    link("Nigeria's states, Africa and the world", "/data", "map of people in food crisis, child stunting, wasting, poverty, food inflation and population in 36 states and the FCT, FAO world food prices by month, the cost of a healthy diet in Nigeria, and hunger, child nutrition, farming and price indicators beside Sub-Saharan Africa and the world (FAO and World Bank)"),
     link("State figures as CSV", STATES_CSV_PATH),
     ...STATES.map((s) => link(s.name === "Federal Capital Territory" ? "Federal Capital Territory (Abuja)" : `${s.name} State`, `/data/states/${s.slug}`)),
     "",

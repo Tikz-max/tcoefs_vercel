@@ -15,7 +15,7 @@ function nice(v: number, span: number) {
   return Math.round(v / unit) * unit;
 }
 
-/** Quintile breaks of the 37 values, rounded to readable numbers. */
+/** Quintile breaks of the states' values, rounded to readable numbers. */
 export function stateScale(layer: StateLayer) {
   const vals = Object.values(layer.v).sort((a, b) => a - b);
   const span = vals[vals.length - 1] - vals[0];
@@ -85,7 +85,7 @@ export function StateMap({
   );
 }
 
-/** All 37 values on one line, with one state picked out and the median marked. */
+/** Every state's value on one line, with one state picked out and the median marked. */
 export function DotStrip({ layer, iso, names }: { layer: StateLayer; iso: string; names: Record<string, string> }) {
   const entries = Object.entries(layer.v).sort((a, b) => a[1] - b[1]);
   const lo = entries[0];
@@ -97,7 +97,7 @@ export function DotStrip({ layer, iso, names }: { layer: StateLayer; iso: string
   const me = layer.v[iso];
   return (
     <figure className="mt-4">
-      <svg viewBox={`0 0 ${W} 34`} className="block h-auto w-full" role="img" aria-label={`${names[iso]} ${fmtState(layer, me)} against all 37 states, from ${fmtState(layer, lo[1])} in ${names[lo[0]]} to ${fmtState(layer, hi[1])} in ${names[hi[0]]}. Median ${fmtState(layer, mid)}.`}>
+      <svg viewBox={`0 0 ${W} 34`} className="block h-auto w-full" role="img" aria-label={`${names[iso]} ${fmtState(layer, me)} against ${entries.length} states, from ${fmtState(layer, lo[1])} in ${names[lo[0]]} to ${fmtState(layer, hi[1])} in ${names[hi[0]]}. Median ${fmtState(layer, mid)}.`}>
         <line x1={8} x2={W - 8} y1={17} y2={17} stroke="#dde1e4" strokeWidth={2} strokeLinecap="round" />
         <line x1={x(mid)} x2={x(mid)} y1={6} y2={28} stroke="#7d878f" strokeWidth={1.5} strokeDasharray="2 2" />
         {entries.map(([k, v]) => (k === iso ? null : <circle key={k} cx={x(v)} cy={17} r={4} fill="#b9c2c9" stroke="#fff" strokeWidth={1.5} />))}

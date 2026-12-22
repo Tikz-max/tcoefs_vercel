@@ -62,10 +62,11 @@ export default async function StatePage({ params }: Props) {
   const st = stateBySlug(slug);
   if (!st) notFound();
 
-  const pct = STATE_LAYERS.filter((l) => l.format === "pct");
+  const pct = STATE_LAYERS.filter((l) => l.format === "pct" && l.v[st.iso] != null);
   const stunt = layerById("stunting")!;
   const pop = layerById("population")!;
   const u5 = layerById("under5")!;
+  const hunger = layerById("hunger-crisis")!;
   const peers = STATES.filter((s) => s.zone === st.zone);
   const i = STATES.findIndex((s) => s.iso === st.iso);
   const prev = STATES[(i - 1 + STATES.length) % STATES.length];
@@ -78,7 +79,7 @@ export default async function StatePage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: `Food security and nutrition indicators for ${full(st.name)}, Nigeria`,
-    description: `Child stunting, wasting and underweight (NDHS 2023-24 and 2018), multidimensional poverty (global MPI, 2021), food inflation (NBS, October 2026) and population (2022 projection) for ${full(st.name)}, with its rank among Nigeria's 36 states and the FCT.`,
+    description: `${hunger.v[st.iso] == null ? "" : "People in food crisis (Cadre Harmonisé, October 2026), "}${hunger.v[st.iso] == null ? "C" : "c"}hild stunting, wasting and underweight (NDHS 2023-24 and 2018), multidimensional poverty (global MPI, 2021), food inflation (NBS, October 2026) and population (2022 projection) for ${full(st.name)}, with its rank among Nigeria's 36 states and the FCT.`,
     url,
     creator: { "@id": "https://www.tcoefs-unijos.org/#organization" },
     spatialCoverage: { "@type": "Place", name: `${full(st.name)}, Nigeria`, identifier: st.iso },
@@ -134,7 +135,7 @@ export default async function StatePage({ params }: Props) {
                 . The state is home to about {fmtState(u5, u5.v[st.iso])} children under five.
               </p>
               <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-[#dde1e4] bg-[#dde1e4]">
-                {["wasting", "underweight", "mpi", "food-inflation"].map((id) => {
+                {[hunger.v[st.iso] != null ? "hunger-crisis" : "underweight", "wasting", "mpi", "food-inflation"].map((id) => {
                   const l = layerById(id)!;
                   const r = rankOf(l, st.iso)!;
                   return (
@@ -153,7 +154,7 @@ export default async function StatePage({ params }: Props) {
         </Section>
 
         <Section tone="mist">
-          <SectionHeader eyebrow="How it compares" index="01" title={`${st.name} against *every state.*`} lede="Each line holds all 37 values, from lowest to highest. The blue dot is this state and the dashed line the median." />
+          <SectionHeader eyebrow="How it compares" index="01" title={`${st.name} against *every state.*`} lede="Each line holds every state with a figure, from lowest to highest. The blue dot is this state and the dashed line the median." />
           <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {pct.map((l) => {
               const r = rankOf(l, st.iso)!;
@@ -173,6 +174,11 @@ export default async function StatePage({ params }: Props) {
                   {p != null && (
                     <p className="mt-1 text-[0.8125rem] text-[#4b535a]">
                       {l.prev!.year}: {fmtState(l, p)}
+                    </p>
+                  )}
+                  {l.next?.v[st.iso] != null && (
+                    <p className="mt-1 text-[0.8125rem] text-[#4b535a]">
+                      Projected for {l.next.year}: {fmtState(l, l.next.v[st.iso])}
                     </p>
                   )}
                   <DotStrip layer={l} iso={st.iso} names={NAMES} />
@@ -212,7 +218,7 @@ export default async function StatePage({ params }: Props) {
                     </th>
                     {[...pct, pop].map((l) => (
                       <td key={l.id} className="whitespace-nowrap px-3 py-2 text-right tabular-nums">
-                        {fmtExact(l, l.v[p.iso])}
+                        {l.v[p.iso] == null ? "–" : fmtExact(l, l.v[p.iso])}
                       </td>
                     ))}
                   </tr>

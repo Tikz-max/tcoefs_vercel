@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { Spark, makeFmt } from "@/components/data/charts";
+import { Spark, makeFmt, pill } from "@/components/data/charts";
 import { IndicatorPanel } from "@/components/data/indicator-panel";
 import { IndicatorTable } from "@/components/data/indicator-table";
-import { anchor, clip, latest, type Indicator } from "@/lib/data/food-format";
+import { THEMES, anchor, clip, latest, type Indicator, type Theme } from "@/lib/data/food-format";
 
 const MORE = [
   { href: "https://databank.worldbank.org/source/world-development-indicators", title: "DataBank", text: "Build your own tables from the World Development Indicators." },
@@ -21,6 +21,8 @@ const MORE = [
  */
 export function IndicatorExplorer({ indicators }: { indicators: Indicator[] }) {
   const [id, setId] = useState(indicators[0]?.id);
+  const theme: Theme = indicators.find((i) => i.id === id)?.theme ?? "hunger";
+  const group = indicators.filter((i) => i.theme === theme);
   const top = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -48,7 +50,17 @@ export function IndicatorExplorer({ indicators }: { indicators: Indicator[] }) {
 
   return (
     <>
-      <IndicatorTable indicators={indicators} caption="Seven food security indicators for Nigeria" onSelect={(i) => select(i, true)} selected={cur.id} />
+      <div role="group" aria-label="Subject" className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        {THEMES.map((t) => {
+          const first = indicators.find((i) => i.theme === t.key);
+          return first ? (
+            <button key={t.key} type="button" aria-pressed={t.key === theme} onClick={() => select(first.id, false)} className={pill(t.key === theme)}>
+              {t.name}
+            </button>
+          ) : null;
+        })}
+      </div>
+      <IndicatorTable indicators={group} caption={`${THEMES.find((t) => t.key === theme)!.name}: indicators for Nigeria`} onSelect={(i) => select(i, true)} selected={cur.id} />
 
       <div ref={top} id={anchor(cur.id)} className="mt-14 grid scroll-mt-28 gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-8">
         <article className="min-w-0 rounded-[6px] border border-[#dde1e4] bg-white p-5 sm:p-7">
@@ -57,9 +69,9 @@ export function IndicatorExplorer({ indicators }: { indicators: Indicator[] }) {
 
         <aside className="space-y-6" aria-label="Other indicators and more data">
           <nav aria-label="Indicators">
-            <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#5c656d]">Food security indicators</h3>
+            <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#5c656d]">{THEMES.find((t) => t.key === theme)!.name}</h3>
             <ul className="mt-3 space-y-1.5">
-              {indicators.map((ind) => {
+              {group.map((ind) => {
                 const on = ind.id === cur.id;
                 const ng = latest(ind.series.NGA);
                 return (

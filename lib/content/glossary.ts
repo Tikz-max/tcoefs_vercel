@@ -127,6 +127,17 @@ export const GLOSSARY: GlossaryEntry[] = [
     related: ["mpi"],
   },
   {
+    id: "hunger-crisis",
+    term: "Food crisis (Cadre Harmonisé phase 3 or worse)",
+    short:
+      "People who cannot meet their food needs without skipping meals or selling what they live by. The Cadre Harmonisé grades food insecurity from phase 1 (minimal) to phase 5 (catastrophe or famine); crisis or worse means phases 3 to 5.",
+    more:
+      "Governments and partners in West Africa and the Sahel run the analysis twice a year, once for the present season and once looking ahead to June to August, when food stocks run lowest.",
+    source: "CILSS/AGRHYMET, Cadre Harmonisé",
+    see: { href: "/data#states", label: "Hunger now, state by state" },
+    related: ["food-insecurity", "undernourishment"],
+  },
+  {
     id: "food-inflation",
     term: "Food inflation",
     short:

@@ -2,7 +2,16 @@
 
 export type AreaKey = "NGA" | "SSF" | "WLD";
 export type Point = [year: number, value: number];
-export type Format = "pct" | "index" | "kg";
+/** "dec" is a plain number with one decimal; "kg" a whole number. */
+export type Format = "pct" | "index" | "kg" | "dec";
+
+export type Theme = "hunger" | "nutrition" | "farming" | "economy";
+export const THEMES: { key: Theme; name: string }[] = [
+  { key: "hunger", name: "Hunger and diet" },
+  { key: "nutrition", name: "Mothers and children" },
+  { key: "farming", name: "Farming" },
+  { key: "economy", name: "Economy and prices" },
+];
 
 /**
  * Nigeria leads in blue; Sub-Saharan Africa in amber; the world is a grey,
@@ -18,6 +27,9 @@ export const AREAS: { key: AreaKey; name: string; code: string; color: string; i
 export type IndicatorDef = {
   id: string;
   title: string;
+  theme: Theme;
+  /** The World Bank database it comes from; the World Development Indicators unless stated */
+  db?: "fpn";
   /** What the number means, in a sentence */
   what: string;
   unit: string;
@@ -67,7 +79,10 @@ export const suffix = (f: Format) => (f === "pct" ? "%" : "");
 
 export const anchor = (id: string) => id.toLowerCase().replace(/\./g, "-");
 
-export const wbUrl = (id: string) => `https://data.worldbank.org/indicator/${id}?locations=NG-ZG-1W`;
+/** The database's own name, for credits */
+export const dbName = (ind: Pick<IndicatorDef, "db">) => (ind.db === "fpn" ? "Food Prices for Nutrition" : "World Development Indicators");
+
+export const wbUrl = (id: string) => id.startsWith("CoHD") ? "https://databank.worldbank.org/source/food-prices-for-nutrition" : `https://data.worldbank.org/indicator/${id}?locations=NG-ZG-1W`;
 
 /** The full Nigeria series as the World Bank's own download */
 export const wbDownload = (id: string, kind: "csv" | "excel") => `https://api.worldbank.org/v2/en/country/NGA/indicator/${id}?downloadformat=${kind}`;
@@ -75,4 +90,23 @@ export const wbDownload = (id: string, kind: "csv" | "excel") => `https://api.wo
 export function longDate(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`);
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/** FAO Food Price Index groups, in the order of the values in a row */
+export const PRICE_GROUPS = [
+  { key: "all", name: "All food" },
+  { key: "cereals", name: "Cereals" },
+  { key: "oils", name: "Vegetable oils" },
+  { key: "meat", name: "Meat" },
+  { key: "dairy", name: "Dairy" },
+  { key: "sugar", name: "Sugar" },
+] as const;
+export type PriceGroup = (typeof PRICE_GROUPS)[number]["key"];
+/** Month as YYYY-MM, then one value for each group in the order above */
+export type PriceRow = [month: string, ...values: number[]];
+
+export const FPI_PAGE = "https://www.fao.org/worldfoodsituation/foodpricesindex/en/";
+
+export function monthName(ym: string, style: "long" | "short" = "long"): string {
+  return new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-GB", { month: style, year: "numeric", timeZone: "UTC" });
 }
