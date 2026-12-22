@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PageHero } from "@/components/site/page-hero";
@@ -6,7 +7,7 @@ import { ProductCard } from "@/components/shop/product-card";
 import { ButtonLink } from "@/components/site/ui";
 import { getProducts } from "@/lib/content/shop-server";
 import { pageMeta } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { SHOP_OPEN, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   path: "/shop",
@@ -24,6 +25,7 @@ const STEPS = [
 ];
 
 export default async function ShopPage() {
+  if (!SHOP_OPEN) notFound();
   const products = await getProducts();
   const categories = [...new Set(products.map((p) => p.category))];
   const grouped = categories.length > 1;

@@ -59,7 +59,7 @@ and respect the visitor's reduced-motion setting.
   describe the decks and sessions in `lib/content/training-slides.ts`. The
   series page, viewer, and the links from each event and lesson follow from it.
 - **Spotlight and news tiles:** Admin > Spotlight & News.
-- **Shop:** Admin > Products (items, prices, stock) and Admin > Orders.
+- **Shop (hidden until `SHOP_OPEN` in `lib/site.ts` is `true`):** Admin > Products (items, prices, stock) and Admin > Orders.
   Setup and order emails: `supabase/README.md`, "Shop".
 - **Newsletter subscribers:** Admin > Subscribers.
 - **Videos and anything else:** edit

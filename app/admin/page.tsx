@@ -35,6 +35,7 @@ import { TeamPanel } from "@/components/admin/team-panel";
 import { PublicationsPanel } from "@/components/admin/publications-panel";
 import { EventsPanel } from "@/components/admin/events-panel";
 import { SubscribersPanel } from "@/components/admin/subscribers-panel";
+import { SHOP_OPEN } from "@/lib/site";
 import { ProductsPanel } from "@/components/admin/products-panel";
 import { OrdersPanel } from "@/components/admin/orders-panel";
 import { StoriesPanel } from "@/components/admin/stories-panel";
@@ -165,7 +166,7 @@ export default function AdminDashboard() {
         setLoading(false);
         loadData();
         // Links in order emails open the Orders tab.
-        if (new URLSearchParams(window.location.search).get("tab") === "orders") setActiveTab("orders");
+        if (SHOP_OPEN && new URLSearchParams(window.location.search).get("tab") === "orders") setActiveTab("orders");
 
         // After a code or link sign-in, or while the shared centre account
         // has no password yet, ask for one.
@@ -682,32 +683,36 @@ export default function AdminDashboard() {
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex space-x-6 overflow-x-auto">
-            <button
-              onClick={() => setActiveTab("products")}
-              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
-                activeTab === "products"
-                  ? "border-[#316840] text-[#316840]"
-                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <ShoppingBasket className="w-5 h-5" />
-                Products
-              </div>
-            </button>
-            <button
-              onClick={() => setActiveTab("orders")}
-              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
-                activeTab === "orders"
-                  ? "border-[#316840] text-[#316840]"
-                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <ClipboardList className="w-5 h-5" />
-                Orders
-              </div>
-            </button>
+            {SHOP_OPEN && (
+              <>
+                <button
+                  onClick={() => setActiveTab("products")}
+                  className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
+                    activeTab === "products"
+                      ? "border-[#316840] text-[#316840]"
+                      : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <ShoppingBasket className="w-5 h-5" />
+                    Products
+                  </div>
+                </button>
+                <button
+                  onClick={() => setActiveTab("orders")}
+                  className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
+                    activeTab === "orders"
+                      ? "border-[#316840] text-[#316840]"
+                      : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <ClipboardList className="w-5 h-5" />
+                    Orders
+                  </div>
+                </button>
+              </>
+            )}
             <button
               onClick={() => setActiveTab("hero")}
               className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${

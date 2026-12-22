@@ -7,6 +7,7 @@ import Gallery from "@/components/home/gallery";
 import { PageHero } from "@/components/site/page-hero";
 import { ButtonLink, CheckList, Section, SectionHeader } from "@/components/site/ui";
 import { FeatureGrid, P, SplitFeature, StatRow } from "@/components/site/blocks";
+import { SHOP_OPEN } from "@/lib/site";
 import { RevealImage } from "@/components/site/motion";
 
 export const metadata: Metadata = pageMeta({
@@ -223,13 +224,15 @@ export default function EnterpriseDemonstrationPage() {
             lede="By integrating enterprise with academic and research activities, TCoEFS ensures operational resilience and long-term impact."
           />
           <FeatureGrid items={sustainabilityCards} className="mt-12" />
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-6 rounded-[8px] bg-forest p-6 text-white sm:p-9">
-            <div>
-              <h3 className="font-display text-[1.5rem] font-bold tracking-[-0.02em]">Buy from the Centre</h3>
-              <p className="mt-1 text-white/80">See what is ready now and place an order.</p>
+          {SHOP_OPEN && (
+            <div className="mt-12 flex flex-wrap items-center justify-between gap-6 rounded-[8px] bg-forest p-6 text-white sm:p-9">
+              <div>
+                <h3 className="font-display text-[1.5rem] font-bold tracking-[-0.02em]">Buy from the Centre</h3>
+                <p className="mt-1 text-white/80">See what is ready now and place an order.</p>
+              </div>
+              <ButtonLink href="/shop" variant="wheat" icon="right">Visit the shop</ButtonLink>
             </div>
-            <ButtonLink href="/shop" variant="wheat" icon="right">Visit the shop</ButtonLink>
-          </div>
+          )}
         </Section>
         <Gallery themes={["Farm", "Livestock"]} title="Enterprise in photographs" page={8} tone="paper" id="page-gallery" />
       </main>

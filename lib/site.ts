@@ -31,6 +31,13 @@ export type NavItem = {
   children?: NavChild[];
 };
 
+/**
+ * Whether the public can see the shop. While false, /shop and its orders answer
+ * "not found" and nothing links to them. Before setting it to true, run
+ * supabase/shop.sql (see supabase/README.md, "Shop").
+ */
+export const SHOP_OPEN: boolean = false;
+
 // Sitemap. Every page on the site is reachable from here and from the footer.
 export const navItems: NavItem[] = [
   {
@@ -104,7 +111,7 @@ export const navItems: NavItem[] = [
     ],
   },
   { label: "Resources", href: "/resources" },
-  { label: "Shop", href: "/shop", intro: "Produce from the Centre's farm and enterprise units" },
+  ...(SHOP_OPEN ? [{ label: "Shop", href: "/shop", intro: "Produce from the Centre's farm and enterprise units" }] : []),
 ];
 
 /**

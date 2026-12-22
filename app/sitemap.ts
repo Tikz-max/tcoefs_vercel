@@ -4,6 +4,7 @@ import { getEvents } from "@/lib/content/events-server";
 import { getProducts } from "@/lib/content/shop-server";
 import { getPublications, hasPage } from "@/lib/content/publications";
 import { slugOf } from "@/lib/publications/shared";
+import { SHOP_OPEN } from "@/lib/site";
 import { STATES } from "@/lib/data/nigeria-states";
 import { ALL_LESSONS } from "@/lib/content/learn";
 
@@ -28,7 +29,7 @@ const routes = [
   "/resources/uslge-africa-2026",
   "/gallery",
   "/events",
-  "/shop",
+  ...(SHOP_OPEN ? ["/shop"] : []),
   "/videos",
   "/social",
   "/publications",

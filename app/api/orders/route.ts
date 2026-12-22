@@ -2,7 +2,7 @@ import { NextResponse, after } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { orderError, parseOrder } from "@/lib/content/shop";
 import { emailOrder, type PlacedOrder } from "@/lib/services/order-email";
-import { site } from "@/lib/site";
+import { SHOP_OPEN, site } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -13,6 +13,7 @@ const fail = (error: string, status: number) => NextResponse.json({ ok: false, e
 
 /** Places an order. Price, stock and availability are checked in the database. */
 export async function POST(request: Request) {
+  if (!SHOP_OPEN) return fail("The shop is not open yet.", 404);
   let body: unknown;
   try {
     body = await request.json();
