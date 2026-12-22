@@ -9,6 +9,11 @@ const r2Host = (() => {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The share pictures (lib/og.tsx) read these files when they are drawn.
+  outputFileTracingIncludes: {
+    "/publications/[slug]/opengraph-image": ["./assets/fonts/*.woff", "./public/brand/icon-192.png"],
+    "/data/states/[slug]/opengraph-image": ["./assets/fonts/*.woff", "./public/brand/icon-192.png"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 90, 95],

@@ -9,6 +9,7 @@ import { CiteTools } from "@/components/site/article-tools";
 import { JournalCover } from "@/components/site/journal-cover";
 import { getPublication, getPublications, hasPage } from "@/lib/content/publications";
 import { getTeamProfiles } from "@/lib/content/team";
+import { breadcrumbJsonLd, ldJson, seoDescription, seoTitle } from "@/lib/seo";
 import { doiUrl, linkOf, slugOf, type PublicationRecord } from "@/lib/publications/shared";
 
 const SITE = "https://www.tcoefs-unijos.org";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await getPublication(slug);
   if (!p) return { title: "Publication" };
-  const description = (p.abstract ?? `${p.authors.map(displayName).join(", ")}. ${p.venue ?? ""}`).slice(0, 300);
+  const description = seoDescription(p.abstract ?? `${p.authors.map(displayName).join(", ")}. ${p.venue ?? ""}`);
   const [first, last] = (p.pages ?? "").split(/[-–]/).map((s) => s.trim());
   // Google Scholar reads these tags.
   const scholar: Record<string, string | string[]> = {
@@ -53,11 +54,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ...(p.keywords.length ? { citation_keywords: p.keywords.join("; ") } : {}),
   };
   return {
-    title: p.title,
+    title: { absolute: seoTitle(p.title) },
     description,
     alternates: { canonical: `/publications/${slug}` },
     openGraph: { type: "article", title: p.title, description, url: `/publications/${slug}` },
-    twitter: { card: "summary", title: p.title, description },
+    twitter: { card: "summary_large_image", title: p.title, description },
     other: scholar,
   };
 }
@@ -97,7 +98,7 @@ export default async function ArticlePage({ params }: Props) {
     <>
       <Navbar />
       <main id="main" className="bg-paper">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={ldJson([ld, breadcrumbJsonLd([{ label: "Research repository", href: "/publications" }, { label: p.title }], `/publications/${slug}`)])} />
         <div className="border-b border-line bg-mist">
           <div className="shell py-4">
             <Link href="/publications" className="inline-flex items-center gap-2 text-[0.9rem] font-medium text-stone hover:text-ink">

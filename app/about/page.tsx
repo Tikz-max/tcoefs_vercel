@@ -24,8 +24,7 @@ import Faq from "@/components/home/faq";
 export const metadata: Metadata = pageMeta({
   path: "/about",
   title: "About the Centre",
-  description:
-    "The TETFund Centre of Excellence in Food Security (TCoEFS) at the University of Jos, Nigeria: its mandate, vision, mission, focus areas and progress in research, postgraduate training and enterprise for food security.",
+  description: "What TCoEFS at the University of Jos is for: its mandate, vision, mission, six focus areas and progress in food security research and training.",
 });
 
 const mandates = [

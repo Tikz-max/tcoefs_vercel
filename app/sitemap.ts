@@ -33,11 +33,17 @@ const routes = [
   "/data",
   "/learn",
   "/learn/glossary",
-  "/cookies",
+  "/faq",
   "/contact",
 ];
 
 export const revalidate = 3600;
+
+/** When a database record was last edited; built-in records have no such date. */
+const lastEdit = (record: object) => {
+  const at = (record as { updated_at?: string }).updated_at;
+  return at ? { lastModified: at } : {};
+};
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [leadershipProfiles, events, pubs] = await Promise.all([getTeamProfiles(), getEvents(), getPublications()]);
@@ -54,6 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...pubs.filter(hasPage).map((p) => ({
       url: `${BASE}/publications/${slugOf(p)}`,
+      ...lastEdit(p),
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),
@@ -69,6 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...events.map((e) => ({
       url: `${BASE}/events/${e.slug}`,
+      images: e.photos.slice(0, 5).map((src) => (src.startsWith("http") ? src : `${BASE}${src}`)),
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),

@@ -13,8 +13,7 @@ import { getEvents } from "@/lib/content/events-server";
 export const metadata: Metadata = pageMeta({
   path: "/events",
   title: "Events, Training and Webinars",
-  description:
-    "Workshops, training, webinars, lectures, field visits and study tours on food security, livestock breeding and climate-smart agriculture at the TETFund Centre of Excellence in Food Security, University of Jos.",
+  description: "Workshops, webinars, short courses, lectures and field visits on food security and livestock breeding at TCoEFS, University of Jos.",
 });
 
 export const revalidate = 300;

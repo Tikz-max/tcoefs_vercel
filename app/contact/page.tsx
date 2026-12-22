@@ -12,9 +12,8 @@ import { site, socials } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   path: "/contact",
-  title: "Contact Us",
-  description:
-    "Contact the TETFund Centre of Excellence in Food Security, University of Jos, Naraguta Campus, Plateau State, Nigeria, for research collaboration, partnerships, training and postgraduate enquiries.",
+  title: "Contact the Centre",
+  description: "Contact TCoEFS at the University of Jos, Naraguta Campus, Plateau State, about research, partnerships, training or postgraduate study.",
 });
 
 const contactDetails = [

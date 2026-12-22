@@ -15,9 +15,8 @@ export const revalidate = 300;
 
 export const metadata: Metadata = pageMeta({
   path: "/publications",
-  title: "Research Repository: Food Security Publications",
-  description:
-    "Peer-reviewed research on food security, livestock, crops and agricultural economics in Nigeria from the TETFund Centre of Excellence in Food Security, University of Jos: abstracts, DOIs, open-access PDFs and citations.",
+  title: "Food Security Research Papers from Nigeria",
+  description: "Peer-reviewed research on food security, livestock, crops and farm economics in Nigeria: abstracts, DOIs, open-access PDFs and citations.",
 });
 
 const displayName = (a: string) => (a.includes(",") ? `${a.split(",").slice(1).join(",").trim()} ${a.split(",")[0].trim()}` : a);

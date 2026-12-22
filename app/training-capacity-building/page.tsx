@@ -23,8 +23,7 @@ import { Reveal } from "@/components/site/motion";
 export const metadata: Metadata = pageMeta({
   path: "/training-capacity-building",
   title: "Training and Capacity Building",
-  description:
-    "Practical, evidence-based training in climate-smart agriculture, livestock production and agribusiness for institutions, staff and farmers from the TETFund Centre of Excellence in Food Security, University of Jos.",
+  description: "Evidence-based training in climate-smart agriculture, livestock production and agribusiness for institutions, staff and farmers in Nigeria.",
 });
 
 const philosophy = [
@@ -152,6 +151,7 @@ export default function TrainingCapacityBuildingPage() {
               capabilities that create real-world impact.
             </P>
           </div>
+          <h2 className="sr-only">How the training works</h2>
           <FeatureGrid items={philosophy} columns={4} className="mt-20" />
         </Section>
 

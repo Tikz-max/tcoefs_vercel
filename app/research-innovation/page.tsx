@@ -10,8 +10,7 @@ import { CtaPanel, FeatureGrid, IndexRows } from "@/components/site/blocks";
 export const metadata: Metadata = pageMeta({
   path: "/research-innovation",
   title: "How We Do Research",
-  description:
-    "How the TETFund Centre of Excellence in Food Security turns science into solutions for farmers in Nigeria: applied research philosophy, core themes and flagship projects such as Livestock Genetics for 2050.",
+  description: "How TCoEFS turns science into solutions for farmers in Nigeria: applied research, core themes and projects such as Livestock Genetics for 2050.",
 });
 
 const philosophy = [

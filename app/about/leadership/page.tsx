@@ -16,8 +16,7 @@ export const revalidate = 300;
 export const metadata: Metadata = pageMeta({
   path: "/about/leadership",
   title: "Leadership and Scientific Team",
-  description:
-    "Meet the Director, scientific team and administrators of the TETFund Centre of Excellence in Food Security, University of Jos: experts in crop science, animal production, agricultural economics and food systems.",
+  description: "The Director, deputy directors, scientists and staff of TCoEFS, University of Jos: crop and animal science, agricultural economics and food systems.",
 });
 
 function SectionTitle({

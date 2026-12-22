@@ -11,9 +11,8 @@ import { Reveal, RevealImage } from "@/components/site/motion";
 
 export const metadata: Metadata = pageMeta({
   path: "/about/facilities",
-  title: "Facilities: Research Farm, Greenhouse and Laboratories",
-  description:
-    "The research farm, greenhouse, laboratories, livestock housing and enterprise units of the TETFund Centre of Excellence in Food Security at the University of Jos, Plateau State, Nigeria.",
+  title: "Research Farm, Greenhouse and Laboratories",
+  description: "The research farm, greenhouse complex, laboratories, livestock housing and enterprise units of TCoEFS at the University of Jos, Plateau State.",
   image: "/field/farm-to-greenhouse.webp",
 });
 

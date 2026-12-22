@@ -12,9 +12,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   path: "/programmes/sheep-goat-breeding",
-  title: "Sheep and Goat Breeding: Artificial Insemination and Embryo Transfer",
-  description:
-    "The TETFund Centre of Excellence in Food Security, University of Jos, works with U.S. Livestock Genetics Export and Reproduction Specialty Group on laparoscopic artificial insemination, embryo transfer and breed improvement in sheep and goats in Plateau State, Nigeria.",
+  title: "Sheep and Goat Breeding, Artificial Insemination",
+  description: "Laparoscopic insemination, embryo transfer and breed improvement in sheep and goats in Plateau State, Nigeria, with USLGE and RSG.",
   image: "/field/lai-demo.webp",
   keywords: [
     "artificial insemination sheep goats Nigeria",

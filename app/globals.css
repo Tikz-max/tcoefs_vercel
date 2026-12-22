@@ -526,3 +526,62 @@ body {
     backdrop-filter: none;
   }
 }
+
+/* Headline words rise in one after another. Plain CSS, so the headline shows
+   with the first paint instead of waiting for the scripts. */
+.kinetic-word {
+  display: inline-block;
+  animation: kinetic-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes kinetic-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+.page-fade {
+  animation: page-fade 0.25s ease-out;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Expanding answers and lists. Their text is always in the page, so search
+   engines and "find in page" can read it while they are closed. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 0.3s ease,
+    visibility 0s linear 0.45s;
+}
+.fold.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 0.45s ease,
+    visibility 0s;
+}
+.fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-word,
+  .page-fade {
+    animation: none;
+  }
+  .fold,
+  .fold.is-open {
+    transition: none;
+  }
+}

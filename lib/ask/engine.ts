@@ -151,7 +151,7 @@ const INTENTS: Intent[] = [
     id: "facilities",
     words: ["farm", "greenhouse", "laboratory", "lab", "facility", "facilities", "poultry", "broiler", "enterprise", "equipment"],
     reply: () => ({
-      text: "The Centre has a research and demonstration farm of nearly five hectares, a greenhouse complex, laboratory space and a poultry enterprise.",
+      text: "The Centre has a research and demonstration farm of over four hectares, a greenhouse complex, laboratory space and a poultry enterprise.",
       links: [
         { label: "Facilities", href: "/about/facilities" },
         { label: "Enterprise", href: "/enterprise-demonstration" },

@@ -16,9 +16,8 @@ import { Reveal } from "@/components/site/motion";
 
 export const metadata: Metadata = pageMeta({
   path: "/programmes/training-extension",
-  title: "Training and Extension",
-  description:
-    "Practical training and extension for farmers, extension officers, students and agribusinesses from the TETFund Centre of Excellence in Food Security, University of Jos, Plateau State.",
+  title: "Short Courses and Farmer Training",
+  description: "Short courses and extension for farmers, students and agribusinesses in Plateau State: processing, livestock, seed and climate-smart farming.",
 });
 
 const shortCourses = [
