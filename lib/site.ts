@@ -104,6 +104,7 @@ export const navItems: NavItem[] = [
     ],
   },
   { label: "Resources", href: "/resources" },
+  { label: "Shop", href: "/shop", intro: "Produce from the Centre's farm and enterprise units" },
 ];
 
 /**

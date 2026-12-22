@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getTeamProfiles } from "@/lib/content/team";
 import { getEvents } from "@/lib/content/events-server";
+import { getProducts } from "@/lib/content/shop-server";
 import { getPublications, hasPage } from "@/lib/content/publications";
 import { slugOf } from "@/lib/publications/shared";
 import { STATES } from "@/lib/data/nigeria-states";
@@ -27,6 +28,7 @@ const routes = [
   "/resources/uslge-africa-2026",
   "/gallery",
   "/events",
+  "/shop",
   "/videos",
   "/social",
   "/publications",
@@ -46,7 +48,7 @@ const lastEdit = (record: object) => {
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [leadershipProfiles, events, pubs] = await Promise.all([getTeamProfiles(), getEvents(), getPublications()]);
+  const [leadershipProfiles, events, pubs, products] = await Promise.all([getTeamProfiles(), getEvents(), getPublications(), getProducts()]);
   return [
     ...routes.map((route) => ({
       url: `${BASE}${route}`,
@@ -72,6 +74,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...STATES.map((s) => ({
       url: `${BASE}/data/states/${s.slug}`,
       changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...products.map((p) => ({
+      url: `${BASE}/shop/${p.slug}`,
+      ...lastEdit(p),
+      changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
     ...events.map((e) => ({

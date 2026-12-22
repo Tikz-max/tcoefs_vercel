@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, CalendarDays, FileText, LayoutGrid, PlayCircle, Search, User, X } from "lucide-react";
+import { ArrowUpRight, CalendarDays, FileText, LayoutGrid, PlayCircle, ShoppingBasket, Search, User, X } from "lucide-react";
 
 type Entry = { type: string; title: string; text: string; href: string; external?: boolean };
 
-const ICONS: Record<string, typeof Search> = { Page: LayoutGrid, Person: User, Event: CalendarDays, Publication: FileText, Video: PlayCircle };
+const ICONS: Record<string, typeof Search> = { Page: LayoutGrid, Person: User, Event: CalendarDays, Publication: FileText, Video: PlayCircle, Product: ShoppingBasket };
 const SUGGESTIONS = ["Postgraduate", "Sheep and goats", "Publications", "Events", "Gallery", "Partnerships"];
 
 let cache: Entry[] | null = null;

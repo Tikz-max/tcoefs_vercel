@@ -92,6 +92,31 @@ Spotlight cards and the "Latest from the Centre" tiles. After running it, click
 `lib/content/field.ts` are shown. The older `spotlight_cards` table is no
 longer used.
 
+## Shop (run `shop.sql`)
+
+Creates the `products` and `shop_orders` tables behind `/shop`, **Admin >
+Products** and **Admin > Orders**. Run it after `cms.sql`, then add products in
+the admin. There is no built-in list: until a product is added the Shop page
+says products are on the way.
+
+Buyers do not pay online. An order is saved, staff confirm it by phone, and the
+buyer pays by transfer or at pickup. Only administrators can read orders, which
+hold buyers' names, phone numbers and addresses.
+
+To get an email for each order, create a free account at resend.com, verify a
+domain there, and set these in Vercel, then redeploy:
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Key from Resend. Keep it secret |
+| `ORDER_EMAIL_FROM` | Sender on the verified domain, e.g. `TCoEFS Shop <shop@tcoefs-unijos.org>` |
+| `ORDER_EMAIL_TO` | Who is told (comma separated). Default: tcoefs@unijos.edu.ng |
+
+Without them orders still arrive in **Admin > Orders**; check it daily.
+
+`tests/shop.sql` checks the script on a scratch Postgres database. Never run it
+on the live one.
+
 ## Visitor statistics and Google Search Console
 
 - Statistics: in Vercel open the project, then **Analytics** and **Speed

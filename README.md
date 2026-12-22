@@ -59,6 +59,8 @@ and respect the visitor's reduced-motion setting.
   describe the decks and sessions in `lib/content/training-slides.ts`. The
   series page, viewer, and the links from each event and lesson follow from it.
 - **Spotlight and news tiles:** Admin > Spotlight & News.
+- **Shop:** Admin > Products (items, prices, stock) and Admin > Orders.
+  Setup and order emails: `supabase/README.md`, "Shop".
 - **Newsletter subscribers:** Admin > Subscribers.
 - **Videos and anything else:** edit
   `lib/content/field.ts` and `lib/content/videos.ts` (the videos page also
@@ -69,5 +71,5 @@ and respect the visitor's reduced-motion setting.
 ## Database setup (Supabase, once)
 
 Run these in Supabase > SQL Editor, in order: `schema.sql`, `cms.sql`,
-`team.sql`, `publications.sql`, `events.sql`, `subscribers.sql`, `stories.sql`. Details and environment variables:
+`team.sql`, `publications.sql`, `events.sql`, `subscribers.sql`, `stories.sql`, `shop.sql`. Details and environment variables:
 `supabase/README.md`.
