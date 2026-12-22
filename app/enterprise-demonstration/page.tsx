@@ -12,8 +12,7 @@ import { RevealImage } from "@/components/site/motion";
 export const metadata: Metadata = pageMeta({
   path: "/enterprise-demonstration",
   title: "Enterprise and Demonstration Farm",
-  description:
-    "Demonstration farmland, crop and livestock enterprise units at the TETFund Centre of Excellence in Food Security, University of Jos, where research is shown working on a commercial scale.",
+  description: "Demonstration farmland, crop and poultry units at TCoEFS, University of Jos, where research is shown working at a commercial scale.",
   image: "/field/farm-tractor.webp",
 });
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { ArrowRight, Download, MapPin } from "lucide-react";
 import { DotStrip, RAMP, StateMap, stateScale } from "@/components/data/nigeria-map";
+import { STATES_CSV_PATH } from "@/lib/data/states-csv";
 import { Term } from "@/components/site/term";
 import {
   HOME_STATE,
@@ -75,25 +76,6 @@ export function StateExplorer() {
     }
   };
 
-  const download = () => {
-    const head = ["State", "ISO code", "Zone", ...STATE_LAYERS.map((l) => `${l.title} (${l.unit}, ${l.year})`), "Stunting 2018 (%)"];
-    const lines = STATES.map((s) => [
-      s.name,
-      s.iso,
-      s.zone,
-      ...STATE_LAYERS.map((l) => l.v[s.iso] ?? ""),
-      STATE_LAYERS[0].prev?.v[s.iso] ?? "",
-    ]);
-    const cite = Object.values(SOURCES).map((x) => `"Source: ${x.name}. ${x.cite.replace(/"/g, "'")}"`);
-    const csv = [head, ...lines].map((r) => r.map((c) => (typeof c === "string" && /[",]/.test(c) ? `"${c}"` : c)).join(",")).join("\n");
-    const blob = new Blob([`${csv}\n\n${cite.join("\n")}\n"Compiled by TCoEFS, University of Jos: https://www.tcoefs-unijos.org/data"\n`], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "nigeria-states-food-security-tcoefs.csv";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  };
-
   const state = stateByIso(iso)!;
   const value = layer.v[iso];
   const rank = rankOf(layer, iso);
@@ -137,9 +119,9 @@ export function StateExplorer() {
               <option key={z}>{z}</option>
             ))}
           </select>
-          <button type="button" onClick={download} className="inline-flex min-h-10 items-center gap-1.5 rounded-[3px] px-3 text-[0.8125rem] font-semibold text-[#1a5fa8] ring-1 ring-inset ring-[#cfd5da] hover:bg-[#eef1f4]">
+          <a href={STATES_CSV_PATH} download="nigeria-states-food-security-tcoefs.csv" className="inline-flex min-h-10 items-center gap-1.5 rounded-[3px] px-3 text-[0.8125rem] font-semibold text-[#1a5fa8] ring-1 ring-inset ring-[#cfd5da] hover:bg-[#eef1f4]">
             <Download aria-hidden="true" className="size-4" /> CSV
-          </button>
+          </a>
         </div>
       </div>
 

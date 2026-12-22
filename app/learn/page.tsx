@@ -17,9 +17,8 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = pageMeta({
   path: "/learn",
-  title: "Learning Hub: Free Lessons in Food Security and Livestock",
-  description:
-    "Free lessons from the TETFund Centre of Excellence in Food Security, University of Jos: sheep and goat breeding and health, genetics, post-harvest management, value chains and Nigeria's food security data, with recorded webinars and short-course updates.",
+  title: "Free Lessons in Food Security and Livestock",
+  description: "Free lessons and recorded webinars on sheep and goat breeding, animal health, post-harvest management and Nigeria's food security data.",
   image: "/field/lai-training-group.webp",
   keywords: ["sheep and goat training Nigeria", "livestock webinar Nigeria", "post-harvest training Jos", "food security course Nigeria", "TCoEFS learning"],
 });

@@ -13,9 +13,8 @@ import { Reveal } from "@/components/site/motion";
 
 export const metadata: Metadata = pageMeta({
   path: "/programmes",
-  title: "Programmes",
-  description:
-    "Postgraduate degrees, research and innovation, and training and extension in food security and sustainable agriculture at the TETFund Centre of Excellence in Food Security, University of Jos, Nigeria.",
+  title: "Food Security Programmes",
+  description: "Postgraduate degrees, research, and practical training in food security and sustainable agriculture at TCoEFS, University of Jos, Nigeria.",
 });
 
 const pathways = [

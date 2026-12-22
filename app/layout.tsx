@@ -70,6 +70,7 @@ const organisationJsonLd = {
       email: "tcoefs@unijos.edu.ng",
       telephone: "+2348034377953",
       sameAs: SAME_AS,
+      contactPoint: { "@type": "ContactPoint", contactType: "General enquiries", email: "tcoefs@unijos.edu.ng", telephone: "+2348034377953", areaServed: "NG", availableLanguage: "English" },
       parentOrganization: {
         "@type": "CollegeOrUniversity",
         name: "University of Jos",
@@ -132,6 +133,11 @@ export default function RootLayout({
           href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com"
           crossOrigin=""
         />
+        <link rel="alternate" type="text/plain" title="Guide to this site for AI assistants" href="/llms.txt" />
+        {/* Sections fade in with scripts; without them, show everything. */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}.fold{grid-template-rows:1fr!important;visibility:visible!important;opacity:1!important}`}</style>
+        </noscript>
       </head>
       <body>
         <script

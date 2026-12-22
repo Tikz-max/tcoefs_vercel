@@ -21,6 +21,7 @@ import {
   rankOf,
   stateBySlug,
 } from "@/lib/data/nigeria-states";
+import { STATES_CSV_PATH } from "@/lib/data/states-csv";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -50,8 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     path: `/data/states/${st.slug}`,
     title,
-    description: `${full(st.name)} in numbers: ${fmtState(stunt, stunt.v[st.iso])} of children under five stunted (NDHS 2023-24), with wasting, underweight, multidimensional poverty, food inflation and a population of ${fmtState(pop, pop.v[st.iso])}, ranked against Nigeria's 36 states and the FCT.`,
-    image: "/field/planting-2026-rows.webp",
+    description: `${fmtState(stunt, stunt.v[st.iso])} of children under five in ${full(st.name)} are stunted. See wasting, poverty, food inflation and population (${fmtState(pop, pop.v[st.iso])}), ranked by state.`,
+    image: null,
     keywords: [`${st.name} stunting`, `${st.name} malnutrition`, `${st.name} food inflation`, `${st.name} poverty`, `${st.name} population`],
   });
 }
@@ -83,6 +84,8 @@ export default async function StatePage({ params }: Props) {
     spatialCoverage: { "@type": "Place", name: `${full(st.name)}, Nigeria`, identifier: st.iso },
     variableMeasured: STATE_LAYERS.map((l) => l.title),
     isBasedOn: Object.values(SOURCES).map((s) => s.href),
+    isAccessibleForFree: true,
+    distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `https://www.tcoefs-unijos.org${STATES_CSV_PATH}` }],
   };
 
   return (
@@ -93,7 +96,7 @@ export default async function StatePage({ params }: Props) {
         <PageHero
           crumbs={[{ label: "Food security data", href: "/data" }, { label: "States", href: "/data#states" }, { label: st.name }]}
           title={`${st.name} *in numbers.*`}
-          lede={`Child nutrition, poverty, food prices and population in ${full(st.name)}, set against Nigeria's other 36 states and the FCT.`}
+          lede={`Child nutrition, poverty, food prices and population in ${full(st.name)}, set against the rest of Nigeria's 36 states and the FCT.`}
           meta={[st.zone, `Capital: ${st.capital}`, `${fmtState(pop, pop.v[st.iso])} people (2022 projection)`]}
         />
 

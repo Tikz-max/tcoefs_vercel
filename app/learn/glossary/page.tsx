@@ -10,9 +10,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   path: "/learn/glossary",
-  title: "Food Security Glossary: Stunting, Wasting, MPI and More",
-  description:
-    "Plain-language definitions of the food security, nutrition, poverty and livestock terms used by the TETFund Centre of Excellence in Food Security, University of Jos: stunting, wasting, undernourishment, food insecurity, multidimensional poverty, food inflation and more.",
+  title: "Food Security Glossary: Stunting, Wasting, MPI",
+  description: "Plain-language definitions of food security, stunting, wasting, undernourishment, multidimensional poverty, food inflation and more.",
   keywords: ["stunting meaning", "wasting definition", "food security definition", "multidimensional poverty index", "food inflation Nigeria meaning"],
 });
 

@@ -9,8 +9,7 @@ import photos from "@/lib/content/gallery.json";
 export const metadata: Metadata = pageMeta({
   path: "/gallery",
   title: "Photo Gallery",
-  description:
-    "Photographs of the TETFund Centre of Excellence in Food Security at work: the research farm, sheep and goat programme, laboratories, training, students and partners, 2025 to 2026.",
+  description: "Photographs of TCoEFS at work: the research farm, sheep and goat programme, laboratories, training, students and partners, 2025 to 2026.",
 });
 
 export default function GalleryPage() {

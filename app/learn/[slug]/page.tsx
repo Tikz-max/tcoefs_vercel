@@ -9,7 +9,7 @@ import { DoneButton, LessonPlayer, LessonTick, TrackProgress } from "@/component
 import { ButtonLink } from "@/components/site/ui";
 import { ALL_LESSONS, lessonBySlug } from "@/lib/content/learn";
 import { getEvent } from "@/lib/content/events-server";
-import { pageMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, ldJson, pageMeta } from "@/lib/seo";
 import { SlidesCard } from "@/components/site/slides-card";
 import { slidesForEvent } from "@/lib/content/training-slides";
 
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     path: `/learn/${slug}`,
     title: `${d.lesson.title}: free lesson`,
-    description: d.summary.slice(0, 300),
+    description: d.summary,
     image: d.event?.flyer ?? d.event?.photos[0] ?? d.lesson.track.image,
   });
 }
@@ -80,7 +80,7 @@ export default async function LessonPage({ params }: Props) {
     <>
       <Navbar />
       <main id="main" className="bg-paper">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={ldJson([jsonLd, breadcrumbJsonLd([{ label: "Learning hub", href: "/learn" }, { label: lesson.title }], `/learn/${slug}`)])} />
         <div className="shell pb-20 pt-6 sm:pt-8 lg:pb-28">
           <nav aria-label="Breadcrumb" className="text-[0.875rem] text-stone">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">

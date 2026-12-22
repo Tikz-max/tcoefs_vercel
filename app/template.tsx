@@ -1,17 +1,17 @@
 "use client";
 
-import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
-/** A short fade when moving between pages. */
+let visited = false;
+
+/**
+ * A short fade when moving between pages. The first page is sent fully
+ * visible: a fade there would hide it until the scripts have loaded.
+ */
 export default function Template({ children }: { children: ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
-    >
-      {children}
-    </motion.div>
-  );
+  const [fade] = useState(() => visited);
+  useEffect(() => {
+    visited = true;
+  }, []);
+  return <div className={fade ? "page-fade" : undefined}>{children}</div>;
 }

@@ -114,6 +114,7 @@ export function Footer() {
                       <Link href={p.href!} className="text-[0.9375rem] text-white/70 hover:text-white">{p.label}</Link>
                     </li>
                   ))}
+                  <li><Link href="/faq" className="text-[0.9375rem] text-white/70 hover:text-white">Questions and answers</Link></li>
                   <li><Link href="/contact" className="text-[0.9375rem] text-white/70 hover:text-white">Contact</Link></li>
                 </>
               )}

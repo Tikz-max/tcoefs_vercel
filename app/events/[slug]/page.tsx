@@ -10,6 +10,7 @@ import { AddToCalendar, EventWhen } from "@/components/site/add-to-calendar";
 import { SlidesCard } from "@/components/site/slides-card";
 import { eventTimes, googleCalendarUrl, outlookCalendarUrl } from "@/lib/content/calendar";
 import { getEvent, getEvents } from "@/lib/content/events-server";
+import { DEFAULT_SHARE_IMAGE, breadcrumbJsonLd, ldJson, seoDescription, seoTitle } from "@/lib/seo";
 import { builtInEvents, coverOf, eventDate, isUpcoming } from "@/lib/content/events";
 
 const SITE = "https://www.tcoefs-unijos.org";
@@ -29,9 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const e = await getEvent(slug);
   if (!e) return { title: "Event" };
   const cover = coverOf(e);
-  const description = `${eventDate(e)}${e.time ? `, ${e.time}` : ""} · ${e.place}. ${e.summary}`.slice(0, 300);
+  const description = seoDescription(`${eventDate(e)}, ${e.place}. ${e.summary}`);
   return {
-    title: e.title,
+    title: { absolute: seoTitle(e.title) },
     description,
     alternates: { canonical: `/events/${e.slug}` },
     openGraph: {
@@ -39,9 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: e.title,
       description,
       url: `/events/${e.slug}`,
-      ...(cover ? { images: [{ url: cover }] } : {}),
+      images: [{ url: cover ?? DEFAULT_SHARE_IMAGE }],
     },
-    twitter: { card: cover ? "summary_large_image" : "summary", title: e.title, description },
+    twitter: { card: "summary_large_image", title: e.title, description },
   };
 }
 
@@ -80,7 +81,7 @@ export default async function EventPage({ params }: Props) {
     <>
       <Navbar />
       <main id="main">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={ldJson([ld, breadcrumbJsonLd([{ label: "Events", href: "/events" }, { label: e.title }], `/events/${e.slug}`)])} />
 
         {/* Header */}
         <section className="relative isolate bg-forest text-white">

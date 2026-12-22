@@ -34,9 +34,8 @@ import { Reveal, SplitText, Stagger } from "@/components/site/motion";
 
 export const metadata: Metadata = pageMeta({
   path: "/partnerships",
-  title: "Partnerships",
-  description:
-    "National and international partners of the TETFund Centre of Excellence in Food Security, University of Jos, including U.S. Livestock Genetics Export, Kansas State University, Plateau State Government and NVRI Vom.",
+  title: "Partners and Partnerships",
+  description: "National and international partners of TCoEFS, University of Jos, including USLGE, SAA, GIZ and Plateau State Government, and how to join them.",
 });
 
 const modelItems = [

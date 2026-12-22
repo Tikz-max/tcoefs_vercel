@@ -16,9 +16,8 @@ import { CtaPanel, FeatureGrid, P, SplitFeature } from "@/components/site/blocks
 
 export const metadata: Metadata = pageMeta({
   path: "/programmes/research-innovation",
-  title: "Research Areas",
-  description:
-    "Research areas of the TETFund Centre of Excellence in Food Security: climate-smart agriculture, livestock productivity and genetics, seed systems, post-harvest value addition and food systems economics in Nigeria.",
+  title: "Food Security Research Areas",
+  description: "What we research: climate-smart agriculture, livestock genetics, seed systems, post-harvest losses and food economics in Nigeria.",
 });
 
 const researchAreas = [

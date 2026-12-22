@@ -12,6 +12,7 @@ import { getTeamProfile, getTeamProfiles } from "@/lib/content/team";
 import { leadershipProfiles } from "@/lib/data/leadership";
 import { getPublications, hasPage } from "@/lib/content/publications";
 import { slugOf } from "@/lib/publications/shared";
+import { DEFAULT_SHARE_IMAGE, breadcrumbJsonLd, ldJson, seoDescription, seoTitle } from "@/lib/seo";
 
 export const revalidate = 300;
 // Profiles added from the admin after the last build are rendered on demand.
@@ -34,16 +35,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const profile = await getTeamProfile(slug);
   if (!profile) return { title: "Leadership Profile" };
-  const description = `${profile.name} - ${profile.roleAtCentre ?? profile.role}, ${profile.specialization}.`;
+  const description = seoDescription(`${profile.name}, ${profile.roleAtCentre ?? profile.role} at TCoEFS, University of Jos. ${profile.specialization}.`);
   return {
-    title: `${profile.name} | Leadership and Scientific Team`,
+    title: { absolute: seoTitle(profile.name) },
     description,
     alternates: { canonical: `/about/leadership/${profile.slug}` },
     openGraph: {
       title: profile.name,
       description,
       type: "profile",
-      ...(profile.image ? { images: [{ url: profile.image }] } : {}),
+      images: [{ url: profile.image ?? DEFAULT_SHARE_IMAGE }],
     },
   };
 }
@@ -135,7 +136,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personLd).replace(/</g, "\\u003c"),
+            ...ldJson([personLd, breadcrumbJsonLd([{ label: "Our people", href: "/about/leadership" }, { label: profile.name }], `/about/leadership/${profile.slug}`)]),
           }}
         />
         <section className="grain relative overflow-hidden bg-forest text-white">

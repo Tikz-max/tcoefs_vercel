@@ -1,16 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { EASE, Reveal } from "@/components/site/motion";
-
-export type Cluster = {
-  id: string;
-  number: string;
-  name: string;
-  focus: string;
-  programmes: { title: string; degrees: string[] }[];
-};
+import { Reveal } from "@/components/site/motion";
+import type { Cluster } from "@/lib/content/programmes";
 
 const degreeTone: Record<string, string> = {
   PGD: "border-ink/25 text-ink",
@@ -70,16 +62,8 @@ export function ClusterAccordion({ clusters }: { clusters: Cluster[] }) {
                   </span>
                 </button>
               </h3>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    id={`${cluster.id}-panel`}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.65, ease: EASE }}
-                    className="overflow-hidden"
-                  >
+              <div id={`${cluster.id}-panel`} className={`fold ${isOpen ? "is-open" : ""}`}>
+                <div>
                     <ul className="grid gap-px pb-10 lg:grid-cols-12 lg:gap-x-10">
                       <li className="hidden lg:col-span-1 lg:block" />
                       <li className="lg:col-span-10">
@@ -111,9 +95,8 @@ export function ClusterAccordion({ clusters }: { clusters: Cluster[] }) {
                         </ul>
                       </li>
                     </ul>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                </div>
+              </div>
             </div>
           </Reveal>
         );

@@ -6,18 +6,18 @@ import { ButtonLink, Section, SectionHeader } from "@/components/site/ui";
 import { CtaPanel } from "@/components/site/blocks";
 import { IndicatorExplorer } from "@/components/data/indicator-explorer";
 import { StateExplorer } from "@/components/data/state-explorer";
-import { BOUNDARIES, SOURCES, STATES } from "@/lib/data/nigeria-states";
+import { BOUNDARIES, SOURCES, STATES, STATE_LAYERS } from "@/lib/data/nigeria-states";
 import Link from "next/link";
 import { formatValue, getFoodSecurity, latest, longDate } from "@/lib/data/food-security";
-import { pageMeta } from "@/lib/seo";
+import { STATES_CSV_PATH } from "@/lib/data/states-csv";
+import { SITE_URL, ldJson, pageMeta } from "@/lib/seo";
 
 export const revalidate = 86400;
 
 export const metadata: Metadata = pageMeta({
   path: "/data",
-  title: "Food Security in Numbers: Nigeria's States, Africa and the World",
-  description:
-    "Nigeria's food security statistics by state and against Sub-Saharan Africa and the world: an interactive map of child stunting, wasting, poverty, food inflation and population in all 36 states and the FCT, plus undernourishment, food production and cereal yield from FAO and World Bank open data.",
+  title: "Nigeria Food Security Statistics by State",
+  description: "Child stunting, wasting, poverty and food inflation in Nigeria's 36 states and the FCT on one map, with hunger and farming figures beside the world's.",
   image: "/field/planting-2026-rows.webp",
   keywords: ["Nigeria food security statistics", "stunting by state Nigeria", "Nigeria states map malnutrition", "food inflation by state Nigeria", "undernourishment Nigeria", "food insecurity Nigeria", "FAO data Nigeria", "cereal yield Nigeria"],
 });
@@ -57,16 +57,31 @@ export default async function DataPage() {
     variableMeasured: indicators.map((i) => i.title),
   };
 
+  const statesJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Food security and nutrition in Nigeria's 36 states and the FCT",
+    description:
+      "Child stunting, wasting and underweight (NDHS 2023-24), multidimensional poverty (global MPI), food inflation (NBS) and population for each of Nigeria's 36 states and the Federal Capital Territory, compiled in one table by TCoEFS, University of Jos.",
+    url: `${SITE_URL}/data`,
+    creator: { "@id": `${SITE_URL}/#organization` },
+    isAccessibleForFree: true,
+    spatialCoverage: { "@type": "Place", name: "Nigeria" },
+    variableMeasured: STATE_LAYERS.map((l) => l.title),
+    isBasedOn: Object.values(SOURCES).map((x) => x.href),
+    distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${STATES_CSV_PATH}` }],
+  };
+
   return (
     <>
       <Navbar />
       <main id="main">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={ldJson([datasetJsonLd, statesJsonLd])} />
         <PageHero
           crumbs={[{ label: "Research", href: "/programmes/research-innovation" }, { label: "Food security data" }]}
           title="Food security in *numbers.*"
           lede="How Nigeria's 36 states and the FCT compare on child nutrition, poverty and food prices, and how Nigeria compares with Sub-Saharan Africa and the world on hunger, food production and farming."
-          meta={["37 states and the FCT mapped", `World figures to ${newest}`, "Sources: NDHS, OPHI, NBS, FAO, World Bank"]}
+          meta={["36 states and the FCT mapped", `World figures to ${newest}`, "Sources: NDHS, OPHI, NBS, FAO, World Bank"]}
           image="/field/planting-2026-rows.webp"
           imageAlt="Rows of young crops on the Centre's research farm"
           imagePosition="center 60%"

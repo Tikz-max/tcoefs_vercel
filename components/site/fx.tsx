@@ -3,7 +3,7 @@
 // Shared motion and display pieces: kinetic headline, reveal, count-up,
 // partner marquee and swipeable rail.
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { needsDarkTile } from "@/lib/partner-logos";
@@ -25,7 +25,6 @@ export function Kinetic({
   as?: "h1" | "h2" | "p";
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
   // While the page is machine-translated, whole sentences translate far
   // better than words in separate boxes, so the headline is plain text.
   const [plain, setPlain] = useState(false);
@@ -53,16 +52,13 @@ export function Kinetic({
             {words.map((w) => {
               const n = i++;
               return (
-                <span key={`${p}-${n}`} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-                  <motion.span
-                    className="inline-block"
-                    initial={reduce ? false : { y: "105%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.8, ease: EASE, delay: delay + n * 0.06 }}
-                  >
-                    {w}&nbsp;
-                  </motion.span>
-                </span>
+                <Fragment key={`${p}-${n}`}>
+                  <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                    <span className="kinetic-word" style={{ animationDelay: `${(delay + n * 0.06).toFixed(2)}s` }}>
+                      {w}
+                    </span>
+                  </span>{" "}
+                </Fragment>
               );
             })}
           </span>

@@ -23,14 +23,9 @@ export const metadata: Metadata = {
   ...pageMeta({
     path: "/",
     title: "TETFund Centre of Excellence in Food Security, University of Jos",
-    description:
-      "The TETFund Centre of Excellence in Food Security (TCoEFS), University of Jos, Nigeria: research, postgraduate training, livestock breeding, climate-smart agriculture and partnerships for food security in Nigeria and Africa.",
+    description: "TCoEFS at the University of Jos: food security research, MSc programmes, livestock breeding and farmer training in Plateau State, Nigeria.",
   }),
-  title: { absolute: "TETFund Centre of Excellence in Food Security (TCoEFS) | University of Jos, Nigeria" },
 };
-const homeTitle = "TETFund Centre of Excellence in Food Security (TCoEFS), University of Jos";
-metadata.openGraph = { ...metadata.openGraph, title: homeTitle };
-metadata.twitter = { ...metadata.twitter, title: homeTitle };
 
 // Refresh at most every five minutes; the admin also refreshes it on save.
 export const revalidate = 300;
