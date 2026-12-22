@@ -8,6 +8,9 @@ const summary = (s: string, n = 220) => {
   const t = s.replace(/\s+/g, " ").trim();
   if (t.length <= n) return t;
   const cut = t.slice(0, n);
+  // Stop at the end of a sentence where there is one, rather than mid-thought.
+  const stop = cut.lastIndexOf(". ");
+  if (stop > 90) return cut.slice(0, stop + 1);
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 };
 

@@ -17,7 +17,7 @@ function Brand({ light = false }: { light?: boolean }) {
     <Link
       href="/"
       aria-label="TETFund Centre of Excellence in Food Security (TCoEFS), University of Jos: home"
-      className="group flex min-w-0 shrink-0 items-center gap-3 sm:gap-3.5"
+      className="group flex min-w-0 shrink-0 max-[374px]:shrink max-[374px]:gap-2 items-center gap-3 sm:gap-3.5"
     >
       <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white p-1 shadow-[0_0_0_1px_rgb(12_31_22_/_0.1)] sm:size-12">
         <Image src="/brand/tcoefs-logo.png" alt="" width={104} height={90} priority className="h-auto w-full" />
@@ -371,9 +371,9 @@ export default function Navbar() {
         className={`glass-bar absolute inset-0 border-b border-line transition-[box-shadow] duration-200 ${scrolled ? "is-scrolled shadow-[0_8px_24px_-16px_rgb(12_31_22_/_0.3)]" : ""}`}
       />
       <div className="relative">
-        <div className="shell flex h-[4.75rem] items-stretch justify-between gap-6">
+        <div className="shell flex h-[4.75rem] items-stretch justify-between gap-6 max-[374px]:gap-2">
           <Brand />
-          <div className="flex items-center gap-3 xl:items-stretch xl:gap-4">
+          <div className="flex items-center gap-3 max-[374px]:gap-2 xl:items-stretch xl:gap-4">
             <DesktopNav pathname={pathname} />
             <div className="flex items-center">
               <SiteSearch />

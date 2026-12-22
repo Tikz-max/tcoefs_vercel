@@ -327,6 +327,51 @@
         color: var(--color-ink);
     }
 
+    /* Words on a photograph: a deep green fade that starts just above the words
+       and is solid at the foot. It grows with them, so they always read clearly
+       and the photograph above stays bright. */
+    .on-photo {
+        position: relative;
+        isolation: isolate;
+        --rise: 7rem;
+    }
+    .on-photo::before {
+        content: "";
+        position: absolute;
+        inset: calc(-1 * var(--rise)) 0 0;
+        z-index: -1;
+        pointer-events: none;
+        background: linear-gradient(
+            to top,
+            rgb(8 32 21 / 0.96) 0%,
+            rgb(8 32 21 / 0.88) 30%,
+            rgb(8 32 21 / 0.68) calc(100% - var(--rise)),
+            rgb(8 32 21 / 0.24) calc(100% - var(--rise) * 0.45),
+            rgb(8 32 21 / 0) 100%
+        );
+    }
+
+    /* Wide screens: full strength behind the words on the left and along the foot
+       (--foot), lighter on the right so the people in the picture stay clear. */
+    @media (min-width: 1024px) {
+        .on-photo-wide {
+            --solid: 48%;
+            --light: 78%;
+        }
+        .on-photo-wide::before {
+            mask-image:
+                linear-gradient(to right, #000 var(--solid), rgb(0 0 0 / 0.25) var(--light)),
+                linear-gradient(to top, #000 var(--foot, 0rem), transparent calc(var(--foot, 0rem) + 5rem));
+        }
+    }
+
+    @media (min-width: 1280px) {
+        .on-photo-wide {
+            --solid: 36%;
+            --light: 66%;
+        }
+    }
+
     /* Plain underline on hover */
     .link-draw {
         text-decoration: underline;

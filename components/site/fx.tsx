@@ -123,40 +123,42 @@ export const partners = [
   { src: "/partners/color/ecofarms-agro.png", alt: "EcoFarms and Agro Services" },
 ];
 
-/** Partner logos drifting sideways; stops on hover and for reduced motion. */
-export function LogoMarquee({ tone = "light" }: { tone?: "light" | "dark" }) {
-  const row = [...partners, ...partners];
+/** Every partner's logo, still and in full, in even tiles. */
+export function PartnerLogos() {
   return (
-    <div className="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-      <div className="flex w-max animate-marquee gap-4 [--marquee-duration:40s] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
-        {row.map((p, i) => (
-          <div
-            key={`${p.alt}-${i}`}
-            className={`flex h-20 w-48 shrink-0 items-center justify-center rounded-xl px-6 ${needsDarkTile(p.src) ? "bg-forest" : tone === "dark" ? "bg-white" : "border border-black/[0.06] bg-white"}`}
-            aria-hidden={i >= partners.length}
-          >
-            <Image src={p.src} alt={i >= partners.length ? "" : p.alt} width={160} height={56} className="max-h-11 w-auto object-contain" />
-          </div>
-        ))}
-      </div>
-    </div>
+    <ul className="flex flex-wrap justify-center gap-3 sm:gap-4">
+      {partners.map((p) => (
+        <li
+          key={p.alt}
+          className={`flex h-20 w-[calc((100%-0.75rem)/2)] items-center justify-center rounded-[8px] px-4 sm:h-24 sm:w-[calc((100%-2rem)/3)] sm:px-6 lg:w-[calc((100%-4rem)/5)] ${needsDarkTile(p.src) ? "bg-forest" : "border border-line bg-white"}`}
+        >
+          <Image src={p.src} alt={p.alt} width={180} height={64} className="max-h-12 w-auto max-w-full object-contain sm:max-h-16" />
+        </li>
+      ))}
+    </ul>
   );
 }
 
 /** Horizontal, swipeable row with previous/next buttons. */
-export function Rail({ children, label, tone = "light" }: { children: ReactNode; label: string; tone?: "light" | "dark" }) {
+export function Rail({ children, label, heading, links, tone = "light" }: { children: ReactNode; label: string; heading?: ReactNode; links?: ReactNode; tone?: "light" | "dark" }) {
   const ref = useRef<HTMLDivElement>(null);
   const go = (d: number) => ref.current?.scrollBy({ left: d * ref.current.clientWidth * 0.8, behavior: "smooth" });
   const btn = tone === "dark" ? "border-white/20 text-white hover:bg-white/10" : "border-black/15 text-[#0c1f16] hover:bg-black/5";
   return (
     <div>
-      <div className="mb-6 flex justify-end gap-2">
+      <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        {heading}
+        <div className="flex items-center justify-between gap-6 lg:justify-end">
+          {links}
+          <div className="flex shrink-0 gap-2">
         <button type="button" onClick={() => go(-1)} aria-label={`Previous ${label}`} className={`grid size-11 place-items-center rounded-full border ${btn}`}>
           <ChevronLeft className="size-5" />
         </button>
         <button type="button" onClick={() => go(1)} aria-label={`Next ${label}`} className={`grid size-11 place-items-center rounded-full border ${btn}`}>
           <ChevronRight className="size-5" />
         </button>
+          </div>
+        </div>
       </div>
       <div ref={ref} className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {children}

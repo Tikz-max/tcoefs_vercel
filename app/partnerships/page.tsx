@@ -396,10 +396,12 @@ export default function PartnershipsPage() {
               <p className="eyebrow mb-3 text-sage">Partnerships desk</p>
               <a
                 href="mailto:partnerships@tcoefs-unijos.org"
-                className="group break-all font-display text-[1.25rem] text-white"
+                className="group font-display text-[1.0625rem] text-white"
               >
                 <span className="link-draw pb-0.5">
-                  partnerships@tcoefs-unijos.org
+                  partnerships@
+                  <wbr />
+                  tcoefs-unijos.org
                 </span>
               </a>
             </div>

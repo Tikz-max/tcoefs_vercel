@@ -33,13 +33,17 @@ export function SpotlightRail() {
   return (
     <section aria-labelledby="spotlight-rail" className="border-t border-line bg-mist py-20 sm:py-24">
       <div className="shell">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <Rail
+          label="stories"
+          heading={
           <div>
             <p className="eyebrow text-pine">News</p>
             <h2 id="spotlight-rail" className="display title-caps display-lg mt-2 text-forest">
               <CapsTitle text="*Latest* from the Centre" />
             </h2>
           </div>
+          }
+          links={
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.975rem] font-semibold">
             <Link href="/gallery" className="text-pine underline-offset-4 hover:underline">
               Photo gallery
@@ -48,19 +52,17 @@ export function SpotlightRail() {
               All stories <ArrowUpRight className="size-4" />
             </a>
           </div>
-        </div>
-        <div className="mt-2">
-          <Rail label="stories">
+          }
+        >
             {fieldNotes.map((n) => (
-              <article key={n.title} className="group relative h-[24rem] w-[18.5rem] shrink-0 snap-start overflow-hidden rounded-[8px] text-white transition-transform duration-300 has-[a:hover]:-translate-y-0.5 has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-pine sm:w-[21rem]">
+              <article key={n.title} className="group relative h-[25rem] w-[82%] shrink-0 snap-start overflow-hidden rounded-[8px] text-white transition-transform duration-300 has-[a:hover]:-translate-y-0.5 has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-pine sm:w-[calc((100%-1.25rem)/2)] md:w-[calc((100%-2.5rem)/3)] xl:w-[calc((100%-3.75rem)/4)]">
                 {n.href && (
                   <a href={n.href} {...(/^https?:/.test(n.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="absolute inset-0 z-10 outline-none">
                     <span className="sr-only">{n.title}</span>
                   </a>
                 )}
-                <Image src={n.image} alt={n.alt} fill sizes="336px" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                <div className="absolute inset-x-5 bottom-5">
+                <Image src={n.image} alt={n.alt} fill sizes="(min-width:1280px) 300px, (min-width:768px) 31vw, 82vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+                <div className="on-photo absolute inset-x-0 bottom-0 px-5 pb-5 [--rise:4.5rem]">
                   <span className="rounded-full bg-lime px-2.5 py-1 text-[0.75rem] font-semibold text-ink">{n.date}</span>
                   <h3 className="mt-3 font-display text-[1.25rem] font-bold leading-snug tracking-[-0.02em]">
                     {n.title}
@@ -74,8 +76,7 @@ export function SpotlightRail() {
                 </div>
               </article>
             ))}
-          </Rail>
-        </div>
+        </Rail>
       </div>
     </section>
   );

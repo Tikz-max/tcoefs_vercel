@@ -37,14 +37,16 @@ export default function Events({ events }: { events: CentreEvent[] }) {
             return (
               <li key={e.slug}>
                 <Link href={`/events/${e.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[8px] bg-white shadow-[0_1px_2px_rgba(11,42,28,0.06)] transition-transform duration-300 hover:-translate-y-0.5">
-                  <span className="relative block aspect-[16/10] overflow-hidden bg-cloud">
+                  <span className="relative isolate block aspect-[16/10] overflow-hidden bg-cloud">
+                    {/* A flyer is shown whole, on a soft blur of itself */}
+                    {img && flyer && <SafeImage src={img} alt="" fill sizes="160px" className="scale-125 object-cover opacity-60 blur-xl" />}
                     {img && (
                       <SafeImage
                         src={img}
                         alt=""
                         fill
                         sizes="(min-width:768px) 31vw, 100vw"
-                        className={`object-cover transition-transform duration-700 group-hover:scale-[1.03] ${flyer ? "object-top" : ""}`}
+                        className={`transition-transform duration-700 group-hover:scale-[1.03] ${flyer ? "object-contain object-[78%_50%] py-3" : "object-cover"}`}
                       />
                     )}
                     <span className={`absolute left-4 top-4 rounded-full px-3 py-1 text-[0.75rem] font-bold uppercase tracking-[0.06em] ${soon ? "bg-lime text-ink" : "bg-white/90 text-stone"}`}>

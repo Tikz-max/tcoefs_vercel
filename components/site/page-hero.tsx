@@ -75,11 +75,11 @@ export function PageHero({
                 style={{ objectPosition: imagePosition }}
               />
               <style>{`@keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}`}</style>
-              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06170e]/95 via-[#06170e]/55 to-[#06170e]/5" />
             </>
           )}
 
-          <div className={`flex flex-col justify-end px-6 sm:px-10 lg:px-14 ${image ? "min-h-[min(30rem,64svh)] pb-10 pt-24 sm:pb-12" : "pb-12 pt-12 sm:pb-14 sm:pt-16"}`}>
+          <div className={`flex flex-col justify-end ${image ? "min-h-[min(30rem,64svh)] pt-24" : ""}`}>
+            <div className={`px-6 sm:px-10 lg:px-14 ${image ? "on-photo on-photo-wide pb-10 sm:pb-12" : "pb-12 pt-12 sm:pb-14 sm:pt-16"}`}>
             <Kinetic
               text={clean}
               className="max-w-4xl text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.15] tracking-[-0.01em] text-white/95"
@@ -97,6 +97,7 @@ export function PageHero({
               </ul>
             )}
             {children}
+            </div>
           </div>
         </div>
       </div>

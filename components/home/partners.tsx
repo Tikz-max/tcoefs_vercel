@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { LogoMarquee } from "@/components/site/fx";
+import { PartnerLogos } from "@/components/site/fx";
 import { CapsTitle } from "@/components/site/ui";
 
-/** The Centre's funder, host and partners as a slow row of logos. */
+/** The Centre's funder, host and partners as a set of logos. */
 export default function Partners() {
   return (
     <section aria-labelledby="partners-title" className="border-t border-line bg-white py-20 sm:py-24">
@@ -16,12 +16,12 @@ export default function Partners() {
               From Plateau State to the United States: government, universities, development agencies and industry.
             </p>
           </div>
-          <Link href="/partnerships" className="link-rule self-start text-[0.9375rem] font-bold text-leaf md:self-auto">
+          <Link href="/partnerships" className="link-rule shrink-0 self-start text-[0.9375rem] font-bold text-leaf md:self-auto">
             Partner with us
           </Link>
         </div>
         <div className="mt-10">
-          <LogoMarquee />
+          <PartnerLogos />
         </div>
       </div>
     </section>

@@ -22,6 +22,14 @@ export type HeroLink = { kicker: string; title: string; href: string; image: str
 export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; more?: HeroLink[] }) {
   const n = slides.length;
   const [current, setCurrent] = useState(0);
+  // The photograph on its way out stays in full underneath while the next one
+  // fades in over it, so two half-clear pictures never mix.
+  const [shown, setShown] = useState(0);
+  const [previous, setPrevious] = useState<number | null>(null);
+  if (shown !== current) {
+    setPrevious(shown);
+    setShown(current);
+  }
   const [stopped, setStopped] = useState(false); // pause button
   const [holding, setHolding] = useState(false); // hover or focus
   const [reduced, setReduced] = useState(false);
@@ -60,7 +68,7 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
         <section
           aria-roledescription="carousel"
           aria-label="The Centre at work"
-          className="relative isolate h-[clamp(30rem,calc(100svh-12rem),40rem)] lg:h-[clamp(38rem,calc(100svh-8.5rem),54rem)]"
+          className="relative isolate overflow-hidden max-[374px]:min-h-[39rem] min-[375px]:max-sm:min-h-[33rem] h-[clamp(30rem,calc(100svh-12rem),40rem)] lg:h-[clamp(38rem,calc(100svh-8.5rem),54rem)]"
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") go(1);
             if (e.key === "ArrowLeft") go(-1);
@@ -79,7 +87,7 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
             <div
               key={`${s.src}-${i}`}
               aria-hidden={i !== current}
-              className={`absolute inset-0 -z-10 transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none ${i === current ? "opacity-100" : "opacity-0"}`}
+              className={`absolute inset-0 ${i === current ? "-z-10 opacity-100 transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none" : i === previous ? "-z-20 opacity-100" : "-z-30 opacity-0"}`}
             >
               {(loaded.has(i) || i === current) && (
               <SafeImage
@@ -89,24 +97,23 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
                 priority={i === 0}
                 quality={75}
                 sizes="(min-width:1344px) 1280px, 100vw"
-                className={`object-cover ${i === current ? "animate-[settle_8s_ease-out_forwards]" : ""} motion-reduce:animate-none`}
+                className={`object-cover ${i === current || i === previous ? "animate-[settle_8s_ease-out_forwards]" : ""} motion-reduce:animate-none`}
               />
               )}
             </div>
           ))}
           <style>{`@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06170e]/90 via-[#06170e]/35 to-transparent lg:bg-gradient-to-r lg:from-[#06170e]/75 lg:via-[#06170e]/25" />
 
           <div
-            className={`flex h-full flex-col justify-end px-6 pb-7 sm:px-10 sm:pb-9 lg:px-14 ${more.length > 0 ? "lg:pb-[12.5rem]" : "lg:pb-12"}`}
+            className="flex h-full flex-col justify-end"
             onMouseEnter={() => setHolding(true)}
             onMouseLeave={() => setHolding(false)}
             onFocusCapture={() => setHolding(true)}
             onBlurCapture={() => setHolding(false)}
           >
-            <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+            <div className={`on-photo on-photo-wide flex flex-col gap-7 px-6 pb-7 sm:px-10 sm:pb-9 lg:flex-row lg:items-end lg:justify-between lg:px-14 ${more.length > 0 ? "lg:pb-[12.5rem] lg:[--foot:13rem]" : "lg:pb-12 lg:[--foot:4rem]"}`}>
               <div className="max-w-2xl">
-                <p className="eyebrow text-white/80">TETFund Centre of Excellence in Food Security, University of Jos</p>
+                <p className="eyebrow text-white">TETFund Centre of Excellence in Food Security, University of Jos</p>
                 <Kinetic
                   text="Where Nigeria's next harvest is researched"
                   className="mt-3 max-w-xl text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.15] tracking-[-0.01em] text-white"
@@ -127,7 +134,7 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
               {n > 1 && (
                 <div className="flex items-center gap-3 lg:w-[17rem]">
                   <span className="text-[0.875rem] font-bold tabular-nums text-white">
-                    {pad(current + 1)} <span className="text-white/55">/ {pad(n)}</span>
+                    {pad(current + 1)} <span className="text-white/80">/ {pad(n)}</span>
                   </span>
                   <span aria-hidden="true" className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-white/30 sm:hidden">
                     <span className="absolute inset-y-0 left-0 bg-white transition-[width] duration-500" style={{ width: `${((current + 1) / n) * 100}%` }} />
@@ -179,13 +186,16 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
 
         {/* More from the Centre: three pointers into the site */}
         {more.length > 0 && (
-          <div className="border-t border-white/10 px-6 py-6 sm:px-10 lg:absolute lg:inset-x-0 lg:bottom-0 lg:border-white/15 lg:bg-[#06170e]/60 lg:px-14 lg:py-7 lg:backdrop-blur-md">
-            <h2 className="eyebrow text-lime">More from the Centre</h2>
-            <ul className="mt-4 grid gap-5 md:grid-cols-3 md:gap-8">
+          <div className="border-t border-white/10 px-6 py-6 sm:px-10 lg:absolute lg:inset-x-0 lg:bottom-0 lg:border-0 lg:px-14 lg:pb-9 lg:pt-0">
+            <div className="flex items-center gap-4">
+              <h2 className="eyebrow shrink-0 text-lime">More from the Centre</h2>
+              <span aria-hidden="true" className="h-px flex-1 bg-white/25" />
+            </div>
+            <ul className="mt-5 grid gap-5 md:grid-cols-3 md:gap-8">
               {more.map((m) => {
                 const inner = (
                   <>
-                    <span className="relative block h-[4.5rem] w-[6.5rem] shrink-0 overflow-hidden rounded-[6px] bg-white/10">
+                    <span className="relative block h-[4.5rem] w-[6.5rem] shrink-0 md:max-lg:h-12 md:max-lg:w-[4.25rem] overflow-hidden rounded-[6px] bg-white/10">
                       <SafeImage src={m.image} alt="" fill sizes="104px" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                     </span>
                     <span className="min-w-0">
@@ -197,9 +207,9 @@ export default function Hero({ slides, more = [] }: { slides: HeroSlideView[]; m
                 return (
                   <li key={m.href + m.title}>
                     {m.external ? (
-                      <a href={m.href} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-4">{inner}</a>
+                      <a href={m.href} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-4 md:max-lg:gap-3">{inner}</a>
                     ) : (
-                      <Link href={m.href} className="group flex items-start gap-4">{inner}</Link>
+                      <Link href={m.href} className="group flex items-start gap-4 md:max-lg:gap-3">{inner}</Link>
                     )}
                   </li>
                 );

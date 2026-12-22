@@ -87,15 +87,14 @@ export default async function EventPage({ params }: Props) {
         <section className="relative isolate bg-forest text-white">
           <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
             {hero ? (
-              <>
-                <Image src={hero} alt="" fill priority sizes="100vw" className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/35" />
-              </>
+              <Image src={hero} alt="" fill priority sizes="100vw" className="object-cover" />
             ) : (
               <div className="pointer-events-none absolute -right-1/4 -top-1/2 h-[160%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(200,245,106,0.16),transparent)]" />
             )}
           </div>
-          <div className={`shell ${hero ? "pb-14 pt-28 sm:pt-36" : "pb-14 pt-14 sm:pt-20"}`}>
+          <div className={hero ? "pt-28 sm:pt-36" : "pt-14 sm:pt-20"}>
+          <div className={hero ? "on-photo on-photo-wide" : ""}>
+          <div className="shell pb-14">
             <Link href="/events" className="inline-flex items-center gap-2 text-[0.9rem] text-white/80 hover:text-white">
               <ArrowLeft className="size-4" /> All events
             </Link>
@@ -120,6 +119,8 @@ export default async function EventPage({ params }: Props) {
                 {cal && <AddToCalendar links={cal} tone="dark" />}
               </div>
             ) : null}
+          </div>
+          </div>
           </div>
         </section>
 

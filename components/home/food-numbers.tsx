@@ -8,7 +8,7 @@ import { anchor, getFoodSecurity, latest, type Indicator } from "@/lib/data/food
 const pct = (v: number) => `${Number.isInteger(v) ? v : v.toFixed(1)}%`;
 const round = (v: number) => `${Math.round(v)}%`;
 
-type Card = { id: string; label: string; rule: string; value: string; text: ReactNode; source: string };
+type Card = { indicator: Indicator; colour: string; id: string; label: string; rule: string; value: string; text: ReactNode; source: string };
 
 function cards(ind: Indicator[]): Card[] {
   const get = (id: string) => ind.find((i) => i.id === id);
@@ -20,6 +20,8 @@ function cards(ind: Indicator[]): Card[] {
   if (hunger && hN) {
     out.push({
       id: hunger.id,
+      indicator: hunger,
+      colour: "#0a6b3e",
       label: "Hunger",
       rule: "bg-pine",
       value: pct(hN[1]),
@@ -48,6 +50,8 @@ function cards(ind: Indicator[]): Card[] {
   if (access && aN) {
     out.push({
       id: access.id,
+      indicator: access,
+      colour: "#a8780f",
       label: "Food access",
       rule: "bg-wheat",
       value: pct(aN[1]),
@@ -76,6 +80,8 @@ function cards(ind: Indicator[]): Card[] {
   if (jobs && jN) {
     out.push({
       id: jobs.id,
+      indicator: jobs,
+      colour: "#1a5fa8",
       label: "Livelihoods",
       rule: "bg-[#1a5fa8]",
       value: round(jN[1]),
@@ -94,6 +100,49 @@ function cards(ind: Indicator[]): Card[] {
     });
   }
   return out;
+}
+
+/** The figure's own history: Nigeria's line beside the world's, from zero. */
+function Trend({ indicator, colour }: { indicator: Indicator; colour: string }) {
+  const ng = indicator.series.NGA ?? [];
+  const world = indicator.series.WLD ?? [];
+  if (ng.length < 2) return null;
+  const from = ng[0][0];
+  const to = ng[ng.length - 1][0];
+  const wd = world.filter(([y]) => y >= from && y <= to);
+  const max = Math.max(...ng.map((p) => p[1]), ...wd.map((p) => p[1]));
+  const path = (s: [number, number][]) => s.map(([y, v], i) => `${i ? "L" : "M"}${(((y - from) / (to - from)) * 200).toFixed(1)},${(66 - (v / max) * 60).toFixed(1)}`).join("");
+  return (
+    <figure className="mt-auto pt-7">
+      <svg
+        viewBox="0 0 200 68"
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={`${indicator.title} in Nigeria, ${from} to ${to}: from ${pct(ng[0][1])} to ${pct(ng[ng.length - 1][1])}${wd.length > 1 ? `. World: from ${pct(wd[0][1])} to ${pct(wd[wd.length - 1][1])}` : ""}.`}
+        className="block h-20 w-full overflow-visible"
+      >
+        <path d={`${path(ng)}L200,66L0,66Z`} fill={colour} opacity={0.08} />
+        <line x1="0" x2="200" y1="66" y2="66" stroke="#d9e0dc" vectorEffect="non-scaling-stroke" />
+        {wd.length > 1 && <path d={path(wd)} fill="none" stroke="#8a9690" strokeWidth={2} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
+        <path d={path(ng)} fill="none" stroke={colour} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[0.8125rem] text-stone">
+        <span>
+          {from} to {to}
+        </span>
+        <span className="flex gap-3">
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="h-[3px] w-3.5 rounded-full" style={{ background: colour }} /> Nigeria
+          </span>
+          {wd.length > 1 && (
+            <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden="true" className="h-[2px] w-3.5 rounded-full bg-[#8a9690]" /> World
+            </span>
+          )}
+        </span>
+      </figcaption>
+    </figure>
+  );
 }
 
 /**
@@ -142,8 +191,9 @@ export default async function FoodNumbers() {
               <p className="eyebrow text-stone">{c.label}</p>
               <span aria-hidden="true" className={`mt-2 block h-[3px] w-10 ${c.rule}`} />
               <p className="mt-7 text-[clamp(2.75rem,4.2vw,3.5rem)] font-bold leading-none tracking-[-0.01em] text-forest">{c.value}</p>
-              <p className="mt-4 flex-1 text-[1rem] leading-relaxed text-ink [&_strong]:font-bold">{c.text}</p>
-              <div className="mt-7 flex items-center justify-between gap-3 border-t border-line pt-4">
+              <p className="mt-4 text-[1rem] leading-relaxed text-ink [&_strong]:font-bold">{c.text}</p>
+              <Trend indicator={c.indicator} colour={c.colour} />
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-4">
                 <p className="text-[0.8125rem] text-stone">
                   Source: <span className="font-semibold">{c.source}</span>
                 </p>

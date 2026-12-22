@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
@@ -21,6 +22,19 @@ import {
   stateByIso,
   type StateLayer,
 } from "@/lib/data/nigeria-states";
+
+// Fetched only when someone asks for the 3D view.
+const Map3D = dynamic(() => import("@/components/data/nigeria-map-3d"), {
+  ssr: false,
+  loading: () => <div className="aspect-[600/498] w-full" />,
+});
+const canDraw3D = () => {
+  try {
+    return !!document.createElement("canvas").getContext("webgl2");
+  } catch {
+    return false;
+  }
+};
 
 const NAMES = Object.fromEntries(STATES.map((s) => [s.iso, s.name]));
 const LAYERS = ["stunting", "mpi", "food-inflation"]
@@ -56,6 +70,8 @@ export default function StateMapTeaser() {
   const [layerId, setLayerId] = useState(LAYERS[0].id);
   const [iso, setIso] = useState(HOME_STATE);
   const [hover, setHover] = useState<string | null>(null);
+  const [solid, setSolid] = useState(false);
+  const [no3D, setNo3D] = useState(false);
 
   const layer = LAYERS.find((l) => l.id === layerId) ?? LAYERS[0];
   const scale = useMemo(() => stateScale(layer), [layer]);
@@ -136,7 +152,7 @@ export default function StateMapTeaser() {
               </p>
               {rank && layer.worse === "high" && (
                 <p className="mt-2 text-[0.875rem] text-stone">
-                  {ordinal(rank.rank)} highest of {rank.of} states and the FCT
+                  {ordinal(rank.rank)} highest of the {rank.of - 1} states and the FCT
                 </p>
               )}
             </div>
@@ -172,7 +188,46 @@ export default function StateMapTeaser() {
 
         <div className="lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1">
           <figure>
-            <div onPointerLeave={() => setHover(null)}>
+            <div className="relative">
+            <div role="group" aria-label="Map view" className="absolute bottom-0 right-0 z-10 flex gap-1">
+              {[false, true].map((v) => (
+                <button
+                  key={String(v)}
+                  type="button"
+                  aria-pressed={solid === v}
+                  disabled={v && no3D}
+                  onClick={() => {
+                    if (v && !canDraw3D()) return setNo3D(true);
+                    setHover(null);
+                    setSolid(v);
+                  }}
+                  className={`inline-flex min-h-10 items-center rounded-full px-4 text-[0.875rem] font-semibold transition-colors disabled:opacity-40 ${
+                    solid === v ? "bg-forest text-white" : "border border-leaf/50 bg-white text-leaf hover:border-leaf hover:bg-mist"
+                  }`}
+                >
+                  {v ? "3D" : "Flat"}
+                </button>
+              ))}
+            </div>
+            {solid && (
+              <div className="mx-auto max-w-[44rem]">
+                <Map3D
+                  values={layer.v}
+                  fill={(i) => scale.color(layer.v[i])}
+                  selected={iso}
+                  names={NAMES}
+                  text={(i) => (layer.v[i] == null ? "No data" : fmtState(layer, layer.v[i]))}
+                  label={`Map of Nigeria in 3D: ${layer.title}, ${layer.year}. The taller the state, the higher the figure. The list of states beside it gives the same figures.`}
+                  onPick={setIso}
+                  onHover={setHover}
+                  onFail={() => {
+                    setSolid(false);
+                    setNo3D(true);
+                  }}
+                />
+              </div>
+            )}
+            <div className={solid ? "hidden" : ""} onPointerLeave={() => setHover(null)}>
               <StateMap
                 fill={(i) => scale.color(layer.v[i])}
                 selected={iso}
@@ -181,6 +236,7 @@ export default function StateMapTeaser() {
                 onHover={(i) => setHover(i)}
                 className="mx-auto max-w-[44rem]"
               />
+            </div>
             </div>
             <figcaption className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-stone">
               <span className="font-semibold text-ink">
