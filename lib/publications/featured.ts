@@ -446,6 +446,30 @@ const records: PublicationRecord[] = [
     keywords: ["Potato", "Growth", "Multiplication ratio", "Seed multiplication", "Yield"],
     is_published: true,
   },
+  {
+    id: "builtin-magazzino-pam-bawa-2027",
+    title: "Business Sophistication and Municipal Waste Recycling in Europe Between Rankings and Within-Country Change",
+    authors: ["Magazzino, C.", "Pam, M. A.", "Bawa, J. D."],
+    member_slugs: ["john-bawa"],
+    // Published online 23 December 2026 in the journal's 2027 volume.
+    year: 2027,
+    type: "Journal article",
+    article_type: "Article",
+    venue: "Recycling",
+    volume: "12",
+    issue: null,
+    pages: "4",
+    doi: "10.3390/recycling0004730206",
+    url: null,
+    pdf_url: "/publications/magazzino-pam-bawa-2027-business-sophistication-recycling.pdf",
+    published_on: "2026-12-23",
+    license: "CC BY 4.0",
+    journal_url: "https://www.mdpi.com/journal/recycling",
+    abstract:
+      "This study asks whether the Business Sophistication pillar of the Global Innovation Index, which scores knowledge workers, innovation linkages, and knowledge absorption, is associated with municipal recycling, and whether the answer depends on comparing countries or following each country over time. We pair the pillar score (BSI) with total municipal recycling rates, which include material recycling, for 30 European economies from 2013 to 2023. The empirical findings show that, across countries, each additional BSI point is associated with 0.82 percentage points higher recycling. Within countries, once country and year effects are removed, a one-point rise relative to the country’s own average is correlated with a recycling rate 0.44 points lower (95% confidence interval −0.81 to −0.08; wild-cluster p = 0.033), and a correlated random effects test shows that the two estimands differ (wild-cluster p = 0.017). The within-country estimate is fragile. It is absent in first differences, turns positive with country-specific trends, weakens when Eurostat series breaks shift country levels (wild-cluster p = 0.097), and two separate five-year windows are inconclusive. For users of composite indices in short panels, the lesson is to treat within-country coefficients as measurement-sensitive.",
+    keywords: ["Municipal waste", "Recycling", "Business sophistication", "Global innovation index", "Fixed effects", "Circular economy", "Measurement"],
+    is_published: true,
+  },
 ];
 
 // First-page thumbnails (public/publications/covers) for the hosted PDFs,
